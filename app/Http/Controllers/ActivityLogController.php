@@ -13,6 +13,22 @@ class ActivityLogController extends Controller
      */
     public function index(Request $request)
     {
+        if ($request->has('reset')) {
+            $request->session()->forget('filter_' . $request->route()->getName());
+            return redirect()->route($request->route()->getName());
+        }
+
+        if ($request->has('_filter')) {
+            $request->session()->put('filter_' . $request->route()->getName(), $request->except('page'));
+        } else {
+            if ($request->session()->has('filter_' . $request->route()->getName())) {
+                $filters = $request->session()->get('filter_' . $request->route()->getName());
+                if (!empty($filters)) {
+                    return redirect()->route($request->route()->getName(), $filters);
+                }
+            }
+        }
+
         $query = ActivityLog::withEagerLoading();
 
         // ── Filter: jenis_aktivitas ────────────────────────

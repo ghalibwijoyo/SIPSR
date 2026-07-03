@@ -20,6 +20,14 @@
             display: block;
             margin-top: 0;
         }
+        /* Fix z-index stacking for offcanvas filter cards */
+        .offcanvas-body .card:nth-child(1) { z-index: 10; }
+        .offcanvas-body .card:nth-child(2) { z-index: 9; }
+        .offcanvas-body .card:nth-child(3) { z-index: 8; }
+        .offcanvas-body .card:nth-child(4) { z-index: 7; }
+        .offcanvas-body .card:nth-child(5) { z-index: 6; }
+        .offcanvas-body .card:nth-child(6) { z-index: 5; }
+        .offcanvas-body .card:nth-child(7) { z-index: 4; }
     </style>
 </head>
 <body>

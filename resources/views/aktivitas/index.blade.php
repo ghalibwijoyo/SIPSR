@@ -25,6 +25,7 @@
                 class="row g-3"
                 id="mainFilterForm"
             >
+                <input type="hidden" name="_filter" value="1">
                 <!-- Smart Search Bar -->
                 <div class="col-12">
                     <label for="search_input" class="form-label visually-hidden"
@@ -72,7 +73,7 @@
                             @if(request('search'))
                                 <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal"><strong>{{ request('search') }}</strong></span>
-                                    <a href="{{ route('aktivitas.index', request()->except(['search', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
+                                    <a href="{{ route('aktivitas.index', array_merge(request()->except(['search', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
                                 </span>
@@ -80,7 +81,7 @@
                             @if(request('tanggal_dari') || request('tanggal_sampai'))
                                 <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal"><strong>{{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}</strong></span>
-                                    <a href="{{ route('aktivitas.index', request()->except(['tanggal_dari', 'tanggal_sampai', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
+                                    <a href="{{ route('aktivitas.index', array_merge(request()->except(['tanggal_dari', 'tanggal_sampai', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
                                 </span>
@@ -89,7 +90,7 @@
                                 @foreach((array)request('jenis_aktivitas') as $jId)
                                     <span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2 d-flex align-items-center gap-2">
                                         <span class="fw-normal"><strong>{{ str_replace('_', ' ', $jId) }}</strong></span>
-                                        <a href="{{ route('aktivitas.index', array_merge(request()->except(['jenis_aktivitas', 'page']), ['jenis_aktivitas' => array_diff((array)request('jenis_aktivitas'), [$jId])])) }}" class="text-muted hover-danger text-decoration-none">
+                                        <a href="{{ route('aktivitas.index', array_merge(request()->except(['jenis_aktivitas', 'page']), ['jenis_aktivitas' => array_diff((array)request('jenis_aktivitas'), [$jId]), '_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                             <i class="bi bi-x-circle-fill"></i>
                                         </a>
                                     </span>
@@ -100,7 +101,7 @@
                                     @php $uName = collect($users)->firstWhere('id', $uId)->nama_lengkap ?? 'Unknown'; @endphp
                                     <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 d-flex align-items-center gap-2">
                                         <span class="fw-normal"><strong>{{ $uName }}</strong></span>
-                                        <a href="{{ route('aktivitas.index', array_merge(request()->except(['user_id', 'page']), ['user_id' => array_diff((array)request('user_id'), [$uId])])) }}" class="text-muted hover-danger text-decoration-none">
+                                        <a href="{{ route('aktivitas.index', array_merge(request()->except(['user_id', 'page']), ['user_id' => array_diff((array)request('user_id'), [$uId]), '_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                             <i class="bi bi-x-circle-fill"></i>
                                         </a>
                                     </span>
@@ -109,7 +110,7 @@
                             @if(request('ip_address'))
                                 <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal"><strong>{{ request('ip_address') }}</strong></span>
-                                    <a href="{{ route('aktivitas.index', request()->except(['ip_address', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
+                                    <a href="{{ route('aktivitas.index', array_merge(request()->except(['ip_address', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
                                 </span>
@@ -117,14 +118,14 @@
                             @if(request('user_agent'))
                                 <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis border border-danger-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal"><strong>Browser Difilter</strong></span>
-                                    <a href="{{ route('aktivitas.index', request()->except(['user_agent', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
+                                    <a href="{{ route('aktivitas.index', array_merge(request()->except(['user_agent', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
                                 </span>
                             @endif
                             
                             @if(!empty(array_filter([request('search'), request('jenis_aktivitas'), request('user_id'), request('ip_address'), request('user_agent'), request('tanggal_dari'), request('tanggal_sampai')])))
-                                <a href="{{ route('aktivitas.index') }}" class="btn btn-sm btn-link text-danger text-decoration-none">Reset Semua</a>
+                                <a href="{{ route('aktivitas.index', ['reset' => 1]) }}" class="btn btn-sm btn-link text-danger text-decoration-none">Reset Semua</a>
                             @endif
                         </div>
                     </div>
@@ -159,6 +160,7 @@
             id="advancedFilterForm"
             class="d-flex flex-column flex-grow-1 overflow-hidden"
         >
+            <input type="hidden" name="_filter" value="1">
             <div class="offcanvas-body overflow-y-auto">
                 <!-- Preserve search if any -->
                 <input
@@ -321,7 +323,7 @@
             </div>
             <div class="offcanvas-footer p-3 border-top bg-light d-flex gap-2 mt-auto">
                 <a
-                    href="{{ route('aktivitas.index') }}"
+                    href="{{ route('aktivitas.index', ['reset' => 1]) }}"
                     class="btn btn-light flex-grow-1 border"
                 >
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
