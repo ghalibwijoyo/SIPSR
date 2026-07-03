@@ -588,44 +588,32 @@
                                     {{ $doc->uploader->nama_lengkap ?? '-' }}
                                 </td>
                                 <td class="text-center text-nowrap">
-                                    <div
-                                        class="btn-group btn-group-sm"
-                                        role="group"
-                                    >
-                                        <a
-                                            href="{{ route('dokumen.show', $doc) }}"
-                                            class="btn btn-outline-secondary"
-                                            title="Lihat Detail"
-                                        >
-                                            <i class="bi bi-eye"></i>
-                                        </a>
-                                        <a
-                                            href="{{ route('dokumen.download', $doc) }}"
-                                            class="btn btn-outline-success"
-                                            title="Download"
-                                        >
-                                            <i class="bi bi-download"></i>
-                                        </a>
-                                        <form
-                                            method="POST"
-                                            action="{{ route('dokumen.destroy', $doc) }}"
-                                            class="d-inline"
-                                            onsubmit="
-                                                return confirm(
-                                                    'Hapus dokumen ini ke Recycle Bin?',
-                                                );
-                                            "
-                                        >
-                                            @csrf
-                                            @method ('DELETE')
-                                            <button
-                                                type="submit"
-                                                class="btn btn-outline-danger btn-sm"
-                                                title="Hapus"
-                                            >
-                                                <i class="bi bi-trash3"></i>
-                                            </button>
-                                        </form>
+                                    <div class="dropdown">
+                                        <button class="btn btn-light btn-sm rounded-circle border-0 dropdown-toggle-no-caret px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Aksi">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 150px;">
+                                            <li>
+                                                <a class="dropdown-item py-2" href="{{ route('dokumen.show', $doc) }}">
+                                                    <i class="bi bi-eye text-secondary me-2"></i>Lihat Detail
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item py-2" href="{{ route('dokumen.download', $doc) }}">
+                                                    <i class="bi bi-download text-success me-2"></i>Download
+                                                </a>
+                                            </li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li>
+                                                <form method="POST" action="{{ route('dokumen.destroy', $doc) }}" onsubmit="return confirm('Hapus dokumen ini ke Recycle Bin?');">
+                                                    @csrf
+                                                    @method ('DELETE')
+                                                    <button type="submit" class="dropdown-item py-2 text-danger">
+                                                        <i class="bi bi-trash3 me-2"></i>Hapus
+                                                    </button>
+                                                </form>
+                                            </li>
+                                        </ul>
                                     </div>
                                 </td>
                             </tr>
