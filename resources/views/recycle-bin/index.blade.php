@@ -468,34 +468,30 @@
                                     {{ $doc->deleted_at->format('d M Y H:i') }}
                                 </td>
                                 <td class="text-end text-nowrap">
-                                    <form
-                                        action="{{ route('recycle-bin.restore', $doc->id) }}"
-                                        method="POST"
-                                        class="d-inline"
-                                    >
-                                        @csrf
-                                        <button
-                                            type="submit"
-                                            class="btn btn-sm btn-success"
-                                            title="Restore"
-                                        >
-                                            <i
-                                                class="bi bi-arrow-counterclockwise"
-                                            ></i>
-                                            Restore
+                                    <div class="dropdown">
+                                        <button class="btn btn-light btn-sm rounded-circle border-0 dropdown-toggle-no-caret px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Aksi">
+                                            <i class="bi bi-three-dots-vertical"></i>
                                         </button>
-                                    </form>
-
+                                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 150px;">
+                                            <li>
+                                                <form action="{{ route('recycle-bin.restore', $doc->id) }}" method="POST">
+                                                    @csrf
+                                                    <button type="submit" class="dropdown-item py-2 text-success">
+                                                        <i class="bi bi-arrow-counterclockwise me-2"></i>Restore
+                                                    </button>
+                                                </form>
+                                            </li>
+                                            @if (auth()->user()->role === 'ADMIN')
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li>
+                                                    <button type="button" class="dropdown-item py-2 text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $doc->id }}">
+                                                        <i class="bi bi-trash me-2"></i>Hapus Permanen
+                                                    </button>
+                                                </li>
+                                            @endif
+                                        </ul>
+                                    </div>
                                     @if (auth()->user()->role === 'ADMIN')
-                                        <button
-                                            type="button"
-                                            class="btn btn-sm btn-danger ms-1"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal{{ $doc->id }}"
-                                            title="Hapus Permanen"
-                                        >
-                                            <i class="bi bi-trash"></i>
-                                        </button>
 
                                         <!-- Delete Modal -->
                                         <div

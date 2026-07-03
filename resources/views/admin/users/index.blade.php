@@ -98,46 +98,36 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-end text-nowrap">
-                                    <button
-                                        type="button"
-                                        class="btn btn-sm btn-light btn-icon text-primary me-1"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#editUserModal{{ $user->id }}"
-                                        title="Edit Pengguna"
-                                    >
-                                        <i class="bi bi-pencil"></i>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="btn btn-sm btn-light btn-icon text-warning me-1"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#resetPasswordModal{{ $user->id }}"
-                                        title="Reset Password"
-                                    >
-                                        <i class="bi bi-key"></i>
-                                    </button>
-                                    @if (auth()->user()->id !== $user->id)
-                                        <button
-                                            type="button"
-                                            class="btn btn-sm btn-light btn-icon {{ $user->is_active ? 'text-danger' : 'text-success' }} me-1"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#toggleStatusModal{{ $user->id }}"
-                                            title="{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}"
-                                        >
-                                            <i
-                                                class="bi {{ $user->is_active ? 'bi-x-circle' : 'bi-check-circle' }}"
-                                            ></i>
+                                    <div class="dropdown">
+                                        <button class="btn btn-light btn-sm rounded-circle border-0 dropdown-toggle-no-caret px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Aksi">
+                                            <i class="bi bi-three-dots-vertical"></i>
                                         </button>
-                                        <button
-                                            type="button"
-                                            class="btn btn-sm btn-light btn-icon text-danger"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#deleteUserModal{{ $user->id }}"
-                                            title="Hapus Pengguna"
-                                        >
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    @endif
+                                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 150px;">
+                                            <li>
+                                                <button type="button" class="dropdown-item py-2" data-bs-toggle="modal" data-bs-target="#editUserModal{{ $user->id }}">
+                                                    <i class="bi bi-pencil text-primary me-2"></i>Edit Pengguna
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button type="button" class="dropdown-item py-2" data-bs-toggle="modal" data-bs-target="#resetPasswordModal{{ $user->id }}">
+                                                    <i class="bi bi-key text-warning me-2"></i>Reset Password
+                                                </button>
+                                            </li>
+                                            @if (auth()->user()->id !== $user->id)
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li>
+                                                    <button type="button" class="dropdown-item py-2 {{ $user->is_active ? 'text-danger' : 'text-success' }}" data-bs-toggle="modal" data-bs-target="#toggleStatusModal{{ $user->id }}">
+                                                        <i class="bi {{ $user->is_active ? 'bi-x-circle' : 'bi-check-circle' }} me-2"></i>{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                                    </button>
+                                                </li>
+                                                <li>
+                                                    <button type="button" class="dropdown-item py-2 text-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal{{ $user->id }}">
+                                                        <i class="bi bi-trash me-2"></i>Hapus
+                                                    </button>
+                                                </li>
+                                            @endif
+                                        </ul>
+                                    </div>
                                 </td>
                             </tr>
 

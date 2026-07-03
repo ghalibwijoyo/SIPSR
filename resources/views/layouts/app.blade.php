@@ -28,6 +28,10 @@
         .offcanvas-body .card:nth-child(5) { z-index: 6; }
         .offcanvas-body .card:nth-child(6) { z-index: 5; }
         .offcanvas-body .card:nth-child(7) { z-index: 4; }
+        /* Hide TomSelect placeholder when focused/opened */
+        .ts-wrapper.focus .ts-control input::placeholder {
+            color: transparent !important;
+        }
     </style>
 </head>
 <body>

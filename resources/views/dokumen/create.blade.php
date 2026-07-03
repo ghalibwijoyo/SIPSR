@@ -144,11 +144,12 @@
                                     Nama Bank
                                 </label>
                                 <select
-                                    class="form-select @error('bank_id') is-invalid @enderror"
+                                    class="form-select tom-select @error('bank_id') is-invalid @enderror"
                                     id="bank_id"
                                     name="bank_id"
+                                    data-placeholder="Pilih Bank (Opsional)"
                                 >
-                                    <option value="">— Opsional —</option>
+                                    <option value="" disabled selected hidden>Pilih Bank (Opsional)</option>
                                     @foreach ($banks as $bank)
                                         <option
                                             value="{{ $bank->id }}"
@@ -174,12 +175,13 @@
                                     Kategori <span class="text-danger">*</span>
                                 </label>
                                 <select
-                                    class="form-select @error('category_id') is-invalid @enderror"
+                                    class="form-select tom-select @error('category_id') is-invalid @enderror"
                                     id="category_id"
                                     name="category_id"
+                                    data-placeholder="Pilih Kategori"
                                     required
                                 >
-                                    <option value="">— Pilih Kategori —</option>
+                                    <option value="" disabled selected hidden>Pilih Kategori</option>
                                     @foreach ($categories as $cat)
                                         <option
                                             value="{{ $cat->id }}"

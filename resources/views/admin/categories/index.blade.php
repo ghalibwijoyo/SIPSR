@@ -43,24 +43,24 @@
                                     >
                                 </td>
                                 <td class="px-4 py-3 text-end text-nowrap">
-                                    <button
-                                        type="button"
-                                        class="btn btn-sm btn-light btn-icon text-primary me-1"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#editCategoryModal{{ $category->id }}"
-                                        title="Edit Kategori"
-                                    >
-                                        <i class="bi bi-pencil"></i>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="btn btn-sm btn-light btn-icon text-danger"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteCategoryModal{{ $category->id }}"
-                                        title="Hapus Kategori"
-                                    >
-                                        <i class="bi bi-trash"></i>
-                                    </button>
+                                    <div class="dropdown">
+                                        <button class="btn btn-light btn-sm rounded-circle border-0 dropdown-toggle-no-caret px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Aksi">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 150px;">
+                                            <li>
+                                                <button type="button" class="dropdown-item py-2" data-bs-toggle="modal" data-bs-target="#editCategoryModal{{ $category->id }}">
+                                                    <i class="bi bi-pencil text-primary me-2"></i>Edit Kategori
+                                                </button>
+                                            </li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li>
+                                                <button type="button" class="dropdown-item py-2 text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal{{ $category->id }}">
+                                                    <i class="bi bi-trash me-2"></i>Hapus
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </td>
                             </tr>
 
