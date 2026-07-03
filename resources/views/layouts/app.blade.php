@@ -74,14 +74,18 @@
                 
                 // Buka otomatis saat hover (hanya perangkat mouse)
                 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                    let tsTimeout;
                     ts.wrapper.addEventListener('mouseenter', () => {
+                        clearTimeout(tsTimeout);
                         if (!ts.isOpen) ts.open();
                     });
                     ts.wrapper.addEventListener('mouseleave', () => {
                         // Tutup jika mouse keluar, kecuali pengguna sedang mengetik (input text terisi)
-                        if (ts.isOpen && ts.control_input.value === '') {
-                            ts.blur();
-                        }
+                        tsTimeout = setTimeout(() => {
+                            if (ts.isOpen && ts.control_input.value === '') {
+                                ts.blur();
+                            }
+                        }, 300);
                     });
                 }
             });
@@ -92,12 +96,16 @@
                     let toggleBtn = dropdownWrapper.querySelector('[data-bs-toggle="dropdown"]');
                     if (toggleBtn) {
                         let bsDropdown = new bootstrap.Dropdown(toggleBtn);
+                        let bsTimeout;
                         dropdownWrapper.addEventListener('mouseenter', function () {
+                            clearTimeout(bsTimeout);
                             bsDropdown.show();
                         });
                         dropdownWrapper.addEventListener('mouseleave', function () {
-                            bsDropdown.hide();
-                            toggleBtn.blur();
+                            bsTimeout = setTimeout(() => {
+                                bsDropdown.hide();
+                                toggleBtn.blur();
+                            }, 150);
                         });
                     }
                 });
