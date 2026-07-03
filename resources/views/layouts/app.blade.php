@@ -43,6 +43,9 @@
     {{-- Toast Container --}}
     @include ('components.toast')
 
+    {{-- Modals and Offcanvas --}}
+    @yield ('modals')
+
     @stack ('scripts')
 </body>
 </html>

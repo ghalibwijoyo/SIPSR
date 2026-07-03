@@ -123,6 +123,7 @@
                     </div>
                 </div>
 
+    @section('modals')
     {{-- Offcanvas Advanced Filter Panel --}}
     <div
         class="offcanvas offcanvas-end"
@@ -142,12 +143,13 @@
                 aria-label="Tutup filter lanjutan"
             ></button>
         </div>
-        <div class="offcanvas-body">
-            <form
-                method="GET"
-                action="{{ route('dokumen.index') }}"
-                id="advancedFilterForm"
-            >
+        <form
+            method="GET"
+            action="{{ route('dokumen.index') }}"
+            id="advancedFilterForm"
+            class="d-flex flex-column flex-grow-1 overflow-hidden"
+        >
+            <div class="offcanvas-body overflow-y-auto">
                 <!-- Preserve search if any -->
                 <input
                     type="hidden"
@@ -349,24 +351,24 @@
                         </button>
                     </div>
                 </div>
-            </form>
-        </div>
-        <div class="offcanvas-footer p-3 border-top bg-light d-flex gap-2">
-            <a
-                href="{{ route('dokumen.index') }}"
-                class="btn btn-light flex-grow-1 border"
-            >
-                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
-            </a>
-            <button
-                type="submit"
-                form="advancedFilterForm"
-                class="btn btn-success flex-grow-1"
-            >
-                <i class="bi bi-check2 me-1"></i>Terapkan
-            </button>
-        </div>
+            </div>
+            <div class="offcanvas-footer p-3 border-top bg-light d-flex gap-2 mt-auto">
+                <a
+                    href="{{ route('dokumen.index') }}"
+                    class="btn btn-light flex-grow-1 border"
+                >
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                </a>
+                <button
+                    type="submit"
+                    class="btn btn-success flex-grow-1"
+                >
+                    <i class="bi bi-check2 me-1"></i>Terapkan
+                </button>
+            </div>
+        </form>
     </div>
+    @endsection
 
     {{-- Documents Table --}}
     <div class="card border-0 shadow-sm">
