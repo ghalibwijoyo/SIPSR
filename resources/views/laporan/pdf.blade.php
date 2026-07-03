@@ -5,215 +5,204 @@
     <title>Laporan Dokumen ArsiPSR</title>
     <style>
         @page {
-            margin: 1cm;
+            margin: 1.5cm 1cm 1.5cm 1cm;
         }
         body {
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            font-size: 11px;
+            font-size: 10px;
             color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ── Header ──────────────────────────────────── */
+        .header {
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #3b6d11;
         }
         .header {
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #3b6d11;
             text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #3b6d11;
-            padding-bottom: 10px;
         }
         .header h3 {
             margin: 0;
-            font-size: 18px;
+            font-size: 16px;
             color: #3b6d11;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
         .header h4 {
-            margin: 5px 0 0 0;
-            font-size: 14px;
+            margin: 3px 0 0 0;
+            font-size: 12px;
+            color: #444;
+            font-weight: normal;
         }
-        .header p {
-            margin: 5px 0 0 0;
+        .header .report-title {
+            margin: 6px 0 0 0;
+            font-size: 11px;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: 0.5px;
+        }
+        .header .report-period {
+            margin-top: 4px;
+            font-size: 10px;
+            color: #555;
+            font-weight: normal;
+        }
+
+        /* ── Summary Cards ────────────────────────────── */
+        .summary-table {
+            width: 100%;
+            border: none;
+            margin-bottom: 15px;
+            border-collapse: collapse;
+        }
+        .summary-table td {
+            border: none;
+            vertical-align: top;
+        }
+        .summary-card {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .summary-card .card-label {
+            font-size: 9px;
+            color: #666;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .summary-card .card-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #3b6d11;
+            display: block;
+            margin-top: 4px;
+        }
+        .summary-card .card-value-sm {
             font-size: 12px;
             font-weight: bold;
+            color: #3b6d11;
+            display: block;
+            margin-top: 4px;
         }
-        table {
+
+        /* ── Data Table ───────────────────────────────── */
+        .data-table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
         }
-        th,
-        td {
-            border: 1px solid #ddd;
-            padding: 6px;
+        .data-table th,
+        .data-table td {
+            border: 1px solid #ccc;
+            padding: 5px 6px;
             text-align: left;
+            font-size: 9px;
         }
-        th {
-            background-color: #f2f2f2;
+        .data-table th {
+            background-color: #3b6d11;
+            color: #ffffff;
             font-weight: bold;
-            color: #333;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .data-table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .data-table tbody tr:nth-child(odd) {
+            background-color: #ffffff;
         }
         .text-center {
             text-align: center;
         }
+
+        /* ── Footer ───────────────────────────────────── */
         .footer {
             position: fixed;
-            bottom: -20px;
+            bottom: -10px;
             left: 0;
             right: 0;
-            font-size: 9px;
-            color: #666;
-            border-top: 1px solid #ddd;
+            font-size: 8px;
+            color: #888;
+            border-top: 1px solid #ccc;
             padding-top: 5px;
         }
-        .page-number:after {
-            content: counter(page);
+        .footer-table {
+            width: 100%;
+            border: none;
+            padding: 0;
+            margin: 0;
+            border-collapse: collapse;
+        }
+        .footer-table td {
+            border: none;
+            padding: 0;
+            vertical-align: top;
+            font-size: 8px;
+            color: #888;
         }
     </style>
 </head>
 <body>
+    {{-- ── Header ──────────────────────────────────── --}}
     <div class="header">
-        <table style="width: 100%; border: none; margin-bottom: 0">
-            <tr>
-                <td
-                    style="
-                        width: 15%;
-                        border: none;
-                        text-align: left;
-                        padding: 0;
-                        vertical-align: middle;
-                    "
-                >
-                    @if (extension_loaded('gd') || extension_loaded('imagick'))
-                        <img
-                            src="{{ public_path('logo.png') }}"
-                            style="width: 70px; height: auto"
-                        />
-                    @else
-                        <h2 style="color: #3b6d11; margin: 0; font-size: 24px">
-                            ArsiPSR
-                        </h2>
-                    @endif
-                </td>
-                <td
-                    style="
-                        width: 70%;
-                        border: none;
-                        text-align: center;
-                        padding: 0;
-                        vertical-align: middle;
-                    "
-                >
-                    <h3 style="margin: 0; font-size: 18px; color: #3b6d11">
-                        PTPN IV REGIONAL IV
-                    </h3>
-                    <h4 style="margin: 5px 0 0 0; font-size: 14px">
-                        Bidang PSR Bagian Tanaman
-                    </h4>
-                    <p style="
-                            margin: 5px 0 0 0;
-                            font-size: 12px;
-                            font-weight: bold;
-                        ">LAPORAN DOKUMEN ARSIP — ArsiPSR</p>
-                    <div
-                        style="
-                            margin-top: 5px;
-                            font-weight: normal;
-                            font-size: 11px;
-                        "
-                    >
-                        Periode: {{ $rentangWaktu }}
-                    </div>
-                </td>
-                <td style="width: 15%; border: none"></td>
-            </tr>
-        </table>
+        <h3>PTPN IV REGIONAL IV</h3>
+        <h4>Bidang PSR Bagian Tanaman</h4>
+        <div class="report-title">LAPORAN DOKUMEN ARSIP — ArsiPSR</div>
+        <div class="report-period">Periode: {{ $rentangWaktu }}</div>
     </div>
 
-    <!-- Dashboard Summary Cards -->
-    <table style="width: 100%; border: none; margin-bottom: 20px">
+    {{-- ── Summary Cards ──────────────────────────── --}}
+    <table class="summary-table">
         <tr>
-            <td style="width: 33.3%; border: none; padding: 0 5px 0 0">
-                <div
-                    style="
-                        background-color: #f8f9fa;
-                        border: 1px solid #ddd;
-                        border-radius: 8px;
-                        padding: 10px;
-                        text-align: center;
-                    "
-                >
-                    <span style="font-size: 11px; color: #666; display: block"
-                        >Total Dokumen</span
-                    >
-                    <strong
-                        style="
-                            font-size: 18px;
-                            color: #3b6d11;
-                            display: block;
-                            margin-top: 5px;
-                        "
-                        >{{ number_format($stats['total']) }}</strong
-                    >
+            <td style="width: 33.3%; padding: 0 4px 0 0">
+                <div class="summary-card">
+                    <span class="card-label">Total Dokumen</span>
+                    <strong class="card-value">{{ number_format($stats['total']) }}</strong>
                 </div>
             </td>
-            <td style="width: 33.3%; border: none; padding: 0 5px">
-                <div
-                    style="
-                        background-color: #f8f9fa;
-                        border: 1px solid #ddd;
-                        border-radius: 8px;
-                        padding: 10px;
-                        text-align: center;
-                    "
-                >
-                    <span style="font-size: 11px; color: #666; display: block"
-                        >Kategori Mendominasi</span
-                    >
-                    <strong
-                        style="
-                            font-size: 14px;
-                            color: #0dcaf0;
-                            display: block;
-                            margin-top: 5px;
-                        "
-                        >{{ $stats['top_category'] }}</strong
-                    >
+            <td style="width: 33.3%; padding: 0 2px">
+                <div class="summary-card">
+                    <span class="card-label">Kategori Mendominasi</span>
+                    <strong class="card-value-sm">{{ $stats['top_category'] }}</strong>
                 </div>
             </td>
-            <td style="width: 33.3%; border: none; padding: 0 0 0 5px">
-                <div
-                    style="
-                        background-color: #f8f9fa;
-                        border: 1px solid #ddd;
-                        border-radius: 8px;
-                        padding: 10px;
-                        text-align: center;
-                    "
-                >
-                    <span style="font-size: 11px; color: #666; display: block"
-                        >Bank Paling Aktif</span
-                    >
-                    <strong
-                        style="
-                            font-size: 14px;
-                            color: #198754;
-                            display: block;
-                            margin-top: 5px;
-                        "
-                        >{{ $stats['top_bank'] }}</strong
-                    >
+            <td style="width: 33.3%; padding: 0 0 0 4px">
+                <div class="summary-card">
+                    <span class="card-label">Bank Paling Aktif</span>
+                    <strong class="card-value-sm">
+                        @if($stats['top_bank'] !== '-')
+                            {{ $stats['top_bank'] }}
+                        @else
+                            -
+                        @endif
+                    </strong>
                 </div>
             </td>
         </tr>
     </table>
 
-    <table>
+    {{-- ── Data Table ─────────────────────────────── --}}
+    <table class="data-table">
         <thead>
             <tr>
-                <th width="3%" class="text-center">No</th>
-                <th width="13%">Nomor Dokumen</th>
-                <th width="20%">Nama Dokumen</th>
+                <th width="4%" class="text-center">No</th>
+                <th width="15%">Nomor Dokumen</th>
+                <th width="22%">Nama Dokumen</th>
                 <th width="12%">Nama Bank</th>
-                <th width="10%">Kategori</th>
-                <th width="10%">Tanggal Dokumen</th>
-                <th width="12%">Uploader</th>
-                <th width="20%">Deskripsi</th>
+                <th width="12%">Kategori</th>
+                <th width="10%">Tanggal</th>
+                <th width="10%">Uploader</th>
+                <th width="15%">Deskripsi</th>
             </tr>
         </thead>
         <tbody>
@@ -227,7 +216,7 @@
                     <td>{{ $doc->tanggal_dokumen?->format('d/m/Y') }}</td>
                     <td>{{ $doc->uploader->nama_lengkap ?? '-' }}</td>
                     <td>
-                        {{ \Illuminate\Support\Str::limit($doc->deskripsi, 50) ?? '-' }}
+                        {{ \Illuminate\Support\Str::limit($doc->deskripsi, 40) ?? '-' }}
                     </td>
                 </tr>
             @empty
@@ -240,32 +229,38 @@
         </tbody>
     </table>
 
+    {{-- ── Footer ─────────────────────────────────── --}}
     <div class="footer">
-        <table style="border: none; padding: 0; margin: 0">
+        <table class="footer-table">
             <tr>
-                <td style="border: none; text-align: left; padding: 0">
-                    Dicetak pada: {{ date('d/m/Y H:i') }}
+                <td style="width: 33%; text-align: left">
+                    Dicetak Pada:<br/>{{ date('d/m/Y H:i') }}
                 </td>
-                <td style="border: none; text-align: right; padding: 0">
-                    Halaman <span class="page-number"></span>
+                <td style="width: 34%; text-align: center">
+                    {{-- Page number rendered via DomPDF script below --}}
+                </td>
+                <td style="width: 33%; text-align: right">
+                    Pencetak: {{ ucwords(strtolower($pencetak->nama_lengkap ?? '-')) }}<br/>NIK: {{ $pencetak->nik ?? '-' }}
                 </td>
             </tr>
         </table>
     </div>
 
-    <!-- Script for page numbers in DomPDF (if needed, but css counter works better) -->
+    {{-- ── DomPDF Page Numbering Script ───────────── --}}
     <script type="text/php">
         if (isset($pdf)) {
-            $x = 760;
-            $y = 570;
-            $text = "Halaman {PAGE_NUM} dari {PAGE_COUNT}";
-            $font = $fontMetrics->get_font("helvetica", "normal");
-            $size = 9;
-            $color = array(0.4, 0.4, 0.4);
-            $word_space = 0.0;  //  default
-            $char_space = 0.0;  //  default
-            $angle = 0.0;   //  default
-            $pdf->page_text($x, $y, $text, $font, $size, $color, $word_space, $char_space, $angle);
+            $pdf->page_script(function ($pageNumber, $pageCount, $pdf, $fontMetrics) {
+                $font = $fontMetrics->get_font("helvetica", "normal");
+                $size = 8;
+                $color = array(0.4, 0.4, 0.4);
+
+                // "Halaman X dari Y" — centered in footer
+                $text = "Halaman {$pageNumber} dari {$pageCount}";
+                $width = $fontMetrics->get_text_width($text, $font, $size);
+                $x = ($pdf->get_width() - $width) / 2;
+                $y = $pdf->get_height() - 19; // Adjusted to align with the 2nd line of footer text
+                $pdf->text($x, $y, $text, $font, $size, $color);
+            });
         }
     </script>
 </body>

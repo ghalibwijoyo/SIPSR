@@ -68,7 +68,7 @@
                     </div>
                 </div>
 
-                <!-- Active Filter Tags -->
+                Active Filter Tags
                 <div class="col-12 mt-2">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         

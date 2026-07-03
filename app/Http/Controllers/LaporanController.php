@@ -90,17 +90,24 @@ class LaporanController extends Controller
         $dokumen = $this->getDokumenByFilter($request);
         $rentangWaktu = $this->getRentangWaktuText($request);
 
+        $topCategoryGroup = $dokumen->groupBy('category_id')->sortByDesc(fn ($g) => $g->count())->first();
+        $topBankGroup = $dokumen->whereNotNull('bank_id')->groupBy('bank_id')->sortByDesc(fn ($g) => $g->count())->first();
+
         $stats = [
             'total' => $dokumen->count(),
-            'top_category' => $dokumen->groupBy('category_id')->sortByDesc(fn ($g) => $g->count())->first()?->first()?->category?->nama ?? '-',
-            'top_bank' => $dokumen->groupBy('bank_id')->sortByDesc(fn ($g) => $g->count())->first()?->first()?->bank?->nama ?? '-',
+            'top_category' => $topCategoryGroup?->first()?->category?->nama ?? '-',
+            'top_category_count' => $topCategoryGroup?->count() ?? 0,
+            'top_bank' => $topBankGroup?->first()?->bank?->nama ?? '-',
+            'top_bank_count' => $topBankGroup?->count() ?? 0,
         ];
+
+        $pencetak = auth()->user();
 
         $filterDesc = $this->getFilterDescription($request);
         $this->logActivity('EXPORT_PDF', "Export laporan dokumen ke PDF ({$filterDesc})");
 
-        $pdf = Pdf::loadView('laporan.pdf', compact('dokumen', 'rentangWaktu', 'stats'))
-            ->setPaper('a4', 'landscape');
+        $pdf = Pdf::loadView('laporan.pdf', compact('dokumen', 'rentangWaktu', 'stats', 'pencetak'))
+            ->setPaper('a4', 'portrait');
 
         return $pdf->download('Laporan_Dokumen_SIPSR_'.date('Y-m-d').'.pdf');
     }
@@ -113,17 +120,24 @@ class LaporanController extends Controller
         $dokumen = $this->getDokumenByFilter($request);
         $rentangWaktu = $this->getRentangWaktuText($request);
 
+        $topCategoryGroup = $dokumen->groupBy('category_id')->sortByDesc(fn ($g) => $g->count())->first();
+        $topBankGroup = $dokumen->whereNotNull('bank_id')->groupBy('bank_id')->sortByDesc(fn ($g) => $g->count())->first();
+
         $stats = [
             'total' => $dokumen->count(),
-            'top_category' => $dokumen->groupBy('category_id')->sortByDesc(fn ($g) => $g->count())->first()?->first()?->category?->nama ?? '-',
-            'top_bank' => $dokumen->groupBy('bank_id')->sortByDesc(fn ($g) => $g->count())->first()?->first()?->bank?->nama ?? '-',
+            'top_category' => $topCategoryGroup?->first()?->category?->nama ?? '-',
+            'top_category_count' => $topCategoryGroup?->count() ?? 0,
+            'top_bank' => $topBankGroup?->first()?->bank?->nama ?? '-',
+            'top_bank_count' => $topBankGroup?->count() ?? 0,
         ];
+
+        $pencetak = auth()->user();
 
         $filterDesc = $this->getFilterDescription($request);
         $this->logActivity('CETAK_PDF', "Mencetak laporan dokumen ({$filterDesc})");
 
-        $pdf = Pdf::loadView('laporan.pdf', compact('dokumen', 'rentangWaktu', 'stats'))
-            ->setPaper('a4', 'landscape');
+        $pdf = Pdf::loadView('laporan.pdf', compact('dokumen', 'rentangWaktu', 'stats', 'pencetak'))
+            ->setPaper('a4', 'portrait');
 
         return $pdf->stream('Laporan_Dokumen_SIPSR_'.date('Y-m-d').'.pdf');
     }
