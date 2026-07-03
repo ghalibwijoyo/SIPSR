@@ -70,7 +70,7 @@
                         {{-- Active Filter Tags --}}
                         <div class="d-flex flex-wrap gap-2 ms-2">
                             @if(request('search'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal">Pencarian: <strong>{{ request('search') }}</strong></span>
                                     <a href="{{ route('aktivitas.index', request()->except(['search', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
@@ -78,23 +78,36 @@
                                 </span>
                             @endif
                             @if(request('tanggal_dari') || request('tanggal_sampai'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal">Tanggal: <strong>{{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}</strong></span>
                                     <a href="{{ route('aktivitas.index', request()->except(['tanggal_dari', 'tanggal_sampai', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
                                 </span>
                             @endif
+                            @if(request('jenis_aktivitas'))
+                                @foreach((array)request('jenis_aktivitas') as $jId)
+                                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2 d-flex align-items-center gap-2">
+                                        <span class="fw-normal">Aktivitas: <strong>{{ str_replace('_', ' ', $jId) }}</strong></span>
+                                        <a href="{{ route('aktivitas.index', array_merge(request()->except(['jenis_aktivitas', 'page']), ['jenis_aktivitas' => array_diff((array)request('jenis_aktivitas'), [$jId])])) }}" class="text-muted hover-danger text-decoration-none">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        </a>
+                                    </span>
+                                @endforeach
+                            @endif
                             @if(request('user_id'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal">Pengguna Difilter</span>
-                                    <a href="{{ route('aktivitas.index', request()->except(['user_id', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
-                                        <i class="bi bi-x-circle-fill"></i>
-                                    </a>
-                                </span>
+                                @foreach((array)request('user_id') as $uId)
+                                    @php $uName = collect($users)->firstWhere('id', $uId)->nama_lengkap ?? 'Unknown'; @endphp
+                                    <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 d-flex align-items-center gap-2">
+                                        <span class="fw-normal">Pengguna: <strong>{{ $uName }}</strong></span>
+                                        <a href="{{ route('aktivitas.index', array_merge(request()->except(['user_id', 'page']), ['user_id' => array_diff((array)request('user_id'), [$uId])])) }}" class="text-muted hover-danger text-decoration-none">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        </a>
+                                    </span>
+                                @endforeach
                             @endif
                             @if(request('ip_address'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
+                                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal">IP: <strong>{{ request('ip_address') }}</strong></span>
                                     <a href="{{ route('aktivitas.index', request()->except(['ip_address', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
@@ -102,7 +115,7 @@
                                 </span>
                             @endif
                             @if(request('user_agent'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
+                                <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis border border-danger-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal">Browser Difilter</span>
                                     <a href="{{ route('aktivitas.index', request()->except(['user_agent', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
@@ -155,145 +168,154 @@
                 />
 
                 <!-- Jenis Aktivitas -->
-                <div class="mb-4">
-                    <label
-                        for="jenis_aktivitas"
-                        class="form-label small fw-bold"
-                        >Jenis Aktivitas</label
-                    >
-                    <select
-                        name="jenis_aktivitas"
-                        id="jenis_aktivitas"
-                        class="form-select tom-select"
-                        data-placeholder="Semua Aktivitas"
-                    >
-                        <option value="">Semua Aktivitas</option>
-                        @foreach ($jenisAktivitasList as $jenis)
-                            <option
-                                value="{{ $jenis }}"
-                                {{ request('jenis_aktivitas') == $jenis ? 'selected' : '' }}
-                            >
-                                {{ str_replace('_', ' ', $jenis) }}
-                            </option>
-                        @endforeach
-                    </select>
+                <div class="card bg-success-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label
+                            for="jenis_aktivitas"
+                            class="form-label small fw-bold"
+                            >Jenis Aktivitas</label
+                        >
+                        <select
+                            name="jenis_aktivitas[]"
+                            id="jenis_aktivitas"
+                            class="form-select tom-select"
+                            data-placeholder="Pilih Aktivitas"
+                            multiple
+                        >
+                            @foreach ($jenisAktivitasList as $jenis)
+                                <option
+                                    value="{{ $jenis }}"
+                                    {{ in_array($jenis, (array)request('jenis_aktivitas', [])) ? 'selected' : '' }}
+                                >
+                                    {{ str_replace('_', ' ', $jenis) }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
 
                 <!-- Pengguna -->
-                <div class="mb-4">
-                    <label for="user_id" class="form-label small fw-bold"
-                        >Pengguna</label
-                    >
-                    <select name="user_id" id="user_id" class="form-select tom-select" data-placeholder="Semua Pengguna">
-                        <option value="">Semua Pengguna</option>
-                        @foreach ($users as $user)
-                            <option
-                                value="{{ $user->id }}"
-                                {{ request('user_id') == $user->id ? 'selected' : '' }}
-                            >
-                                {{ $user->nama_lengkap }} ({{ $user->role }})
-                            </option>
-                        @endforeach
-                    </select>
+                <div class="card bg-warning-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label for="user_id" class="form-label small fw-bold"
+                            >Pengguna</label
+                        >
+                        <select name="user_id[]" id="user_id" class="form-select tom-select" data-placeholder="Pilih Pengguna" multiple>
+                            @foreach ($users as $user)
+                                <option
+                                    value="{{ $user->id }}"
+                                    {{ in_array($user->id, (array)request('user_id', [])) ? 'selected' : '' }}
+                                >
+                                    {{ $user->nama_lengkap }} ({{ $user->role }})
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
 
                 <!-- IP Address -->
-                <div class="mb-4">
-                    <label for="ip_address" class="form-label small fw-bold"
-                        >IP Address</label
-                    >
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="ip_address"
-                        name="ip_address"
-                        value="{{ request('ip_address') }}"
-                        placeholder="Contoh: 192.168.1.1"
-                    />
+                <div class="card bg-info-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label for="ip_address" class="form-label small fw-bold"
+                            >IP Address</label
+                        >
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="ip_address"
+                            name="ip_address"
+                            value="{{ request('ip_address') }}"
+                            placeholder="Contoh: 192.168.1.1"
+                        />
+                    </div>
                 </div>
 
                 <!-- User Agent -->
-                <div class="mb-4">
-                    <label for="user_agent" class="form-label small fw-bold"
-                        >Browser / Device</label
-                    >
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="user_agent"
-                        name="user_agent"
-                        value="{{ request('user_agent') }}"
-                        placeholder="Contoh: Chrome atau Windows"
-                    />
+                <div class="card bg-danger-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label for="user_agent" class="form-label small fw-bold"
+                            >Browser / Device</label
+                        >
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="user_agent"
+                            name="user_agent"
+                            value="{{ request('user_agent') }}"
+                            placeholder="Contoh: Chrome atau Windows"
+                        />
+                    </div>
                 </div>
 
                 <!-- Date Range -->
-                <div class="mb-4">
-                    <label class="form-label small fw-bold mb-3"
-                        >Rentang Waktu</label
-                    >
-                    <div class="row g-2 mb-3">
-                        <div class="col-6">
-                            <label
-                                for="tanggal_dari"
-                                class="form-label small text-muted mb-1"
-                                >Dari Tanggal</label
-                            >
-                            <input
-                                type="date"
-                                name="tanggal_dari"
-                                id="tanggal_dari"
-                                class="form-control form-control-sm"
-                                value="{{ request('tanggal_dari') }}"
-                                aria-label="Filter aktivitas dari tanggal"
-                            />
+                <div class="card bg-secondary-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label class="form-label small fw-bold mb-3"
+                            >Rentang Waktu</label
+                        >
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label
+                                    for="tanggal_dari"
+                                    class="form-label small text-muted mb-1"
+                                    >Dari Tanggal</label
+                                >
+                                <input
+                                    type="date"
+                                    name="tanggal_dari"
+                                    id="tanggal_dari"
+                                    class="form-control form-control-sm"
+                                    value="{{ request('tanggal_dari') }}"
+                                    aria-label="Filter aktivitas dari tanggal"
+                                />
+                            </div>
+                            <div class="col-6">
+                                <label
+                                    for="tanggal_sampai"
+                                    class="form-label small text-muted mb-1"
+                                    >Sampai Tanggal</label
+                                >
+                                <input
+                                    type="date"
+                                    name="tanggal_sampai"
+                                    id="tanggal_sampai"
+                                    class="form-control form-control-sm"
+                                    value="{{ request('tanggal_sampai') }}"
+                                    aria-label="Filter aktivitas sampai tanggal"
+                                />
+                            </div>
                         </div>
-                        <div class="col-6">
-                            <label
-                                for="tanggal_sampai"
-                                class="form-label small text-muted mb-1"
-                                >Sampai Tanggal</label
-                            >
-                            <input
-                                type="date"
-                                name="tanggal_sampai"
-                                id="tanggal_sampai"
-                                class="form-control form-control-sm"
-                                value="{{ request('tanggal_sampai') }}"
-                                aria-label="Filter aktivitas sampai tanggal"
-                            />
-                        </div>
-                    </div>
 
-                    <small class="text-muted d-block mb-2">Quick preset:</small>
-                    <div class="d-flex flex-wrap gap-2">
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
-                            data-days="0"
-                            onclick="setDateRange(0, 0); return false;"
-                            aria-label="Filter aktivitas hari ini"
-                        >
-                            Hari Ini
-                        </button>
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
-                            data-days="7"
-                            onclick="setDateRange(7, 0); return false;"
-                            aria-label="Filter aktivitas 1 minggu terakhir"
-                        >
-                            1 Minggu
-                        </button>
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
-                            data-days="30"
-                            onclick="setDateRange(30, 0); return false;"
-                            aria-label="Filter aktivitas 1 bulan terakhir"
-                        >
-                            1 Bulan
-                        </button>
+                        <small class="text-muted d-block mb-2">Quick preset:</small>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                                data-days="0"
+                                onclick="setDateRange(0, 0); return false;"
+                                aria-label="Filter aktivitas hari ini"
+                            >
+                                Hari Ini
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                                data-days="7"
+                                onclick="setDateRange(7, 0); return false;"
+                                aria-label="Filter aktivitas 1 minggu terakhir"
+                            >
+                                1 Minggu
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                                data-days="30"
+                                onclick="setDateRange(30, 0); return false;"
+                                aria-label="Filter aktivitas 1 bulan terakhir"
+                            >
+                                1 Bulan
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

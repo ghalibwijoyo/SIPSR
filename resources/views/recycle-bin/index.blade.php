@@ -76,7 +76,7 @@
                         {{-- Active Filter Tags --}}
                         <div class="d-flex flex-wrap gap-2 ms-2">
                             @if(request('search'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal">Pencarian: <strong>{{ request('search') }}</strong></span>
                                     <a href="{{ route('recycle-bin.index', request()->except(['search', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
@@ -84,20 +84,34 @@
                                 </span>
                             @endif
                             @if(request('tanggal_dari') || request('tanggal_sampai'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
                                     <span class="fw-normal">Tanggal: <strong>{{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}</strong></span>
                                     <a href="{{ route('recycle-bin.index', request()->except(['tanggal_dari', 'tanggal_sampai', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
                                 </span>
                             @endif
+                            @if(request('category_id'))
+                                @foreach((array)request('category_id') as $cId)
+                                    @php $cName = collect($categories)->firstWhere('id', $cId)->nama ?? 'Unknown'; @endphp
+                                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2 d-flex align-items-center gap-2">
+                                        <span class="fw-normal">Kategori: <strong>{{ $cName }}</strong></span>
+                                        <a href="{{ route('recycle-bin.index', array_merge(request()->except(['category_id', 'page']), ['category_id' => array_diff((array)request('category_id'), [$cId])])) }}" class="text-muted hover-danger text-decoration-none">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        </a>
+                                    </span>
+                                @endforeach
+                            @endif
                             @if(request('deleted_by'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal">Dihapus Oleh Difilter</span>
-                                    <a href="{{ route('recycle-bin.index', request()->except(['deleted_by', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
-                                        <i class="bi bi-x-circle-fill"></i>
-                                    </a>
-                                </span>
+                                @foreach((array)request('deleted_by') as $dId)
+                                    @php $dName = collect($users)->firstWhere('id', $dId)->nama_lengkap ?? 'Unknown'; @endphp
+                                    <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 d-flex align-items-center gap-2">
+                                        <span class="fw-normal">Dihapus Oleh: <strong>{{ $dName }}</strong></span>
+                                        <a href="{{ route('recycle-bin.index', array_merge(request()->except(['deleted_by', 'page']), ['deleted_by' => array_diff((array)request('deleted_by'), [$dId])])) }}" class="text-muted hover-danger text-decoration-none">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        </a>
+                                    </span>
+                                @endforeach
                             @endif
                             
                             @if(!empty(array_filter([request('search'), request('category_id'), request('deleted_by'), request('tanggal_dari'), request('tanggal_sampai'), request('trash_age')])))
@@ -145,152 +159,160 @@
                 />
 
                 <!-- Category -->
-                <div class="mb-4">
-                    <label
-                        for="filter-category"
-                        class="form-label small fw-bold"
-                        >Kategori</label
-                    >
-                    <select
-                        class="form-select tom-select"
-                        id="filter-category"
-                        name="category_id"
-                        data-placeholder="Semua Kategori"
-                    >
-                        <option value="">Semua Kategori</option>
-                        @foreach ($categories as $category)
-                            <option
-                                value="{{ $category->id }}"
-                                {{ request('category_id') == $category->id ? 'selected' : '' }}
-                            >
-                                {{ $category->nama }}
-                            </option>
-                        @endforeach
-                    </select>
+                <div class="card bg-success-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label
+                            for="filter-category"
+                            class="form-label small fw-bold"
+                            >Kategori</label
+                        >
+                        <select
+                            class="form-select tom-select"
+                            id="filter-category"
+                            name="category_id[]"
+                            data-placeholder="Pilih Kategori"
+                            multiple
+                        >
+                            @foreach ($categories as $category)
+                                <option
+                                    value="{{ $category->id }}"
+                                    {{ in_array($category->id, (array)request('category_id', [])) ? 'selected' : '' }}
+                                >
+                                    {{ $category->nama }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
 
                 <!-- Trash Age -->
-                <div class="mb-4">
-                    <label
-                        for="filter-trash-age"
-                        class="form-label small fw-bold"
-                        >Usia Sampah</label
-                    >
-                    <select
-                        class="form-select tom-select"
-                        id="filter-trash-age"
-                        name="trash_age"
-                        data-placeholder="Semua Waktu"
-                    >
-                        <option value="">Semua Waktu</option>
-                        <option
-                            value="new"
-                            {{ request('trash_age') == 'new' ? 'selected' : '' }}
+                <div class="card bg-danger-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label
+                            for="filter-trash-age"
+                            class="form-label small fw-bold"
+                            >Usia Sampah</label
                         >
-                            < 7 Hari
-                        </option>
-                        <option
-                            value="medium"
-                            {{ request('trash_age') == 'medium' ? 'selected' : '' }}
+                        <select
+                            class="form-select tom-select"
+                            id="filter-trash-age"
+                            name="trash_age"
+                            data-placeholder="Semua Waktu"
                         >
-                            7 - 20 Hari
-                        </option>
-                        <option
-                            value="old"
-                            {{ request('trash_age') == 'old' ? 'selected' : '' }}
-                        >
-                            > 20 Hari (Kritis)
-                        </option>
-                    </select>
+                            <option value="">Semua Waktu</option>
+                            <option
+                                value="new"
+                                {{ request('trash_age') == 'new' ? 'selected' : '' }}
+                            >
+                                < 7 Hari
+                            </option>
+                            <option
+                                value="medium"
+                                {{ request('trash_age') == 'medium' ? 'selected' : '' }}
+                            >
+                                7 - 20 Hari
+                            </option>
+                            <option
+                                value="old"
+                                {{ request('trash_age') == 'old' ? 'selected' : '' }}
+                            >
+                                > 20 Hari (Kritis)
+                            </option>
+                        </select>
+                    </div>
                 </div>
 
                 <!-- Deleted By -->
-                <div class="mb-4">
-                    <label
-                        for="filter-deleted-by"
-                        class="form-label small fw-bold"
-                        >Dihapus Oleh</label
-                    >
-                    <select
-                        class="form-select tom-select"
-                        id="filter-deleted-by"
-                        name="deleted_by"
-                        data-placeholder="Semua User"
-                    >
-                        <option value="">Semua User</option>
-                        @foreach ($users as $user)
-                            <option
-                                value="{{ $user->id }}"
-                                {{ request('deleted_by') == $user->id ? 'selected' : '' }}
-                            >
-                                {{ $user->nama_lengkap }}
-                            </option>
-                        @endforeach
-                    </select>
+                <div class="card bg-warning-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label
+                            for="filter-deleted-by"
+                            class="form-label small fw-bold"
+                            >Dihapus Oleh</label
+                        >
+                        <select
+                            class="form-select tom-select"
+                            id="filter-deleted-by"
+                            name="deleted_by[]"
+                            data-placeholder="Pilih User"
+                            multiple
+                        >
+                            @foreach ($users as $user)
+                                <option
+                                    value="{{ $user->id }}"
+                                    {{ in_array($user->id, (array)request('deleted_by', [])) ? 'selected' : '' }}
+                                >
+                                    {{ $user->nama_lengkap }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
 
                 <!-- Date Range -->
-                <div class="mb-4">
-                    <label class="form-label small fw-bold mb-3"
-                        >Tanggal Dihapus</label
-                    >
-                    <div class="row g-2 mb-3">
-                        <div class="col-6">
-                            <label
-                                for="tanggal_dari"
-                                class="form-label small text-muted mb-1"
-                                >Dari Tanggal</label
-                            >
-                            <input
-                                type="date"
-                                name="tanggal_dari"
-                                id="tanggal_dari"
-                                class="form-control form-control-sm"
-                                value="{{ request('tanggal_dari') }}"
-                            />
+                <div class="card bg-secondary-subtle border-0 mb-3">
+                    <div class="card-body p-3">
+                        <label class="form-label small fw-bold mb-3"
+                            >Tanggal Dihapus</label
+                        >
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label
+                                    for="tanggal_dari"
+                                    class="form-label small text-muted mb-1"
+                                    >Dari Tanggal</label
+                                >
+                                <input
+                                    type="date"
+                                    name="tanggal_dari"
+                                    id="tanggal_dari"
+                                    class="form-control form-control-sm"
+                                    value="{{ request('tanggal_dari') }}"
+                                />
+                            </div>
+                            <div class="col-6">
+                                <label
+                                    for="tanggal_sampai"
+                                    class="form-label small text-muted mb-1"
+                                    >Sampai Tanggal</label
+                                >
+                                <input
+                                    type="date"
+                                    name="tanggal_sampai"
+                                    id="tanggal_sampai"
+                                    class="form-control form-control-sm"
+                                    value="{{ request('tanggal_sampai') }}"
+                                />
+                            </div>
                         </div>
-                        <div class="col-6">
-                            <label
-                                for="tanggal_sampai"
-                                class="form-label small text-muted mb-1"
-                                >Sampai Tanggal</label
-                            >
-                            <input
-                                type="date"
-                                name="tanggal_sampai"
-                                id="tanggal_sampai"
-                                class="form-control form-control-sm"
-                                value="{{ request('tanggal_sampai') }}"
-                            />
-                        </div>
-                    </div>
 
-                    <small class="text-muted d-block mb-2">Quick preset:</small>
-                    <div class="d-flex flex-wrap gap-2">
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
-                            data-days="0"
-                            onclick="setDateRange(0, 0); return false;"
-                        >
-                            Hari Ini
-                        </button>
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
-                            data-days="7"
-                            onclick="setDateRange(7, 0); return false;"
-                        >
-                            1 Minggu
-                        </button>
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
-                            data-days="30"
-                            onclick="setDateRange(30, 0); return false;"
-                        >
-                            1 Bulan
-                        </button>
+                        <small class="text-muted d-block mb-2">Quick preset:</small>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                                data-days="0"
+                                onclick="setDateRange(0, 0); return false;"
+                            >
+                                Hari Ini
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                                data-days="7"
+                                onclick="setDateRange(7, 0); return false;"
+                            >
+                                1 Minggu
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                                data-days="30"
+                                onclick="setDateRange(30, 0); return false;"
+                            >
+                                1 Bulan
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

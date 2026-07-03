@@ -17,12 +17,20 @@ class ActivityLogController extends Controller
 
         // ── Filter: jenis_aktivitas ────────────────────────
         if ($request->filled('jenis_aktivitas')) {
-            $query->where('jenis_aktivitas', $request->jenis_aktivitas);
+            if (is_array($request->jenis_aktivitas)) {
+                $query->whereIn('jenis_aktivitas', $request->jenis_aktivitas);
+            } else {
+                $query->where('jenis_aktivitas', $request->jenis_aktivitas);
+            }
         }
 
         // ── Filter: user_id ────────────────────────────────
         if ($request->filled('user_id')) {
-            $query->where('user_id', $request->user_id);
+            if (is_array($request->user_id)) {
+                $query->whereIn('user_id', $request->user_id);
+            } else {
+                $query->where('user_id', $request->user_id);
+            }
         }
 
 

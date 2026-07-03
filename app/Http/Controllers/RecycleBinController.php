@@ -60,7 +60,11 @@ class RecycleBinController extends Controller
 
         // ── Filter: deleted_by ──────────────────────────────
         if ($request->filled('deleted_by') && $request->deleted_by) {
-            $query->where('deleted_by_id', $request->deleted_by);
+            if (is_array($request->deleted_by)) {
+                $query->whereIn('deleted_by_id', $request->deleted_by);
+            } else {
+                $query->where('deleted_by_id', $request->deleted_by);
+            }
         }
 
 

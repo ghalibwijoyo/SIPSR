@@ -69,17 +69,20 @@ class Document extends Model
 
     public function scopeByCategory($query, $categoryId)
     {
-        return $categoryId ? $query->where('category_id', $categoryId) : $query;
+        if (empty($categoryId)) return $query;
+        return is_array($categoryId) ? $query->whereIn('category_id', $categoryId) : $query->where('category_id', $categoryId);
     }
 
     public function scopeByBank($query, $bankId)
     {
-        return $bankId ? $query->where('bank_id', $bankId) : $query;
+        if (empty($bankId)) return $query;
+        return is_array($bankId) ? $query->whereIn('bank_id', $bankId) : $query->where('bank_id', $bankId);
     }
 
     public function scopeByUploader($query, $uploaderId)
     {
-        return $uploaderId ? $query->where('uploader_id', $uploaderId) : $query;
+        if (empty($uploaderId)) return $query;
+        return is_array($uploaderId) ? $query->whereIn('uploader_id', $uploaderId) : $query->where('uploader_id', $uploaderId);
     }
 
     public function scopeDateRange($query, $from, $to)
