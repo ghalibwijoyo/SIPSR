@@ -155,9 +155,9 @@
 <body>
     {{-- ── Header ──────────────────────────────────── --}}
     <div class="header">
-        <h3>PTPN IV REGIONAL IV</h3>
+        <h3>LAPORAN ARSIP DOKUMEN</h3>
         <h4>Bidang PSR Bagian Tanaman</h4>
-        <div class="report-title">LAPORAN DOKUMEN ARSIP — ArsiPSR</div>
+        <div class="report-title">PTPN IV REGIONAL IV</div>
         <div class="report-period">Periode: {{ $rentangWaktu }}</div>
     </div>
 
