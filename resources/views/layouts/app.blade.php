@@ -13,6 +13,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>@yield ('title', 'ArsiPSR')</title>
     <link rel="icon" href="{{ asset('logo.png') }}" type="image/png" />
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
     @vite (['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .quick-filter-dropdown:hover .dropdown-menu {
@@ -47,5 +48,20 @@
     @yield ('modals')
 
     @stack ('scripts')
+
+    {{-- Tom Select --}}
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.tom-select').forEach(function (el) {
+                if (el.tomselect) return;
+                new TomSelect(el, {
+                    create: false,
+                    allowEmptyOption: true,
+                    placeholder: el.getAttribute('data-placeholder') || 'Pilih...',
+                });
+            });
+        });
+    </script>
 </body>
 </html>

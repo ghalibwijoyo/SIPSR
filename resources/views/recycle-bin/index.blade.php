@@ -149,11 +149,12 @@
                         >Kategori</label
                     >
                     <select
-                        class="form-select"
+                        class="form-select tom-select"
                         id="filter-category"
                         name="category_id"
+                        data-placeholder="Semua Kategori"
                     >
-                        <option value="">-- Semua Kategori --</option>
+                        <option value="">Semua Kategori</option>
                         @foreach ($categories as $category)
                             <option
                                 value="{{ $category->id }}"
@@ -173,11 +174,12 @@
                         >Usia Sampah</label
                     >
                     <select
-                        class="form-select"
+                        class="form-select tom-select"
                         id="filter-trash-age"
                         name="trash_age"
+                        data-placeholder="Semua Waktu"
                     >
-                        <option value="">-- Semua Waktu --</option>
+                        <option value="">Semua Waktu</option>
                         <option
                             value="new"
                             {{ request('trash_age') == 'new' ? 'selected' : '' }}
@@ -207,11 +209,12 @@
                         >Dihapus Oleh</label
                     >
                     <select
-                        class="form-select"
+                        class="form-select tom-select"
                         id="filter-deleted-by"
                         name="deleted_by"
+                        data-placeholder="Semua User"
                     >
-                        <option value="">-- Semua User --</option>
+                        <option value="">Semua User</option>
                         @foreach ($users as $user)
                             <option
                                 value="{{ $user->id }}"

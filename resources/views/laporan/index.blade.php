@@ -147,10 +147,11 @@
                     <select
                         name="category_id"
                         id="laporan_category_filter"
-                        class="form-select"
+                        class="form-select tom-select"
                         aria-label="Filter berdasarkan kategori dokumen"
+                        data-placeholder="Semua Kategori"
                     >
-                        <option value="">-- Semua Kategori --</option>
+                        <option value="">Semua Kategori</option>
                         @foreach ($categories as $cat)
                             <option
                                 value="{{ $cat->id }}"
@@ -172,10 +173,11 @@
                     <select
                         name="bank_id"
                         id="laporan_bank_filter"
-                        class="form-select"
+                        class="form-select tom-select"
                         aria-label="Filter berdasarkan bank"
+                        data-placeholder="Semua Bank"
                     >
-                        <option value="">-- Semua Bank --</option>
+                        <option value="">Semua Bank</option>
                         @foreach ($banks as $bank)
                             <option
                                 value="{{ $bank->id }}"
@@ -197,10 +199,11 @@
                     <select
                         name="uploader_id"
                         id="laporan_uploader_filter"
-                        class="form-select"
+                        class="form-select tom-select"
                         aria-label="Filter berdasarkan pengunggah dokumen"
+                        data-placeholder="Semua Pengguna"
                     >
-                        <option value="">-- Semua Pengguna --</option>
+                        <option value="">Semua Pengguna</option>
                         @foreach ($users as $user)
                             <option
                                 value="{{ $user->id }}"

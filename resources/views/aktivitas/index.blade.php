@@ -161,9 +161,10 @@
                     <select
                         name="jenis_aktivitas"
                         id="jenis_aktivitas"
-                        class="form-select"
+                        class="form-select tom-select"
+                        data-placeholder="Semua Aktivitas"
                     >
-                        <option value="">-- Semua Aktivitas --</option>
+                        <option value="">Semua Aktivitas</option>
                         @foreach ($jenisAktivitasList as $jenis)
                             <option
                                 value="{{ $jenis }}"
@@ -180,8 +181,8 @@
                     <label for="user_id" class="form-label small fw-bold"
                         >Pengguna</label
                     >
-                    <select name="user_id" id="user_id" class="form-select">
-                        <option value="">-- Semua Pengguna --</option>
+                    <select name="user_id" id="user_id" class="form-select tom-select" data-placeholder="Semua Pengguna">
+                        <option value="">Semua Pengguna</option>
                         @foreach ($users as $user)
                             <option
                                 value="{{ $user->id }}"
