@@ -106,6 +106,9 @@
                         </div>
                     </div>
                 </div>
+            </form>
+        </div>
+    </div>
 
     @section('modals')
     {{-- Offcanvas Advanced Filter Panel --}}

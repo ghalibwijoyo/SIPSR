@@ -61,7 +61,9 @@
                     </div>
                 </div>
 
-                        {{-- Active Filter Tags --}}
+                {{-- Active Filter Tags --}}
+                <div class="col-12 mt-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                         <div class="d-flex flex-wrap gap-2 ms-2">
                             @if(request('search'))
                                 <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
@@ -95,13 +97,24 @@
                                     </a>
                                 </span>
                             @endif
+                            @if(request('format'))
+                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
+                                    <span class="fw-normal">Format: <strong>{{ strtoupper(implode(', ', (array)request('format'))) }}</strong></span>
+                                    <a href="{{ route('laporan.index', request()->except(['format', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
+                                        <i class="bi bi-x-circle-fill"></i>
+                                    </a>
+                                </span>
+                            @endif
                             
-                            @if(!empty(array_filter([request('search'), request('category_id'), request('uploader_id'), request('tanggal_dari'), request('tanggal_sampai'), request('bank_id')])))
+                            @if(!empty(array_filter([request('search'), request('category_id'), request('uploader_id'), request('tanggal_dari'), request('tanggal_sampai'), request('format'), request('bank_id')])))
                                 <a href="{{ route('laporan.index') }}" class="btn btn-sm btn-link text-danger text-decoration-none">Reset Semua</a>
                             @endif
                         </div>
                     </div>
                 </div>
+            </form>
+        </div>
+    </div>
 
     @section('modals')
     {{-- Offcanvas Advanced Filter Panel --}}

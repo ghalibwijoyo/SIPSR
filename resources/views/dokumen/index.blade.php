@@ -68,7 +68,7 @@
                     </div>
                 </div>
 
-                Active Filter Tags
+                <!-- Active Filter Tags -->
                 <div class="col-12 mt-2">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         
@@ -101,7 +101,7 @@
                             @endif
                             @if(request('format'))
                                 <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal">Format: <strong>{{ strtoupper(request('format')) }}</strong></span>
+                                    <span class="fw-normal">Format: <strong>{{ strtoupper(implode(', ', (array)request('format'))) }}</strong></span>
                                     <a href="{{ route('dokumen.index', request()->except(['format', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
@@ -122,6 +122,9 @@
                         </div>
                     </div>
                 </div>
+            </form>
+        </div>
+    </div>
 
     @section('modals')
     {{-- Offcanvas Advanced Filter Panel --}}
