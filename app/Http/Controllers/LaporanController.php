@@ -152,6 +152,7 @@ class LaporanController extends Controller
             ->byCategory($request->category_id)
             ->byBank($request->bank_id)
             ->byUploader($request->uploader_id)
+            ->byFormat($request->format)
             ->dateRange($request->tanggal_dari, $request->tanggal_sampai);
 
 

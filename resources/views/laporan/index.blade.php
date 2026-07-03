@@ -214,6 +214,48 @@
                         @endforeach
                     </select>
                 </div>
+                {{-- Format File --}}
+                <div class="mb-4">
+                    <label class="form-label small fw-bold mb-2">Format File</label>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="format[]" value="pdf" id="format_pdf" {{ in_array('pdf', (array)request('format', [])) ? 'checked' : '' }} />
+                                <label class="form-check-label small" for="format_pdf">PDF</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="format[]" value="doc" id="format_doc" {{ in_array('doc', (array)request('format', [])) ? 'checked' : '' }} />
+                                <label class="form-check-label small" for="format_doc">DOC / DOCX</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="format[]" value="xls" id="format_xls" {{ in_array('xls', (array)request('format', [])) ? 'checked' : '' }} />
+                                <label class="form-check-label small" for="format_xls">XLS / XLSX</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="format[]" value="ppt" id="format_ppt" {{ in_array('ppt', (array)request('format', [])) ? 'checked' : '' }} />
+                                <label class="form-check-label small" for="format_ppt">PPT / PPTX</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="format[]" value="img" id="format_img" {{ in_array('img', (array)request('format', [])) ? 'checked' : '' }} />
+                                <label class="form-check-label small" for="format_img">JPG / PNG</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="format[]" value="zip" id="format_zip" {{ in_array('zip', (array)request('format', [])) ? 'checked' : '' }} />
+                                <label class="form-check-label small" for="format_zip">ZIP / RAR</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 {{-- Date Range --}}
                 <div class="mb-4">
