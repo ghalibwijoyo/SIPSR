@@ -810,6 +810,9 @@
                         if (tableContainer)
                             tableContainer.style.opacity = "0.5";
 
+                        const searchSubmitBtn = searchForm.querySelector('button[type="submit"]');
+                        if (searchSubmitBtn) searchSubmitBtn.classList.add("is-loading");
+
                         fetch(url, {
                             headers: { "X-Requested-With": "XMLHttpRequest" },
                         })
@@ -831,6 +834,7 @@
                                 window.history.pushState({}, "", url);
                                 if (tableContainer)
                                     tableContainer.style.opacity = "1";
+                                if (searchSubmitBtn) searchSubmitBtn.classList.remove("is-loading");
                             })
                             .catch(() => {
                                 searchForm.submit(); // Fallback
