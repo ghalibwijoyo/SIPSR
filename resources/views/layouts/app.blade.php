@@ -69,7 +69,6 @@
                 if (el.tomselect) return;
                 new TomSelect(el, {
                     create: false,
-                    allowEmptyOption: true,
                     placeholder: el.getAttribute('data-placeholder') || 'Pilih...',
                 });
             });

@@ -149,7 +149,7 @@
                                     name="bank_id"
                                     data-placeholder="Pilih Bank (Opsional)"
                                 >
-                                    <option value="" disabled selected hidden>Pilih Bank (Opsional)</option>
+                                    <option value=""></option>
                                     @foreach ($banks as $bank)
                                         <option
                                             value="{{ $bank->id }}"
@@ -181,7 +181,7 @@
                                     data-placeholder="Pilih Kategori"
                                     required
                                 >
-                                    <option value="" disabled selected hidden>Pilih Kategori</option>
+                                    <option value=""></option>
                                     @foreach ($categories as $cat)
                                         <option
                                             value="{{ $cat->id }}"
