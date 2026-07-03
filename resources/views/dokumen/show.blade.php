@@ -607,12 +607,6 @@
                         class="btn btn-primary"
                         id="btn-generate-link"
                     >
-                        <span
-                            class="spinner-border spinner-border-sm d-none me-1"
-                            role="status"
-                            aria-hidden="true"
-                            id="generate-spinner"
-                        ></span>
                         <i class="bi bi-link-45deg me-1" id="generate-icon"></i
                         >Buat Tautan
                     </button>
@@ -762,8 +756,7 @@
                 btnGenerate.addEventListener("click", async function () {
                     // Show loading state
                     btnGenerate.disabled = true;
-                    spinner.classList.remove("d-none");
-                    icon.classList.add("d-none");
+                    btnGenerate.classList.add("is-loading");
 
                     try {
                         const isPermanent =
@@ -809,8 +802,7 @@
                         alert("Terjadi kesalahan sistem.");
                         btnGenerate.disabled = false;
                     } finally {
-                        spinner.classList.add("d-none");
-                        icon.classList.remove("d-none");
+                        btnGenerate.classList.remove("is-loading");
                     }
                 });
             }

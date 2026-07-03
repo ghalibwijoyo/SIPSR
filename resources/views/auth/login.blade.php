@@ -138,7 +138,7 @@
                 
                 // Set loading state
                 btnLogin.disabled = true;
-                btnLogin.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Loading...';
+                btnLogin.classList.add("is-loading");
                 errorContainer.innerHTML = ''; // Clear previous error
                 
                 try {
@@ -165,6 +165,8 @@
                                 <button type="button" class="btn-close btn-close-sm" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         `;
+                        btnLogin.disabled = false;
+                        btnLogin.classList.remove("is-loading");
                         
                         // Picu animasi denyut merah di canvas
                         window.dispatchEvent(new Event('loginFailed'));
@@ -181,7 +183,7 @@
                 } finally {
                     // Reset button state
                     btnLogin.disabled = false;
-                    btnLogin.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i>Masuk';
+                    btnLogin.classList.remove("is-loading");
                 }
             });
         }

@@ -453,21 +453,20 @@
                         class="form-label mb-0 small text-muted"
                         >Tampilkan:</label
                     >
-                    <select
-                        class="form-select form-select-sm"
-                        id="per-page"
-                        style="width: auto"
-                        onchange="updatePerPage(this.value)"
-                    >
-                        @foreach ([50, 100, 250, 500] as $pp)
-                            <option
-                                value="{{ $pp }}"
-                                {{ request('per_page', 50) == $pp ? 'selected' : '' }}
-                            >
-                                {{ $pp }}
-                            </option>
-                        @endforeach
-                    </select>
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm border dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="per-page">
+                            {{ request('per_page', 50) }}
+                        </button>
+                        <ul class="dropdown-menu shadow-sm" style="min-width: 80px;">
+                            @foreach ([50, 100, 250, 500] as $pp)
+                                <li>
+                                    <button class="dropdown-item {{ request('per_page', 50) == $pp ? 'active' : '' }}" onclick="updatePerPage({{ $pp }})">
+                                        {{ $pp }}
+                                    </button>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -912,8 +911,7 @@
                     const submitBtn = this.querySelector('button[type="submit"]');
                     if (submitBtn) {
                         submitBtn.disabled = true;
-                        submitBtn.innerHTML =
-                            '<span class="spinner-border spinner-border-sm me-2"></span>Sedang memproses...';
+                        submitBtn.classList.add("is-loading");
                     }
                 });
             }

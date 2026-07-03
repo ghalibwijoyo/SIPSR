@@ -110,6 +110,47 @@
                     }
                 });
             }
+
+            // Advanced Filter Offcanvas Hover Logic
+            if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                let offcanvasTimeout;
+                document.querySelectorAll('[data-bs-toggle="offcanvas"][data-bs-target="#advancedFilter"], [data-bs-toggle="offcanvas"][data-bs-target="#laporanAdvancedFilter"]').forEach(function (btn) {
+                    let targetSelector = btn.getAttribute('data-bs-target');
+                    let offcanvasElement = document.querySelector(targetSelector);
+                    if (offcanvasElement) {
+                        let bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement) || new bootstrap.Offcanvas(offcanvasElement);
+                        
+                        btn.addEventListener('mouseenter', function () {
+                            clearTimeout(offcanvasTimeout);
+                            offcanvasTimeout = setTimeout(() => {
+                                bsOffcanvas.show();
+                            }, 500);
+                        });
+
+                        btn.addEventListener('mouseleave', function () {
+                            clearTimeout(offcanvasTimeout);
+                            offcanvasTimeout = setTimeout(() => {
+                                bsOffcanvas.hide();
+                            }, 500);
+                        });
+
+                        offcanvasElement.addEventListener('mouseenter', function () {
+                            clearTimeout(offcanvasTimeout);
+                        });
+
+                        offcanvasElement.addEventListener('mouseleave', function () {
+                            clearTimeout(offcanvasTimeout);
+                            offcanvasTimeout = setTimeout(() => {
+                                bsOffcanvas.hide();
+                            }, 500);
+                        });
+
+                        btn.addEventListener('click', function () {
+                            clearTimeout(offcanvasTimeout);
+                        });
+                    }
+                });
+            }
         });
     </script>
 </body>

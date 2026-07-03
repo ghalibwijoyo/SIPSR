@@ -614,29 +614,53 @@ tr {
 }
 
 /* ─── Loading State ─────────────────────────────────────── */
+.sipsr-spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid rgba(var(--sipsr-primary-rgb), 0.15);
+    border-top-color: var(--sipsr-primary);
+    border-radius: 50%;
+    animation: sipsr-spin 0.75s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+@keyframes sipsr-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .btn.is-loading {
     position: relative;
     pointer-events: none;
     color: transparent !important;
 }
 
+.btn.is-loading > * {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
 .btn.is-loading::after {
     content: "";
     position: absolute;
-    width: 1rem;
-    height: 1rem;
-    top: calc(50% - 0.5rem);
-    left: calc(50% - 0.5rem);
+    width: 1.25rem;
+    height: 1.25rem;
+    top: calc(50% - 0.625rem);
+    left: calc(50% - 0.625rem);
     border: 2px solid rgba(255, 255, 255, 0.5);
     border-top-color: #fff;
     border-radius: 50%;
-    animation: spinner-border 0.75s linear infinite;
+    animation: sipsr-spin 0.75s linear infinite;
 }
 
 .btn-light.is-loading::after,
-.btn-outline-secondary.is-loading::after {
-    border: 2px solid rgba(0, 0, 0, 0.2);
-    border-top-color: #333;
+.btn-outline-secondary.is-loading::after,
+.btn-warning.is-loading::after,
+.btn-info.is-loading::after {
+    border: 2px solid rgba(var(--sipsr-primary-rgb), 0.15);
+    border-top-color: var(--sipsr-primary);
 }
 
 /* ─── Forms ─────────────────────────────────────────────── */
