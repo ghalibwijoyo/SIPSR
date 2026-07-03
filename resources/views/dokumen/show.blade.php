@@ -559,17 +559,7 @@
                                     max="168"
                                     step="1"
                                     value="168"
-                                    list="magnetic-points"
                                 />
-                                <datalist id="magnetic-points">
-                                    <option value="24"></option>
-                                    <option value="48"></option>
-                                    <option value="72"></option>
-                                    <option value="96"></option>
-                                    <option value="120"></option>
-                                    <option value="144"></option>
-                                    <option value="168"></option>
-                                </datalist>
                             </div>
                         </div>
                     </div>
@@ -718,36 +708,38 @@
             }
 
             if (durationInput && durationValue && isPermanentToggle) {
+                const turnOffPermanent = () => {
+                    if (isPermanentToggle.checked) {
+                        isPermanentToggle.checked = false;
+                        isPermanentToggle.dispatchEvent(new Event("change"));
+                    }
+                };
+
+                durationInput.addEventListener("mousedown", turnOffPermanent);
+                durationInput.addEventListener("touchstart", turnOffPermanent, {passive: true});
+
                 durationInput.addEventListener("input", function () {
+                    turnOffPermanent();
                     durationValue.textContent = formatDuration(this.value);
-                    // Bouncy text effect
-                    durationValue.style.transform = "scale(1.15)";
-                    setTimeout(() => {
-                        durationValue.style.transform = "scale(1)";
-                    }, 150);
                 });
 
                 isPermanentToggle.addEventListener("change", function () {
                     if (this.checked) {
-                        durationInput.disabled = true;
                         durationValue.textContent = "Permanen";
                         durationValue.classList.replace(
                             "bg-sipsr-primary",
                             "bg-primary",
                         );
                         sliderContainer.style.opacity = "0.3";
-                        sliderContainer.style.pointerEvents = "none";
                         sliderContainer.style.filter = "grayscale(100%)";
                         if (durationLabel) durationLabel.style.opacity = "0.3";
                     } else {
-                        durationInput.disabled = false;
                         durationValue.textContent = formatDuration(durationInput.value);
                         durationValue.classList.replace(
                             "bg-primary",
                             "bg-sipsr-primary",
                         );
                         sliderContainer.style.opacity = "1";
-                        sliderContainer.style.pointerEvents = "auto";
                         sliderContainer.style.filter = "grayscale(0%)";
                         if (durationLabel) durationLabel.style.opacity = "1";
                     }
