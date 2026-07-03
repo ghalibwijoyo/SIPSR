@@ -16,9 +16,9 @@
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
     @vite (['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        .quick-filter-dropdown:hover .dropdown-menu {
-            display: block;
-            margin-top: 0;
+        /* Restrict dropdown wrapper width in tables to prevent accidental hover */
+        td .dropdown {
+            display: inline-block;
         }
         /* Fix z-index stacking for offcanvas filter cards */
         .offcanvas-body .card:nth-child(1) { z-index: 10; }
@@ -67,11 +67,41 @@
         document.addEventListener('DOMContentLoaded', function () {
             document.querySelectorAll('.tom-select').forEach(function (el) {
                 if (el.tomselect) return;
-                new TomSelect(el, {
+                let ts = new TomSelect(el, {
                     create: false,
                     placeholder: el.getAttribute('data-placeholder') || 'Pilih...',
                 });
+                
+                // Buka otomatis saat hover (hanya perangkat mouse)
+                if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                    ts.wrapper.addEventListener('mouseenter', () => {
+                        if (!ts.isOpen) ts.open();
+                    });
+                    ts.wrapper.addEventListener('mouseleave', () => {
+                        // Tutup jika mouse keluar, kecuali pengguna sedang mengetik (input text terisi)
+                        if (ts.isOpen && ts.control_input.value === '') {
+                            ts.blur();
+                        }
+                    });
+                }
             });
+
+            // Bootstrap Dropdown Hover Logic (with Popper.js)
+            if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                document.querySelectorAll('.dropdown').forEach(function (dropdownWrapper) {
+                    let toggleBtn = dropdownWrapper.querySelector('[data-bs-toggle="dropdown"]');
+                    if (toggleBtn) {
+                        let bsDropdown = new bootstrap.Dropdown(toggleBtn);
+                        dropdownWrapper.addEventListener('mouseenter', function () {
+                            bsDropdown.show();
+                        });
+                        dropdownWrapper.addEventListener('mouseleave', function () {
+                            bsDropdown.hide();
+                            toggleBtn.blur();
+                        });
+                    }
+                });
+            }
         });
     </script>
 </body>

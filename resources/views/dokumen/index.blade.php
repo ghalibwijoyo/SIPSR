@@ -535,7 +535,7 @@
                             </th>
                             <th class="d-mobile-none">Uploader</th>
                             <th
-                                class="text-center text-nowrap"
+                                class="text-end text-nowrap pe-4"
                                 style="width: 140px"
                             >
                                 Aksi
@@ -587,9 +587,9 @@
                                 <td class="small d-mobile-none">
                                     {{ $doc->uploader->nama_lengkap ?? '-' }}
                                 </td>
-                                <td class="text-center text-nowrap">
+                                <td class="text-end text-nowrap pe-4">
                                     <div class="dropdown">
-                                        <button class="btn btn-light btn-sm rounded-circle border-0 dropdown-toggle-no-caret px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Aksi">
+                                        <button class="btn btn-light btn-sm rounded-circle border-0 dropdown-toggle-no-caret px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i class="bi bi-three-dots-vertical"></i>
                                         </button>
                                         <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 150px;">
