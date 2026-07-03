@@ -38,10 +38,6 @@ class LaporanController extends Controller
             ->byUploader($request->uploader_id)
             ->dateRange($request->tanggal_dari, $request->tanggal_sampai);
 
-        // ── Filter Data Milik Saya ──────────────────────────
-        if ($request->boolean('milik_saya')) {
-            $query->where('uploader_id', auth()->id());
-        }
 
         // ── Sorting ─────────────────────────────────────────
         $sortCol = $request->input('sort', 'tanggal_dokumen');
@@ -144,9 +140,7 @@ class LaporanController extends Controller
             ->byUploader($request->uploader_id)
             ->dateRange($request->tanggal_dari, $request->tanggal_sampai);
 
-        if ($request->boolean('milik_saya')) {
-            $query->where('uploader_id', auth()->id());
-        }
+
 
         $sortCol = $request->input('sort', 'tanggal_dokumen');
         $sortDir = $request->input('dir', 'desc');
@@ -211,9 +205,7 @@ class LaporanController extends Controller
         if ($request->filled('tanggal_sampai')) {
             $filters[] = "sampai={$request->tanggal_sampai}";
         }
-        if ($request->boolean('milik_saya')) {
-            $filters[] = "milik_saya=1";
-        }
+
 
         return empty($filters) ? 'Tanpa filter' : implode(', ', $filters);
     }

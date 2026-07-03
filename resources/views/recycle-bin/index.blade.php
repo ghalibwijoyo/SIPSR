@@ -100,16 +100,7 @@
                                 </span>
                             @endif
                             
-                            @if(request('milik_saya'))
-                                <span class="badge rounded-pill bg-white text-dark border shadow-sm px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><i class="bi bi-person-fill text-sipsr-primary me-1"></i>Hanya Dihapus Oleh Saya</span>
-                                    <a href="{{ route('recycle-bin.index', request()->except(['milik_saya', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
-                                        <i class="bi bi-x-circle-fill"></i>
-                                    </a>
-                                </span>
-                            @endif
-                            
-                            @if(!empty(array_filter([request('search'), request('category_id'), request('deleted_by'), request('tanggal_dari'), request('tanggal_sampai'), request('milik_saya'), request('trash_age')])))
+                            @if(!empty(array_filter([request('search'), request('category_id'), request('deleted_by'), request('tanggal_dari'), request('tanggal_sampai'), request('trash_age')])))
                                 <a href="{{ route('recycle-bin.index') }}" class="btn btn-sm btn-link text-danger text-decoration-none">Reset Semua</a>
                             @endif
                         </div>
@@ -147,16 +138,6 @@
                     name="search"
                     value="{{ request('search') }}"
                 />
-
-                <!-- Data Milik Saya -->
-                <div class="mb-4">
-                    <div class="form-check form-switch form-check-inline">
-                        <input class="form-check-input" type="checkbox" role="switch" id="filter_milik_saya_rec" name="milik_saya" value="1" {{ request('milik_saya') ? 'checked' : '' }}>
-                        <label class="form-check-label fw-bold small text-dark" for="filter_milik_saya_rec">
-                            Hanya Tampilkan File Dihapus Oleh Saya
-                        </label>
-                    </div>
-                </div>
 
                 <!-- Category -->
                 <div class="mb-4">
@@ -280,31 +261,25 @@
                     <div class="d-flex flex-wrap gap-2">
                         <button
                             type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2"
-                            onclick="
-                                setDateRange(0, 0);
-                                return false;
-                            "
+                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                            data-days="0"
+                            onclick="setDateRange(0, 0); return false;"
                         >
                             Hari Ini
                         </button>
                         <button
                             type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2"
-                            onclick="
-                                setDateRange(7, 0);
-                                return false;
-                            "
+                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                            data-days="7"
+                            onclick="setDateRange(7, 0); return false;"
                         >
                             1 Minggu
                         </button>
                         <button
                             type="button"
-                            class="btn btn-sm btn-outline-secondary py-1 px-2"
-                            onclick="
-                                setDateRange(30, 0);
-                                return false;
-                            "
+                            class="btn btn-sm btn-outline-secondary py-1 px-2 quick-preset-btn"
+                            data-days="30"
+                            onclick="setDateRange(30, 0); return false;"
                         >
                             1 Bulan
                         </button>
@@ -787,7 +762,7 @@
             }
         }
 
-        function setDateRange(daysBack, daysForward) {
+        window.setDateRange = function (daysBack, daysForward) {
             const today = new Date();
             const fromDate = new Date(today);
             fromDate.setDate(today.getDate() - daysBack);
@@ -801,7 +776,37 @@
             document.getElementById("tanggal_sampai").value = toDate
                 .toISOString()
                 .split("T")[0];
+                
+            updatePresetActiveState();
+        };
+
+        function updatePresetActiveState() {
+            const dateFrom = document.getElementById("tanggal_dari")?.value;
+            const dateTo = document.getElementById("tanggal_sampai")?.value;
+            const buttons = document.querySelectorAll(".quick-preset-btn");
+            
+            const today = new Date();
+            const todayStr = today.toISOString().split("T")[0];
+            
+            buttons.forEach(btn => {
+                btn.classList.remove("btn-secondary", "text-white");
+                btn.classList.add("btn-outline-secondary");
+                
+                const daysBack = parseInt(btn.getAttribute("data-days"));
+                const checkDate = new Date(today);
+                checkDate.setDate(checkDate.getDate() - daysBack);
+                const checkDateStr = checkDate.toISOString().split("T")[0];
+                
+                if (dateFrom === checkDateStr && dateTo === todayStr) {
+                    btn.classList.remove("btn-outline-secondary");
+                    btn.classList.add("btn-secondary", "text-white");
+                }
+            });
         }
+        
+        document.getElementById("tanggal_dari")?.addEventListener("change", updatePresetActiveState);
+        document.getElementById("tanggal_sampai")?.addEventListener("change", updatePresetActiveState);
+        document.addEventListener("DOMContentLoaded", updatePresetActiveState);
 
         function updatePerPage(val) {
             const url = new URL(window.location.href);

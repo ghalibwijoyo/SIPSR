@@ -31,10 +31,6 @@ class DocumentController extends Controller
             }
         }
 
-        // ── Filter Data Milik Saya ──────────────────────────
-        if ($request->boolean('milik_saya')) {
-            $query->where('uploader_id', auth()->id());
-        }
 
         // ── Smart Filters via Scopes ────────────────────────
         $query->search($request->search)

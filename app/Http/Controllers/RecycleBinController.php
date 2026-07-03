@@ -63,10 +63,6 @@ class RecycleBinController extends Controller
             $query->where('deleted_by_id', $request->deleted_by);
         }
 
-        // ── Filter Data Milik Saya ──────────────────────────
-        if ($request->boolean('milik_saya')) {
-            $query->where('deleted_by_id', auth()->id());
-        }
 
         // ── Pagination ──────────────────────────────────────
         $perPage = in_array($request->input('per_page'), [50, 100, 250, 500]) ? (int) $request->per_page : 50;

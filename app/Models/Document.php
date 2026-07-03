@@ -111,6 +111,19 @@ class Document extends Model
                 } elseif ($format === 'doc') {
                     $q->orWhere('file_name', 'LIKE', '%.doc')
                         ->orWhere('file_name', 'LIKE', '%.docx');
+                } elseif ($format === 'xls') {
+                    $q->orWhere('file_name', 'LIKE', '%.xls')
+                        ->orWhere('file_name', 'LIKE', '%.xlsx');
+                } elseif ($format === 'ppt') {
+                    $q->orWhere('file_name', 'LIKE', '%.ppt')
+                        ->orWhere('file_name', 'LIKE', '%.pptx');
+                } elseif ($format === 'img') {
+                    $q->orWhere('file_name', 'LIKE', '%.jpg')
+                        ->orWhere('file_name', 'LIKE', '%.jpeg')
+                        ->orWhere('file_name', 'LIKE', '%.png');
+                } elseif ($format === 'zip') {
+                    $q->orWhere('file_name', 'LIKE', '%.zip')
+                        ->orWhere('file_name', 'LIKE', '%.rar');
                 }
             }
         });
