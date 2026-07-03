@@ -77,7 +77,7 @@
                         <div class="d-flex flex-wrap gap-2 ms-2">
                             @if(request('search'))
                                 <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal">Pencarian: <strong>{{ request('search') }}</strong></span>
+                                    <span class="fw-normal"><strong>{{ request('search') }}</strong></span>
                                     <a href="{{ route('dokumen.index', request()->except(['search', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
@@ -85,7 +85,7 @@
                             @endif
                             @if(request('tanggal_dari') || request('tanggal_sampai'))
                                 <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal">Tanggal: <strong>{{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}</strong></span>
+                                    <span class="fw-normal"><strong>{{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}</strong></span>
                                     <a href="{{ route('dokumen.index', request()->except(['tanggal_dari', 'tanggal_sampai', 'page'])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
@@ -95,7 +95,7 @@
                                 @foreach((array)request('category_id') as $cId)
                                     @php $cName = collect($categories)->firstWhere('id', $cId)->nama ?? 'Unknown'; @endphp
                                     <span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal">Kategori: <strong>{{ $cName }}</strong></span>
+                                        <span class="fw-normal"><strong>{{ $cName }}</strong></span>
                                         <a href="{{ route('dokumen.index', array_merge(request()->except(['category_id', 'page']), ['category_id' => array_diff((array)request('category_id'), [$cId])])) }}" class="text-muted hover-danger text-decoration-none">
                                             <i class="bi bi-x-circle-fill"></i>
                                         </a>
@@ -106,7 +106,7 @@
                                 @foreach((array)request('uploader_id') as $uId)
                                     @php $uName = collect($users)->firstWhere('id', $uId)->nama_lengkap ?? 'Unknown'; @endphp
                                     <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal">Pengunggah: <strong>{{ $uName }}</strong></span>
+                                        <span class="fw-normal"><strong>{{ $uName }}</strong></span>
                                         <a href="{{ route('dokumen.index', array_merge(request()->except(['uploader_id', 'page']), ['uploader_id' => array_diff((array)request('uploader_id'), [$uId])])) }}" class="text-muted hover-danger text-decoration-none">
                                             <i class="bi bi-x-circle-fill"></i>
                                         </a>
@@ -117,7 +117,7 @@
                                 @foreach((array)request('bank_id') as $bId)
                                     @php $bName = collect($banks)->firstWhere('id', $bId)->nama ?? 'Unknown'; @endphp
                                     <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal">Bank: <strong>{{ $bName }}</strong></span>
+                                        <span class="fw-normal"><strong>{{ $bName }}</strong></span>
                                         <a href="{{ route('dokumen.index', array_merge(request()->except(['bank_id', 'page']), ['bank_id' => array_diff((array)request('bank_id'), [$bId])])) }}" class="text-muted hover-danger text-decoration-none">
                                             <i class="bi bi-x-circle-fill"></i>
                                         </a>
@@ -127,7 +127,7 @@
                             @if(request('format'))
                                 @foreach((array)request('format') as $fmt)
                                     <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis border border-danger-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal">Format: <strong>{{ strtoupper($fmt) }}</strong></span>
+                                        <span class="fw-normal"><strong>{{ strtoupper($fmt) }}</strong></span>
                                         <a href="{{ route('dokumen.index', array_merge(request()->except(['format', 'page']), ['format' => array_diff((array)request('format'), [$fmt])])) }}" class="text-muted hover-danger text-decoration-none">
                                             <i class="bi bi-x-circle-fill"></i>
                                         </a>
