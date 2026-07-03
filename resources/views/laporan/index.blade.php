@@ -849,6 +849,17 @@
                         }
                     });
                 }
+                
+                const mainFilterForm = document.getElementById("mainFilterForm");
+                if (mainFilterForm) {
+                    mainFilterForm.addEventListener("submit", function () {
+                        const submitBtn = this.querySelector('button[type="submit"]');
+                        if (submitBtn) {
+                            submitBtn.disabled = true;
+                            submitBtn.classList.add("is-loading");
+                        }
+                    });
+                }
 
                 // Auto-focus search on initial load
                 if (searchInput.value) {

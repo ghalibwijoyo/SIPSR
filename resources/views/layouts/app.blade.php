@@ -150,7 +150,21 @@
                         });
                     }
                 });
-            }
+            // Global Form Submit Loading State
+            document.addEventListener("submit", function (e) {
+                const form = e.target;
+                if (form.tagName === "FORM" && !form.target) {
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    // Prevent applying to forms that handle their own loading or should not be disabled
+                    if (submitBtn && !submitBtn.classList.contains('no-loading')) {
+                        // Small delay to allow any other sync submit handlers to run
+                        setTimeout(() => {
+                            submitBtn.disabled = true;
+                            submitBtn.classList.add("is-loading");
+                        }, 10);
+                    }
+                }
+            });
         });
     </script>
 </body>

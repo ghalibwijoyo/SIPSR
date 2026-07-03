@@ -66,3 +66,18 @@
         </div>
     </div>
 </nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const logoutForm = document.getElementById("logout-form");
+        if (logoutForm) {
+            logoutForm.addEventListener("submit", function () {
+                const btn = document.getElementById("btn-logout");
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.add("is-loading");
+                }
+            });
+        }
+    });
+</script>

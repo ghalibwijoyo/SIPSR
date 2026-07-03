@@ -656,9 +656,11 @@ tr {
 }
 
 .btn-light.is-loading::after,
-.btn-outline-secondary.is-loading::after,
 .btn-warning.is-loading::after,
-.btn-info.is-loading::after {
+.btn-info.is-loading::after,
+.btn-link.is-loading::after,
+.bg-white.is-loading::after,
+[class*="btn-outline-"].is-loading::after {
     border: 2px solid rgba(var(--sipsr-primary-rgb), 0.15);
     border-top-color: var(--sipsr-primary);
 }

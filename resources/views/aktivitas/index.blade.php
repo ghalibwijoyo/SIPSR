@@ -604,18 +604,18 @@
             }
 
             // Filter form loading state
-            const filterForm = document.querySelector(
+            const filterForms = document.querySelectorAll(
                 "form[action='{{ route('aktivitas.index') }}']",
             );
-            if (filterForm) {
-                filterForm.addEventListener("submit", function () {
+            filterForms.forEach(form => {
+                form.addEventListener("submit", function () {
                     const submitBtn = this.querySelector('button[type="submit"]');
                     if (submitBtn) {
                         submitBtn.disabled = true;
                         submitBtn.classList.add("is-loading");
                     }
                 });
-            }
+            });
 
             // Date range validation
             const dateFrom = document.getElementById("tanggal_dari");
