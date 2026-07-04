@@ -86,28 +86,7 @@ class LaporanController extends Controller
      */
     public function exportPdf(Request $request)
     {
-        $dokumen = $this->getDokumenByFilter($request);
-        $rentangWaktu = $this->getRentangWaktuText($request);
-
-        $topCategoryGroup = $dokumen->groupBy('category_id')->sortByDesc(fn ($g) => $g->count())->first();
-        $topBankGroup = $dokumen->whereNotNull('bank_id')->groupBy('bank_id')->sortByDesc(fn ($g) => $g->count())->first();
-
-        $stats = [
-            'total' => $dokumen->count(),
-            'top_category' => $topCategoryGroup?->first()?->category?->nama ?? '-',
-            'top_category_count' => $topCategoryGroup?->count() ?? 0,
-            'top_bank' => $topBankGroup?->first()?->bank?->nama ?? '-',
-            'top_bank_count' => $topBankGroup?->count() ?? 0,
-        ];
-
-        $pencetak = auth()->user();
-
-        $filterDesc = $this->getFilterDescription($request);
-        $this->logActivity('EXPORT_PDF', "Export laporan dokumen ke PDF ({$filterDesc})");
-
-        $pdf = Pdf::loadView('laporan.pdf', compact('dokumen', 'rentangWaktu', 'stats', 'pencetak'))
-            ->setPaper('a4', 'portrait');
-
+        $pdf = $this->generatePdfReport($request, 'EXPORT_PDF', 'Export laporan dokumen ke PDF');
         return $pdf->download('Laporan_Dokumen_SIPSR_'.date('Y-m-d').'.pdf');
     }
 
@@ -115,6 +94,15 @@ class LaporanController extends Controller
      * Menampilkan pratinjau untuk dicetak (Stream PDF).
      */
     public function printPdf(Request $request)
+    {
+        $pdf = $this->generatePdfReport($request, 'CETAK_PDF', 'Mencetak laporan dokumen');
+        return $pdf->stream('Laporan_Dokumen_SIPSR_'.date('Y-m-d').'.pdf');
+    }
+
+    /**
+     * Helper untuk generate objek PDF Laporan.
+     */
+    private function generatePdfReport(Request $request, string $logAction, string $logDesc)
     {
         $dokumen = $this->getDokumenByFilter($request);
         $rentangWaktu = $this->getRentangWaktuText($request);
@@ -133,12 +121,10 @@ class LaporanController extends Controller
         $pencetak = auth()->user();
 
         $filterDesc = $this->getFilterDescription($request);
-        $this->logActivity('CETAK_PDF', "Mencetak laporan dokumen ({$filterDesc})");
+        $this->logActivity($logAction, "{$logDesc} ({$filterDesc})");
 
-        $pdf = Pdf::loadView('laporan.pdf', compact('dokumen', 'rentangWaktu', 'stats', 'pencetak'))
+        return Pdf::loadView('laporan.pdf', compact('dokumen', 'rentangWaktu', 'stats', 'pencetak'))
             ->setPaper('a4', 'portrait');
-
-        return $pdf->stream('Laporan_Dokumen_SIPSR_'.date('Y-m-d').'.pdf');
     }
 
     // ─── Private Helpers ─────────────────────────────────────

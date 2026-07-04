@@ -431,95 +431,17 @@
                     </div>
 
                     <div class="d-flex gap-2">
-                        <form
-                            action="{{ route('laporan.export.excel') }}"
-                            method="GET"
-                            class="d-inline no-global-loading"
-                        >
-                            <input type="hidden" name="search" value="{{ request('search') }}" />
-                            @foreach((array)request('category_id', []) as $cId)
-                                <input type="hidden" name="category_id[]" value="{{ $cId }}" />
-                            @endforeach
-                            @foreach((array)request('bank_id', []) as $bId)
-                                <input type="hidden" name="bank_id[]" value="{{ $bId }}" />
-                            @endforeach
-                            @foreach((array)request('uploader_id', []) as $uId)
-                                <input type="hidden" name="uploader_id[]" value="{{ $uId }}" />
-                            @endforeach
-                            @foreach((array)request('format', []) as $fmt)
-                                <input type="hidden" name="format[]" value="{{ $fmt }}" />
-                            @endforeach
-                            <input type="hidden" name="tanggal_dari" value="{{ request('tanggal_dari') }}" />
-                            <input type="hidden" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}" />
-                            <input type="hidden" name="sort" value="{{ request('sort') }}" />
-                            <input type="hidden" name="dir" value="{{ request('dir') }}" />
-                            <button
-                                type="submit"
-                                class="btn btn-sm btn-success"
-                            >
-                                <i class="bi bi-file-earmark-excel me-1"></i>
-                                Export Excel
-                            </button>
-                        </form>
+                        <a href="{{ route('laporan.export.excel', request()->query()) }}" class="btn btn-sm btn-success no-global-loading">
+                            <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
+                        </a>
 
-                        <form
-                            action="{{ route('laporan.export.pdf') }}"
-                            method="GET"
-                            class="d-inline no-global-loading"
-                        >
-                            <input type="hidden" name="search" value="{{ request('search') }}" />
-                            @foreach((array)request('category_id', []) as $cId)
-                                <input type="hidden" name="category_id[]" value="{{ $cId }}" />
-                            @endforeach
-                            @foreach((array)request('bank_id', []) as $bId)
-                                <input type="hidden" name="bank_id[]" value="{{ $bId }}" />
-                            @endforeach
-                            @foreach((array)request('uploader_id', []) as $uId)
-                                <input type="hidden" name="uploader_id[]" value="{{ $uId }}" />
-                            @endforeach
-                            @foreach((array)request('format', []) as $fmt)
-                                <input type="hidden" name="format[]" value="{{ $fmt }}" />
-                            @endforeach
-                            <input type="hidden" name="tanggal_dari" value="{{ request('tanggal_dari') }}" />
-                            <input type="hidden" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}" />
-                            <input type="hidden" name="sort" value="{{ request('sort') }}" />
-                            <input type="hidden" name="dir" value="{{ request('dir') }}" />
-                            <button type="submit" class="btn btn-sm btn-danger">
-                                <i class="bi bi-file-earmark-pdf me-1"></i>
-                                Download PDF
-                            </button>
-                        </form>
+                        <a href="{{ route('laporan.export.pdf', request()->query()) }}" class="btn btn-sm btn-danger no-global-loading">
+                            <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF
+                        </a>
 
-                        <form
-                            action="{{ route('laporan.print.pdf') }}"
-                            method="GET"
-                            class="d-inline"
-                            target="_blank"
-                        >
-                            <input type="hidden" name="search" value="{{ request('search') }}" />
-                            @foreach((array)request('category_id', []) as $cId)
-                                <input type="hidden" name="category_id[]" value="{{ $cId }}" />
-                            @endforeach
-                            @foreach((array)request('bank_id', []) as $bId)
-                                <input type="hidden" name="bank_id[]" value="{{ $bId }}" />
-                            @endforeach
-                            @foreach((array)request('uploader_id', []) as $uId)
-                                <input type="hidden" name="uploader_id[]" value="{{ $uId }}" />
-                            @endforeach
-                            @foreach((array)request('format', []) as $fmt)
-                                <input type="hidden" name="format[]" value="{{ $fmt }}" />
-                            @endforeach
-                            <input type="hidden" name="tanggal_dari" value="{{ request('tanggal_dari') }}" />
-                            <input type="hidden" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}" />
-                            <input type="hidden" name="sort" value="{{ request('sort') }}" />
-                            <input type="hidden" name="dir" value="{{ request('dir') }}" />
-                            <button
-                                type="submit"
-                                class="btn btn-sm btn-primary"
-                            >
-                                <i class="bi bi-printer me-1"></i> Cetak PDF
-                            </button>
-                        </form>
+                        <a href="{{ route('laporan.print.pdf', request()->query()) }}" class="btn btn-sm btn-primary no-global-loading" target="_blank">
+                            <i class="bi bi-printer me-1"></i> Cetak PDF
+                        </a>
                     </div>
                 </div>
             @endif
