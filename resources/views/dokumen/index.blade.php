@@ -284,10 +284,10 @@
                                             </li>
                                             <li><hr class="dropdown-divider"></li>
                                             <li>
-                                                <form method="POST" action="{{ route('dokumen.destroy', $doc) }}" onsubmit="return confirm('Hapus dokumen ini ke Recycle Bin?');">
+                                                <form id="form-delete-{{ $doc->id }}" method="POST" action="{{ route('dokumen.destroy', $doc) }}">
                                                     @csrf
                                                     @method ('DELETE')
-                                                    <button type="submit" class="dropdown-item py-2 text-danger">
+                                                    <button type="button" class="dropdown-item py-2 text-danger" onclick="if(confirm('Hapus dokumen ini ke Recycle Bin?')) document.getElementById('form-delete-{{ $doc->id }}').submit();">
                                                         <i class="bi bi-trash3 me-2"></i>Hapus
                                                     </button>
                                                 </form>

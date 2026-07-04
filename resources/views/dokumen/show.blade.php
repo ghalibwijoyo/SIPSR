@@ -243,21 +243,18 @@
                             <i class="bi bi-pencil-square me-1"></i>Edit
                         </a>
                         <form
+                            id="form-delete-dokumen"
                             method="POST"
                             action="{{ route('dokumen.destroy', $dokumen) }}"
                             class="d-inline"
-                            onsubmit="
-                                return confirm(
-                                    'Hapus dokumen ini ke Recycle Bin?',
-                                );
-                            "
                         >
                             @csrf
                             @method ('DELETE')
                             <button
-                                type="submit"
+                                type="button"
                                 class="btn btn-danger"
                                 id="btn-delete"
+                                onclick="if(confirm('Hapus dokumen ini ke Recycle Bin?')) document.getElementById('form-delete-dokumen').submit();"
                             >
                                 <i class="bi bi-trash3 me-1"></i>Hapus
                             </button>
@@ -340,21 +337,18 @@
                                         <td class="text-end pe-3 text-nowrap">
                                             @if (!$link->revoked_at && (!$link->expired_at || $link->expired_at >= now()))
                                                 <form
+                                                    id="form-revoke-{{ $link->id }}"
                                                     method="POST"
                                                     action="{{ route('share.revoke', $link->id) }}"
                                                     class="d-inline"
-                                                    onsubmit="
-                                                        return confirm(
-                                                            'Cabut tautan ini?',
-                                                        );
-                                                    "
                                                 >
                                                     @csrf
                                                     @method ('DELETE')
                                                     <button
-                                                        type="submit"
+                                                        type="button"
                                                         class="btn btn-sm btn-outline-danger py-0 px-1"
                                                         title="Cabut Tautan"
+                                                        onclick="if(confirm('Cabut tautan ini?')) document.getElementById('form-revoke-{{ $link->id }}').submit();"
                                                     >
                                                         <i
                                                             class="bi bi-x-circle"

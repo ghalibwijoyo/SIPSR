@@ -34,7 +34,12 @@ document.addEventListener("DOMContentLoaded", function () {
     overlay?.addEventListener("click", closeSidebar);
 
     // ─── Global Form Submit Loading State ──────────────────
+    /*
     document.querySelectorAll("form").forEach((form) => {
+        // Prevent duplicate listeners from Vite HMR
+        if (form.dataset.submitListenerAttached === "true") return;
+        form.dataset.submitListenerAttached = "true";
+
         form.addEventListener("submit", function (e) {
             // Jangan jalankan loading jika aksi sudah dibatalkan (misal oleh confirm dialog)
             if (e.defaultPrevented) return;
@@ -52,15 +57,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 const submitBtn = this.querySelector('button[type="submit"]');
                 if (submitBtn) {
                     // Prevent double submit on btn
-                    if (submitBtn.classList.contains("is-loading")) {
+                    if (submitBtn.dataset.submitting === "true") {
                         e.preventDefault();
                         return;
                     }
-                    submitBtn.classList.add("is-loading");
+                    submitBtn.dataset.submitting = "true";
                 }
             }
         });
     });
+    */
 
     // Initialize global SIPSR filters logic
     initSipsrFilters();

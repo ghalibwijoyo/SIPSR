@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta
+        name="description"
+        content="ArsiPSR - Sistem Informasi Pengarsipan PSR Tanaman PTPN IV Regional IV"
+    />
+    <meta name="csrf-token" content="1HZAXtPrMc2z1aqvT613ZQC9QZOzgWwMz5Jex6sY" />
+    <title>Pemberitahuan Hasil Penelitian - PPN Maret 2022 BK #6956 — ArsiPSR</title>
+    <link rel="icon" href="http://sipsr.test/logo.png" type="image/png" />
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+    <script type="module" src="http://[::1]:5173/@vite/client"></script><link rel="stylesheet" href="http://[::1]:5173/resources/css/app.css" /><script type="module" src="http://[::1]:5173/resources/js/app.js"></script>    <style>
+        /* Restrict dropdown wrapper width in tables to prevent accidental hover */
+        td .dropdown {
+            display: inline-block;
+        }
+        /* Fix z-index stacking for offcanvas filter cards */
+        .offcanvas-body .card:nth-child(1) { z-index: 10; }
+        .offcanvas-body .card:nth-child(2) { z-index: 9; }
+        .offcanvas-body .card:nth-child(3) { z-index: 8; }
+        .offcanvas-body .card:nth-child(4) { z-index: 7; }
+        .offcanvas-body .card:nth-child(5) { z-index: 6; }
+        .offcanvas-body .card:nth-child(6) { z-index: 5; }
+        .offcanvas-body .card:nth-child(7) { z-index: 4; }
+        /* Hide TomSelect placeholder when focused/opened */
+        .ts-wrapper.focus .ts-control input::placeholder {
+            color: transparent !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex vh-100 overflow-hidden">
+        
+        <div class="sidebar-overlay d-lg-none" id="sidebar-overlay"></div>
+
+
+<aside class="sidebar d-flex flex-column" id="sidebar">
+    
+    <div class="sidebar-header px-3 py-3">
+        <div class="d-flex align-items-center">
+            <div class="sidebar-logo me-2 bg-white" style="box-shadow: none">
+                <img
+                    src="http://sipsr.test/logo.png"
+                    alt="ArsiPSR Logo"
+                    style="height: 28px; width: auto; object-fit: contain"
+                />
+            </div>
+            <div>
+                <h5 class="fw-bold text-white mb-0 lh-1">ArsiPSR</h5>
+                <small class="text-white-50 lh-1" style="font-size: 0.7rem"
+                    >PSR Tanaman</small
+                >
+            </div>
+        </div>
+    </div>
+
+    
+    <nav class="sidebar-nav flex-grow-1 overflow-auto px-2 py-3">
+        <ul class="nav flex-column gap-1">
+            
+            <li class="nav-item">
+                <a
+                    class="nav-link sidebar-link "
+                    href="http://sipsr.test/dashboard"
+                    id="nav-dashboard"
+                >
+                    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                </a>
+            </li>
+
+            
+            <li class="nav-item">
+                <a
+                    class="nav-link sidebar-link "
+                    href="http://sipsr.test/dokumen"
+                    id="nav-dokumen"
+                >
+                    <i class="bi bi-file-earmark-text me-2"></i>Dokumen
+                </a>
+            </li>
+
+            
+            <li class="nav-item">
+                <a
+                    class="nav-link sidebar-link "
+                    href="http://sipsr.test/laporan"
+                    id="nav-laporan"
+                >
+                    <i class="bi bi-bar-chart-line me-2"></i>Laporan
+                </a>
+            </li>
+
+            
+            <li class="nav-item">
+                <a
+                    class="nav-link sidebar-link "
+                    href="http://sipsr.test/aktivitas"
+                    id="nav-aktivitas"
+                >
+                    <i class="bi bi-clock-history me-2"></i>Aktivitas
+                </a>
+            </li>
+
+            
+            <li class="nav-item">
+                <a
+                    class="nav-link sidebar-link "
+                    href="http://sipsr.test/recycle-bin"
+                    id="nav-recycle-bin"
+                >
+                    <i class="bi bi-trash3 me-2"></i>Recycle Bin
+                </a>
+            </li>
+
+            
+                            <li class="nav-item mt-3">
+                    <small class="sidebar-label text-uppercase px-3"
+                        >Admin</small
+                    >
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link sidebar-link "
+                        href="http://sipsr.test/admin/users"
+                        id="nav-users"
+                    >
+                        <i class="bi bi-people me-2"></i>Manajemen User
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link sidebar-link "
+                        href="http://sipsr.test/admin/categories"
+                        id="nav-kategori"
+                    >
+                        <i class="bi bi-tags me-2"></i>Kategori
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="nav-link sidebar-link "
+                        href="http://sipsr.test/admin/banks"
+                        id="nav-bank"
+                    >
+                        <i class="bi bi-bank me-2"></i>Bank
+                    </a>
+                </li>
+            
+            
+            <li class="nav-item mt-3">
+                <small class="sidebar-label text-uppercase px-3">Akun</small>
+            </li>
+            <li class="nav-item">
+                <a
+                    class="nav-link sidebar-link "
+                    href="http://sipsr.test/profil"
+                    id="nav-profil"
+                >
+                    <i class="bi bi-person-circle me-2"></i>Profil
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    
+    <div
+        class="sidebar-footer px-3 py-3 border-top border-white border-opacity-10"
+    >
+        <div class="d-flex align-items-center">
+            <div class="sidebar-avatar me-2">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="flex-grow-1 overflow-hidden">
+                <p class="text-white fw-semibold mb-0 small text-truncate">mimin</p>
+                <small class="text-white-50">ADMIN</small>
+            </div>
+        </div>
+    </div>
+</aside>
+
+        
+        <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+            
+            <nav
+    class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm px-3 py-2"
+    id="top-navbar"
+>
+    <div class="d-flex align-items-center w-100">
+        
+        <button
+            class="btn btn-link text-dark d-lg-none me-2 p-0"
+            type="button"
+            id="sidebar-toggler"
+            title="Toggle sidebar"
+        >
+            <i class="bi bi-list fs-4"></i>
+        </button>
+
+        
+        <span
+            class="navbar-brand fw-bold text-sipsr-primary d-lg-none mb-0 d-flex align-items-center"
+        >
+            <img
+                src="http://sipsr.test/logo.png"
+                alt="ArsiPSR Logo"
+                style="height: 24px; width: auto; object-fit: contain"
+                class="me-2"
+            />
+            ArsiPSR
+        </span>
+
+        
+        <div class="flex-grow-1"></div>
+
+        
+        <div class="d-flex align-items-center gap-2">
+            
+            <span
+                class="badge rounded-pill bg-sipsr-primary px-3 py-2"
+            >
+                <i class="bi bi-shield-fill me-1"></i>ADMIN
+            </span>
+
+            
+            <span
+                class="fw-semibold text-dark d-none d-sm-inline"
+                >mimin</span
+            >
+
+            
+            <form
+                method="POST"
+                action="http://sipsr.test/logout"
+                class="d-inline"
+                id="logout-form"
+            >
+                <input type="hidden" name="_token" value="1HZAXtPrMc2z1aqvT613ZQC9QZOzgWwMz5Jex6sY" autocomplete="off">                <button
+                    type="submit"
+                    class="btn btn-outline-danger btn-sm"
+                    id="btn-logout"
+                    title="Keluar"
+                >
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    <span class="d-none d-sm-inline">Keluar</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const logoutForm = document.getElementById("logout-form");
+        if (logoutForm) {
+            logoutForm.addEventListener("submit", function () {
+                const btn = document.getElementById("btn-logout");
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.add("is-loading");
+                }
+            });
+        }
+    });
+</script>
+
+            
+            <main class="flex-grow-1 overflow-auto bg-body-secondary">
+                <div class="container-fluid p-4">
+                        
+    <div
+        class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2"
+    >
+        <div>
+            <h1 class="h3 fw-bold text-dark mb-1">Detail Dokumen</h1>
+            <p class="text-muted mb-0">
+                <a
+                    href="http://sipsr.test/dokumen"
+                    class="text-decoration-none"
+                    >Dokumen</a
+                >
+                <i class="bi bi-chevron-right mx-1 small"></i>
+                Pemberitahuan Hasil Penelitian - PPN Mar...
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        
+        <div class="col-lg-7 order-1 order-lg-1">
+            <div
+                class="card border-0 shadow-sm sticky-top"
+                style="top: 1.5rem; z-index: 10"
+            >
+                <div class="card-header bg-white border-bottom py-3">
+                    <div class="d-flex align-items-center w-100">
+                        
+                        <button
+                            class="btn btn-sm btn-outline-secondary d-lg-none me-3"
+                            id="previewToggleBtn"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#previewCollapse"
+                            aria-expanded="true"
+                            aria-controls="previewCollapse"
+                            title="Tutup/Buka Preview"
+                        >
+                            <i
+                                class="bi bi-chevron-right d-inline-block"
+                                id="previewToggleIcon"
+                                style="transition: transform 0.3s ease"
+                            ></i>
+                        </button>
+                        <h5 class="card-title mb-0 fw-semibold">
+                            <i class="bi bi-eye me-2 text-sipsr-primary"></i
+                            >Preview Dokumen
+                        </h5>
+                        <style>
+                            #previewToggleBtn[aria-expanded="true"]
+                                #previewToggleIcon {
+                                transform: rotate(90deg);
+                            }
+                        </style>
+                    </div>
+                </div>
+                <div class="collapse show d-lg-block" id="previewCollapse">
+                    <div class="card-body p-0">
+                                                                            <div
+                                class="text-center py-5 text-muted d-flex flex-column justify-content-center"
+                                style="height: calc(100vh - 110px)"
+                            >
+                                <div>
+                                    <i
+                                        class="bi bi-file-earmark-word text-primary fs-1 d-block mb-3"
+                                    ></i>
+                                    <p class="mb-1 fw-semibold">Preview tidak tersedia</p>
+                                    <p class="small mb-3">Format file ini tidak dapat ditampilkan langsung di browser.</p>
+                                    <a
+                                        href="http://sipsr.test/dokumen/019f02cf-6074-70cd-9f16-aef09239c8c5/download"
+                                        class="btn btn-success btn-sm"
+                                    >
+                                        <i class="bi bi-download me-1"></i
+                                        >Download untuk melihat
+                                    </a>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="col-lg-5 order-2 order-lg-2">
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div
+                    class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center"
+                >
+                    <h5 class="card-title mb-0 fw-semibold">
+                        <i class="bi bi-info-circle me-2 text-sipsr-primary"></i
+                        >Informasi Dokumen
+                    </h5>
+                    <span
+                        class="badge bg-sipsr-primary"
+                        >SK / Keputusan</span
+                    >
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-borderless mb-0">
+                        <tbody>
+                            <tr>
+                                <td
+                                    class="ps-3 text-muted fw-semibold"
+                                    style="width: 140px"
+                                >
+                                    Nomor
+                                </td>
+                                <td>
+                                    <code
+                                        class="text-sipsr-primary"
+                                        >DUMMY-202606-0001</code
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-muted fw-semibold">
+                                    Nama
+                                </td>
+                                <td class="fw-medium">
+                                    Pemberitahuan Hasil Penelitian - PPN Maret 2022 BK #6956
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-muted fw-semibold">
+                                    Nama Bank
+                                </td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-muted fw-semibold">
+                                    Kategori
+                                </td>
+                                <td>
+                                    <span
+                                        class="badge bg-sipsr-primary bg-opacity-10 text-sipsr-light"
+                                    >
+                                        SK / Keputusan
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-muted fw-semibold">
+                                    Tanggal
+                                </td>
+                                <td>
+                                    16 May 2026
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-muted fw-semibold">
+                                    Deskripsi
+                                </td>
+                                <td>Dokumen dummy otomatis dari D:\GHALIB_WIJOYO</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-muted fw-semibold">
+                                    File
+                                </td>
+                                <td>
+                                    <i
+                                        class="bi bi-file-earmark-word text-primary me-1"
+                                    ></i>
+                                    Pemberitahuan Hasil Penelitian - PPN Maret 2022 BK - Copy (10).docx
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-muted fw-semibold">
+                                    Diupload oleh
+                                </td>
+                                <td>
+                                    wijoyo
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-muted fw-semibold">
+                                    Tanggal Upload
+                                </td>
+                                <td class="small">
+                                    26/06/2026 14:22
+                                </td>
+                            </tr>
+                                                    </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-white border-top py-3">
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a
+                            href="http://sipsr.test/dokumen/019f02cf-6074-70cd-9f16-aef09239c8c5/download"
+                            class="btn btn-success"
+                            id="btn-download"
+                        >
+                            <i class="bi bi-download me-1"></i>Download
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-info text-white"
+                            data-bs-toggle="modal"
+                            data-bs-target="#shareModal"
+                            id="btn-share"
+                        >
+                            <i class="bi bi-share me-1"></i>Bagikan
+                        </button>
+                        <a
+                            href="http://sipsr.test/dokumen/019f02cf-6074-70cd-9f16-aef09239c8c5/edit"
+                            class="btn btn-warning"
+                            id="btn-edit"
+                        >
+                            <i class="bi bi-pencil-square me-1"></i>Edit
+                        </a>
+                        <form
+                            method="POST"
+                            action="http://sipsr.test/dokumen/019f02cf-6074-70cd-9f16-aef09239c8c5"
+                            class="d-inline"
+                            onsubmit="
+                                return confirm(
+                                    'Hapus dokumen ini ke Recycle Bin?',
+                                );
+                            "
+                        >
+                            <input type="hidden" name="_token" value="1HZAXtPrMc2z1aqvT613ZQC9QZOzgWwMz5Jex6sY" autocomplete="off">                            <input type="hidden" name="_method" value="DELETE">                            <button
+                                type="submit"
+                                class="btn btn-danger"
+                                id="btn-delete"
+                            >
+                                <i class="bi bi-trash3 me-1"></i>Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="card-title mb-0 fw-semibold">
+                        <i class="bi bi-link-45deg me-2 text-sipsr-primary"></i
+                        >Tautan Berbagi
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table
+                            class="table table-sm table-hover mb-0 align-middle"
+                        >
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">URL</th>
+                                    <th>Kedaluwarsa</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-3 text-nowrap">
+                                        Aksi
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="share-links-table-body">
+                                                                    <tr id="no-link-row">
+                                        <td
+                                            colspan="4"
+                                            class="text-center py-3 text-muted small"
+                                        >
+                                            Belum ada tautan berbagi
+                                        </td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            
+                            <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom py-3">
+                        <h5 class="card-title mb-0 fw-semibold">
+                            <i
+                                class="bi bi-clock-history me-2 text-sipsr-primary"
+                            ></i
+                            >Riwayat Perubahan
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info border-0 mb-0 small">
+                            <i class="bi bi-info-circle me-2"></i>Belum ada
+                            riwayat perubahan.
+                        </div>
+                    </div>
+                </div>
+                    </div>
+    </div>
+    </div>
+
+    
+    <div
+        class="modal fade"
+        id="shareModal"
+        tabindex="-1"
+        aria-labelledby="shareModalLabel"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="shareModalLabel">
+                        Bagikan Dokumen
+                    </h5>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+                <div class="modal-body">
+                    <p>Buat tautan baru untuk membagikan dokumen <strong>Pemberitahuan Hasil Penelitian - PPN Maret 2022 BK #6956</strong>.</p>
+
+                    <div class="mb-4">
+                        <div
+                            class="form-check form-switch mb-3 pb-3 border-bottom"
+                        >
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                role="switch"
+                                id="isPermanentLink"
+                                checked
+                            />
+                            <label
+                                class="form-check-label fw-semibold small"
+                                for="isPermanentLink"
+                                >Tautan Permanen (Selamanya)</label
+                            >
+                            <div class="form-text" style="font-size: 0.75rem">
+                                Tautan tidak otomatis kedaluwarsa, namun akses
+                                tetap dapat dicabut manual kapan saja.
+                            </div>
+                        </div>
+
+                        <div
+                            class="duration-wrapper transition-all overflow-hidden"
+                            id="durationWrapper"
+                            style="
+                                max-height: 150px;
+                                opacity: 1;
+                                transform-origin: top;
+                            "
+                        >
+                            <div
+                                class="d-flex justify-content-between align-items-center mb-2"
+                            >
+                                <label
+                                    for="linkDuration"
+                                    class="form-label fw-semibold mb-0 small text-muted"
+                                    >Atur Masa Berlaku:</label
+                                >
+                                <span
+                                    id="durationValue"
+                                    class="badge bg-sipsr-primary px-3 py-1 shadow-sm transition-all"
+                                    style="font-size: 0.8rem"
+                                    >7 Hari</span
+                                >
+                            </div>
+                            <div
+                                class="duration-control-container px-1 pt-1 pb-2"
+                            >
+                                <input
+                                    type="range"
+                                    class="form-range custom-sipsr-range"
+                                    id="linkDuration"
+                                    min="1"
+                                    max="168"
+                                    step="1"
+                                    value="168"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="share-result" class="d-none">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small"
+                                >Tautan Berhasil Dibuat:</label
+                            >
+                            <div class="input-group">
+                                <input
+                                    type="text"
+                                    id="new-share-link"
+                                    class="form-control"
+                                    readonly
+                                />
+                                <button
+                                    class="btn btn-primary"
+                                    type="button"
+                                    id="btn-copy-new-link"
+                                >
+                                    <i class="bi bi-clipboard me-1"></i> Salin
+                                </button>
+                            </div>
+                            <div
+                                class="text-success small mt-1 d-none"
+                                id="copy-success-msg"
+                            >
+                                <i class="bi bi-check-circle me-1"></i>Tersalin
+                                ke clipboard!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Tutup
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="btn-generate-link"
+                    >
+                        <i class="bi bi-link-45deg me-1" id="generate-icon"></i
+                        >Buat Tautan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* ArsiPSR Custom Range Slider */
+        .custom-sipsr-range {
+            height: 6px;
+            border-radius: 5px;
+            background: #e9ecef;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        .custom-sipsr-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bs-green, #198754);
+            border: 3px solid white;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .custom-sipsr-range::-webkit-slider-thumb:active {
+            transform: scale(1.3);
+        }
+        .custom-sipsr-range::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bs-green, #198754);
+            border: 3px solid white;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .custom-sipsr-range::-moz-range-thumb:active {
+            transform: scale(1.3);
+        }
+        .transition-all {
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Copy existing links
+            document.querySelectorAll(".btn-copy").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    const targetId = this.getAttribute("data-clipboard-target");
+                    const input = document.querySelector(targetId);
+                    input.select();
+                    input.setSelectionRange(0, 99999); // For mobile devices
+                    navigator.clipboard.writeText(input.value);
+
+                    const icon = this.querySelector("i");
+                    icon.classList.remove("bi-clipboard");
+                    icon.classList.add("bi-check2");
+                    setTimeout(() => {
+                        icon.classList.remove("bi-check2");
+                        icon.classList.add("bi-clipboard");
+                    }, 2000);
+                });
+            });
+
+            // Duration Configuration Logic
+            const durationInput = document.getElementById("linkDuration");
+            const durationValue = document.getElementById("durationValue");
+            const isPermanentToggle = document.getElementById("isPermanentLink");
+            const sliderContainer = document.querySelector(
+                ".duration-control-container",
+            );
+            const durationLabel = document.querySelector('label[for="linkDuration"]');
+
+            function formatDuration(hours) {
+                if (hours < 24) {
+                    return hours + " Jam";
+                } else {
+                    const days = Math.floor(hours / 24);
+                    const remainder = hours % 24;
+                    if (remainder === 0) {
+                        return days + " Hari";
+                    } else {
+                        return days + " Hari " + remainder + " Jam";
+                    }
+                }
+            }
+
+            if (durationInput && durationValue && isPermanentToggle) {
+                const turnOffPermanent = () => {
+                    if (isPermanentToggle.checked) {
+                        isPermanentToggle.checked = false;
+                        isPermanentToggle.dispatchEvent(new Event("change"));
+                    }
+                };
+
+                durationInput.addEventListener("mousedown", turnOffPermanent);
+                durationInput.addEventListener("touchstart", turnOffPermanent, {passive: true});
+
+                durationInput.addEventListener("input", function () {
+                    turnOffPermanent();
+                    durationValue.textContent = formatDuration(this.value);
+                });
+
+                isPermanentToggle.addEventListener("change", function () {
+                    if (this.checked) {
+                        durationValue.textContent = "Permanen";
+                        durationValue.classList.replace(
+                            "bg-sipsr-primary",
+                            "bg-primary",
+                        );
+                        sliderContainer.style.opacity = "0.3";
+                        sliderContainer.style.filter = "grayscale(100%)";
+                        if (durationLabel) durationLabel.style.opacity = "0.3";
+                    } else {
+                        durationValue.textContent = formatDuration(durationInput.value);
+                        durationValue.classList.replace(
+                            "bg-primary",
+                            "bg-sipsr-primary",
+                        );
+                        sliderContainer.style.opacity = "1";
+                        sliderContainer.style.filter = "grayscale(0%)";
+                        if (durationLabel) durationLabel.style.opacity = "1";
+                    }
+                });
+
+                // Trigger initial state
+                isPermanentToggle.dispatchEvent(new Event("change"));
+            }
+
+            // Generate new link
+            const btnGenerate = document.getElementById("btn-generate-link");
+            const spinner = document.getElementById("generate-spinner");
+            const icon = document.getElementById("generate-icon");
+            const shareResult = document.getElementById("share-result");
+            const inputNewLink = document.getElementById("new-share-link");
+            const btnCopyNew = document.getElementById("btn-copy-new-link");
+            const copySuccessMsg = document.getElementById("copy-success-msg");
+
+            if (btnGenerate) {
+                btnGenerate.addEventListener("click", async function () {
+                    // Show loading state
+                    btnGenerate.disabled = true;
+                    btnGenerate.classList.add("is-loading");
+
+                    try {
+                        const isPermanent =
+                            document.getElementById("isPermanentLink")?.checked ||
+                            false;
+                        const duration =
+                            document.getElementById("linkDuration")?.value || 168;
+
+                        const response = await fetch(
+                            `http://sipsr.test/dokumen/019f02cf-6074-70cd-9f16-aef09239c8c5/share`,
+                            {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "X-CSRF-TOKEN": "1HZAXtPrMc2z1aqvT613ZQC9QZOzgWwMz5Jex6sY",
+                                },
+                                body: JSON.stringify({
+                                    is_permanent: isPermanent,
+                                    duration_hours: parseInt(duration),
+                                }),
+                            },
+                        );
+
+                        const result = await response.json();
+
+                        if (response.ok && result.status === "success") {
+                            // Show result
+                            inputNewLink.value = result.data.url;
+                            shareResult.classList.remove("d-none");
+                            btnGenerate.classList.add("d-none");
+
+                            // Reload page after modal closed to show the new link in table
+                            const shareModal = document.getElementById("shareModal");
+                            shareModal.addEventListener("hidden.bs.modal", function () {
+                                window.location.reload();
+                            });
+                        } else {
+                            alert("Gagal membuat tautan.");
+                            btnGenerate.disabled = false;
+                        }
+                    } catch (error) {
+                        console.error("Error:", error);
+                        alert("Terjadi kesalahan sistem.");
+                        btnGenerate.disabled = false;
+                    } finally {
+                        btnGenerate.classList.remove("is-loading");
+                    }
+                });
+            }
+
+            // Copy new link
+            if (btnCopyNew) {
+                btnCopyNew.addEventListener("click", function () {
+                    inputNewLink.select();
+                    inputNewLink.setSelectionRange(0, 99999);
+                    navigator.clipboard.writeText(inputNewLink.value);
+                    copySuccessMsg.classList.remove("d-none");
+                    setTimeout(() => {
+                        copySuccessMsg.classList.add("d-none");
+                    }, 3000);
+                });
+            }
+        });
+    </script>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    
+    <div
+    class="toast-container position-fixed top-0 end-0 p-3"
+    style="z-index: 1090"
+    id="toast-container"
+>
+    
+    </div>
+
+
+    
+    
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document
+                .querySelectorAll("#toast-container .toast.show")
+                .forEach(function (el) {
+                    const toast = bootstrap.Toast.getOrCreateInstance(el, {
+                        delay: 3000,
+                    });
+                    toast.show();
+                });
+        });
+    </script>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.tom-select').forEach(function (el) {
+                if (el.tomselect) return;
+                let ts = new TomSelect(el, {
+                    create: false,
+                    placeholder: el.getAttribute('data-placeholder') || 'Pilih...',
+                });
+                
+                // Buka otomatis saat hover (hanya perangkat mouse)
+                if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                    let tsTimeout;
+                    ts.wrapper.addEventListener('mouseenter', () => {
+                        clearTimeout(tsTimeout);
+                        if (!ts.isOpen) ts.open();
+                    });
+                    ts.wrapper.addEventListener('mouseleave', () => {
+                        // Tutup jika mouse keluar, kecuali pengguna sedang mengetik (input text terisi)
+                        tsTimeout = setTimeout(() => {
+                            if (ts.isOpen && ts.control_input.value === '') {
+                                ts.blur();
+                            }
+                        }, 300);
+                    });
+                }
+            });
+
+            // Bootstrap Dropdown Hover Logic (with Popper.js)
+            if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                document.querySelectorAll('.dropdown').forEach(function (dropdownWrapper) {
+                    let toggleBtn = dropdownWrapper.querySelector('[data-bs-toggle="dropdown"]');
+                    if (toggleBtn) {
+                        let bsDropdown = bootstrap.Dropdown.getOrCreateInstance(toggleBtn);
+                        let bsTimeout;
+                        dropdownWrapper.addEventListener('mouseenter', function () {
+                            clearTimeout(bsTimeout);
+                            bsDropdown.show();
+                        });
+                        dropdownWrapper.addEventListener('mouseleave', function () {
+                            bsTimeout = setTimeout(() => {
+                                bsDropdown.hide();
+                                toggleBtn.blur();
+                            }, 150);
+                        });
+                    }
+                });
+            }
+
+            // Advanced Filter Offcanvas Hover Logic
+            if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                let offcanvasTimeout;
+                document.querySelectorAll('[data-bs-toggle="offcanvas"][data-bs-target="#advancedFilter"], [data-bs-toggle="offcanvas"][data-bs-target="#laporanAdvancedFilter"]').forEach(function (btn) {
+                    let targetSelector = btn.getAttribute('data-bs-target');
+                    let offcanvasElement = document.querySelector(targetSelector);
+                    if (offcanvasElement) {
+                        let bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement) || new bootstrap.Offcanvas(offcanvasElement);
+                        
+                        btn.addEventListener('mouseenter', function () {
+                            clearTimeout(offcanvasTimeout);
+                            offcanvasTimeout = setTimeout(() => {
+                                bsOffcanvas.show();
+                            }, 500);
+                        });
+
+                        btn.addEventListener('mouseleave', function () {
+                            clearTimeout(offcanvasTimeout);
+                            offcanvasTimeout = setTimeout(() => {
+                                bsOffcanvas.hide();
+                            }, 500);
+                        });
+
+                        offcanvasElement.addEventListener('mouseenter', function () {
+                            clearTimeout(offcanvasTimeout);
+                        });
+
+                        offcanvasElement.addEventListener('mouseleave', function () {
+                            clearTimeout(offcanvasTimeout);
+                            offcanvasTimeout = setTimeout(() => {
+                                bsOffcanvas.hide();
+                            }, 500);
+                        });
+
+                        btn.addEventListener('click', function () {
+                            clearTimeout(offcanvasTimeout);
+                        });
+                    }
+                });
+            }
+
+
+        });
+    </script>
+</body>
+</html>
