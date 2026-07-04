@@ -12,28 +12,18 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
+use App\Traits\HasSessionFilters;
 
 class DocumentController extends Controller
 {
+    use HasSessionFilters;
     /**
      * Daftar dokumen aktif + filter + pagination.
      */
     public function index(Request $request)
     {
-        if ($request->has('reset')) {
-            $request->session()->forget('filter_' . $request->route()->getName());
-            return redirect()->route($request->route()->getName());
-        }
-
-        if ($request->has('_filter')) {
-            $request->session()->put('filter_' . $request->route()->getName(), $request->except('page'));
-        } else {
-            if ($request->session()->has('filter_' . $request->route()->getName())) {
-                $filters = $request->session()->get('filter_' . $request->route()->getName());
-                if (!empty($filters)) {
-                    return redirect()->route($request->route()->getName(), $filters);
-                }
-            }
+        if ($redirect = $this->handleSessionFilters($request)) {
+            return $redirect;
         }
 
         $query = Document::with(['category', 'uploader', 'bank']);
@@ -57,16 +47,8 @@ class DocumentController extends Controller
             ->byFormat($request->format);
 
         // ── Sorting ─────────────────────────────────────────
-        $sortCol = $request->input('sort', 'created_at');
-        $sortDir = $request->input('dir', 'desc');
         $allowedSorts = ['nomor_dokumen', 'nama_dokumen', 'tanggal_dokumen', 'created_at'];
-
-        if (! in_array($sortCol, $allowedSorts)) {
-            $sortCol = 'created_at';
-        }
-        if (! in_array($sortDir, ['asc', 'desc'])) {
-            $sortDir = 'desc';
-        }
+        [$sortCol, $sortDir] = $this->applySorting($request, 'created_at', 'desc', $allowedSorts);
 
         $query->orderBy($sortCol, $sortDir);
 

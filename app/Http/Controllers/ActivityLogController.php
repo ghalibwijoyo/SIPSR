@@ -5,28 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Traits\HasSessionFilters;
 
 class ActivityLogController extends Controller
 {
+    use HasSessionFilters;
     /**
      * Menampilkan log aktivitas dengan filter dan pagination.
      */
     public function index(Request $request)
     {
-        if ($request->has('reset')) {
-            $request->session()->forget('filter_' . $request->route()->getName());
-            return redirect()->route($request->route()->getName());
-        }
-
-        if ($request->has('_filter')) {
-            $request->session()->put('filter_' . $request->route()->getName(), $request->except('page'));
-        } else {
-            if ($request->session()->has('filter_' . $request->route()->getName())) {
-                $filters = $request->session()->get('filter_' . $request->route()->getName());
-                if (!empty($filters)) {
-                    return redirect()->route($request->route()->getName(), $filters);
-                }
-            }
+        if ($redirect = $this->handleSessionFilters($request)) {
+            return $redirect;
         }
 
         $query = ActivityLog::withEagerLoading();

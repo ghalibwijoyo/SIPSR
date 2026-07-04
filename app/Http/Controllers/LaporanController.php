@@ -12,28 +12,18 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Traits\HasSessionFilters;
 
 class LaporanController extends Controller
 {
+    use HasSessionFilters;
     /**
      * Menampilkan halaman laporan dengan form filter dan preview data.
      */
     public function index(Request $request)
     {
-        if ($request->has('reset')) {
-            $request->session()->forget('filter_' . $request->route()->getName());
-            return redirect()->route($request->route()->getName());
-        }
-
-        if ($request->has('_filter')) {
-            $request->session()->put('filter_' . $request->route()->getName(), $request->except('page'));
-        } else {
-            if ($request->session()->has('filter_' . $request->route()->getName())) {
-                $filters = $request->session()->get('filter_' . $request->route()->getName());
-                if (!empty($filters)) {
-                    return redirect()->route($request->route()->getName(), $filters);
-                }
-            }
+        if ($redirect = $this->handleSessionFilters($request)) {
+            return $redirect;
         }
 
         // ── Validasi Date Range ─────────────────────────────
@@ -57,16 +47,8 @@ class LaporanController extends Controller
 
 
         // ── Sorting ─────────────────────────────────────────
-        $sortCol = $request->input('sort', 'tanggal_dokumen');
-        $sortDir = $request->input('dir', 'desc');
         $allowedSorts = ['nomor_dokumen', 'nama_dokumen', 'tanggal_dokumen', 'created_at'];
-
-        if (! in_array($sortCol, $allowedSorts)) {
-            $sortCol = 'tanggal_dokumen';
-        }
-        if (! in_array($sortDir, ['asc', 'desc'])) {
-            $sortDir = 'desc';
-        }
+        [$sortCol, $sortDir] = $this->applySorting($request, 'tanggal_dokumen', 'desc', $allowedSorts);
 
         $query->orderBy($sortCol, $sortDir);
 
@@ -174,16 +156,8 @@ class LaporanController extends Controller
 
 
 
-        $sortCol = $request->input('sort', 'tanggal_dokumen');
-        $sortDir = $request->input('dir', 'desc');
         $allowedSorts = ['nomor_dokumen', 'nama_dokumen', 'tanggal_dokumen', 'created_at'];
-
-        if (! in_array($sortCol, $allowedSorts)) {
-            $sortCol = 'tanggal_dokumen';
-        }
-        if (! in_array($sortDir, ['asc', 'desc'])) {
-            $sortDir = 'desc';
-        }
+        [$sortCol, $sortDir] = $this->applySorting($request, 'tanggal_dokumen', 'desc', $allowedSorts);
 
         return $query->orderBy($sortCol, $sortDir)->get();
     }

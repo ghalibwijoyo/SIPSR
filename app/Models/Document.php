@@ -107,29 +107,25 @@ class Document extends Model
             $formats = [$formats];
         }
 
-        return $query->where(function ($q) use ($formats) {
-            foreach ($formats as $format) {
-                if ($format === 'pdf') {
-                    $q->orWhere('file_name', 'LIKE', '%.pdf');
-                } elseif ($format === 'doc') {
-                    $q->orWhere('file_name', 'LIKE', '%.doc')
-                        ->orWhere('file_name', 'LIKE', '%.docx');
-                } elseif ($format === 'xls') {
-                    $q->orWhere('file_name', 'LIKE', '%.xls')
-                        ->orWhere('file_name', 'LIKE', '%.xlsx');
-                } elseif ($format === 'ppt') {
-                    $q->orWhere('file_name', 'LIKE', '%.ppt')
-                        ->orWhere('file_name', 'LIKE', '%.pptx');
-                } elseif ($format === 'img') {
-                    $q->orWhere('file_name', 'LIKE', '%.jpg')
-                        ->orWhere('file_name', 'LIKE', '%.jpeg')
-                        ->orWhere('file_name', 'LIKE', '%.png');
-                } elseif ($format === 'zip') {
-                    $q->orWhere('file_name', 'LIKE', '%.zip')
-                        ->orWhere('file_name', 'LIKE', '%.rar');
+        $extensions = [];
+        foreach ($formats as $format) {
+            if ($format === 'pdf') $extensions[] = 'pdf';
+            elseif ($format === 'doc') array_push($extensions, 'doc', 'docx');
+            elseif ($format === 'xls') array_push($extensions, 'xls', 'xlsx');
+            elseif ($format === 'ppt') array_push($extensions, 'ppt', 'pptx');
+            elseif ($format === 'img') array_push($extensions, 'jpg', 'jpeg', 'png');
+            elseif ($format === 'zip') array_push($extensions, 'zip', 'rar');
+        }
+
+        if (!empty($extensions)) {
+            $query->where(function ($q) use ($extensions) {
+                foreach ($extensions as $ext) {
+                    $q->orWhere('file_name', 'LIKE', '%.' . $ext);
                 }
-            }
-        });
+            });
+        }
+
+        return $query;
     }
 
     // ─── Relationships ─────────────────────────────────────

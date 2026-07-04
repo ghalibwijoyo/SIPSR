@@ -6,30 +6,22 @@ use App\Models\ActivityLog;
 use App\Models\Category;
 use App\Models\Document;
 use App\Models\User;
+use App\Traits\HasSessionFilters;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class RecycleBinController extends Controller
 {
+    use HasSessionFilters;
+
     // LIST dokumen yang dihapus
     public function index(Request $request)
     {
-        if ($request->has('reset')) {
-            $request->session()->forget('filter_' . $request->route()->getName());
-            return redirect()->route($request->route()->getName());
-        }
-
-        if ($request->has('_filter')) {
-            $request->session()->put('filter_' . $request->route()->getName(), $request->except('page'));
-        } else {
-            if ($request->session()->has('filter_' . $request->route()->getName())) {
-                $filters = $request->session()->get('filter_' . $request->route()->getName());
-                if (!empty($filters)) {
-                    return redirect()->route($request->route()->getName(), $filters);
-                }
-            }
+        if ($redirect = $this->handleSessionFilters($request)) {
+            return $redirect;
         }
 
         $query = Document::with(['category', 'deletedBy'])
