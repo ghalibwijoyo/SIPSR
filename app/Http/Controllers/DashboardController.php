@@ -35,11 +35,17 @@ class DashboardController extends Controller
         $chartUploadData = [];
         $currentYear = Carbon::now()->year;
 
-        // Optimasi: Gunakan selectRaw dan groupBy untuk mengambil data 12 bulan dalam 1 query saja
-        $monthlyUploads = Document::selectRaw('MONTH(created_at) as month, COUNT(*) as count')
+        // Optimasi (DB-Agnostic): Tarik data id dan created_at saja, lalu group by menggunakan Collection.
+        // Pendekatan ini kompatibel 100% dengan MySQL, PostgreSQL, dan SQLite.
+        $monthlyUploads = Document::select('id', 'created_at')
             ->whereYear('created_at', $currentYear)
-            ->groupBy('month')
-            ->pluck('count', 'month');
+            ->get()
+            ->groupBy(function ($val) {
+                return \Carbon\Carbon::parse($val->created_at)->format('n');
+            })
+            ->map(function ($items) {
+                return $items->count();
+            });
 
         for ($i = 1; $i <= 12; $i++) {
             $chartUploadData[] = $monthlyUploads[$i] ?? 0;

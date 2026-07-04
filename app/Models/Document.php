@@ -44,6 +44,17 @@ class Document extends Model
         return static::onlyTrashed()->where('deleted_at', '<=', now()->subDays(30));
     }
 
+    /**
+     * Prepare the model for pruning.
+     * Hapus file fisik dari storage saat model ini di-prune oleh scheduler.
+     */
+    protected function pruning(): void
+    {
+        if (\Illuminate\Support\Facades\Storage::disk('local')->exists($this->file_path)) {
+            \Illuminate\Support\Facades\Storage::disk('local')->delete($this->file_path);
+        }
+    }
+
     // ─── Query Scopes ──────────────────────────────────────
 
     public function scopeSearch($query, $search)

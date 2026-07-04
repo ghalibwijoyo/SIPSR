@@ -33,7 +33,7 @@ Route::redirect('/', '/dashboard');
 // Guest routes (unauthenticated users only)
 Route::middleware('guest')->controller(AuthController::class)->group(function () {
     Route::get('/login', 'showLogin')->name('login');
-    Route::post('/login', 'login');
+    Route::post('/login', 'login')->middleware('throttle:5,1');
 });
 
 // Logout (authenticated only)
