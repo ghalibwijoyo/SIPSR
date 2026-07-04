@@ -71,65 +71,61 @@
                         {{-- Active Filter Tags --}}
                         <div class="d-flex flex-wrap gap-2 ms-2">
                             @if(request('search'))
-                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><strong>{{ request('search') }}</strong></span>
-                                    <a href="{{ route('aktivitas.index', array_merge(request()->except(['search', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                        <i class="bi bi-x-circle-fill"></i>
-                                    </a>
-                                </span>
+                                <x-filter-tag 
+                                    theme="secondary"
+                                    :label="request('search')"
+                                    :remove-url="route('aktivitas.index', array_merge(request()->except(['search', 'page']), ['_filter' => 1]))"
+                                />
                             @endif
                             @if(request('tanggal_dari') || request('tanggal_sampai'))
-                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><strong>
-                                        @if(request('tanggal_dari') && request('tanggal_sampai'))
-                                            {{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}
-                                        @elseif(request('tanggal_dari'))
-                                            Sejak {{ request('tanggal_dari') }}
-                                        @else
-                                            Hingga {{ request('tanggal_sampai') }}
-                                        @endif
-                                    </strong></span>
-                                    <a href="{{ route('aktivitas.index', array_merge(request()->except(['tanggal_dari', 'tanggal_sampai', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                        <i class="bi bi-x-circle-fill"></i>
-                                    </a>
-                                </span>
+                                @php
+                                    $dateLabel = '';
+                                    if(request('tanggal_dari') && request('tanggal_sampai')) {
+                                        $dateLabel = request('tanggal_dari') . ' s/d ' . request('tanggal_sampai');
+                                    } elseif(request('tanggal_dari')) {
+                                        $dateLabel = 'Sejak ' . request('tanggal_dari');
+                                    } else {
+                                        $dateLabel = 'Hingga ' . request('tanggal_sampai');
+                                    }
+                                @endphp
+                                <x-filter-tag 
+                                    theme="secondary"
+                                    :label="$dateLabel"
+                                    :remove-url="route('aktivitas.index', array_merge(request()->except(['tanggal_dari', 'tanggal_sampai', 'page']), ['_filter' => 1]))"
+                                />
                             @endif
                             @if(request('jenis_aktivitas'))
                                 @foreach((array)request('jenis_aktivitas') as $jId)
-                                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal"><strong>{{ str_replace('_', ' ', $jId) }}</strong></span>
-                                        <a href="{{ route('aktivitas.index', array_merge(request()->except(['jenis_aktivitas', 'page']), ['jenis_aktivitas' => array_diff((array)request('jenis_aktivitas'), [$jId]), '_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                            <i class="bi bi-x-circle-fill"></i>
-                                        </a>
-                                    </span>
+                                    <x-filter-tag 
+                                        theme="success"
+                                        :label="str_replace('_', ' ', $jId)"
+                                        :remove-url="route('aktivitas.index', array_merge(request()->except(['jenis_aktivitas', 'page']), ['jenis_aktivitas' => array_diff((array)request('jenis_aktivitas'), [$jId]), '_filter' => 1]))"
+                                    />
                                 @endforeach
                             @endif
                             @if(request('user_id'))
                                 @foreach((array)request('user_id') as $uId)
                                     @php $uName = collect($users)->firstWhere('id', $uId)->nama_lengkap ?? 'Unknown'; @endphp
-                                    <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal"><strong>{{ $uName }}</strong></span>
-                                        <a href="{{ route('aktivitas.index', array_merge(request()->except(['user_id', 'page']), ['user_id' => array_diff((array)request('user_id'), [$uId]), '_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                            <i class="bi bi-x-circle-fill"></i>
-                                        </a>
-                                    </span>
+                                    <x-filter-tag 
+                                        theme="warning"
+                                        :label="$uName"
+                                        :remove-url="route('aktivitas.index', array_merge(request()->except(['user_id', 'page']), ['user_id' => array_diff((array)request('user_id'), [$uId]), '_filter' => 1]))"
+                                    />
                                 @endforeach
                             @endif
                             @if(request('ip_address'))
-                                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><strong>{{ request('ip_address') }}</strong></span>
-                                    <a href="{{ route('aktivitas.index', array_merge(request()->except(['ip_address', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                        <i class="bi bi-x-circle-fill"></i>
-                                    </a>
-                                </span>
+                                <x-filter-tag 
+                                    theme="info"
+                                    :label="request('ip_address')"
+                                    :remove-url="route('aktivitas.index', array_merge(request()->except(['ip_address', 'page']), ['_filter' => 1]))"
+                                />
                             @endif
                             @if(request('user_agent'))
-                                <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis border border-danger-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><strong>Browser Difilter</strong></span>
-                                    <a href="{{ route('aktivitas.index', array_merge(request()->except(['user_agent', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                        <i class="bi bi-x-circle-fill"></i>
-                                    </a>
-                                </span>
+                                <x-filter-tag 
+                                    theme="danger"
+                                    label="Browser Difilter"
+                                    :remove-url="route('aktivitas.index', array_merge(request()->except(['user_agent', 'page']), ['_filter' => 1]))"
+                                />
                             @endif
                             
                             @if(!empty(array_filter([request('search'), request('jenis_aktivitas'), request('user_id'), request('ip_address'), request('user_agent'), request('tanggal_dari'), request('tanggal_sampai')])))
@@ -497,163 +493,4 @@
 
 @push ('scripts')
     <script>
-        window.setDateRange = function (daysBack, daysForward) {
-            const today = new Date();
-            const fromDate = new Date(today);
-            fromDate.setDate(today.getDate() - daysBack);
-
-            const toDate = new Date(today);
-            toDate.setDate(today.getDate() + daysForward);
-
-            document.getElementById("tanggal_dari").value = fromDate
-                .toISOString()
-                .split("T")[0];
-            document.getElementById("tanggal_sampai").value = toDate
-                .toISOString()
-                .split("T")[0];
-                
-            updatePresetActiveState();
-        };
-
-        function updatePresetActiveState() {
-            const dateFrom = document.getElementById("tanggal_dari")?.value;
-            const dateTo = document.getElementById("tanggal_sampai")?.value;
-            const buttons = document.querySelectorAll(".quick-preset-btn");
-            
-            const today = new Date();
-            const todayStr = today.toISOString().split("T")[0];
-            
-            buttons.forEach(btn => {
-                btn.classList.remove("btn-secondary", "text-white");
-                btn.classList.add("btn-outline-secondary");
-                
-                const daysBack = parseInt(btn.getAttribute("data-days"));
-                const checkDate = new Date(today);
-                checkDate.setDate(checkDate.getDate() - daysBack);
-                const checkDateStr = checkDate.toISOString().split("T")[0];
-                
-                if (dateFrom === checkDateStr && dateTo === todayStr) {
-                    btn.classList.remove("btn-outline-secondary");
-                    btn.classList.add("btn-secondary", "text-white");
-                }
-            });
-        }
-        
-        document.getElementById("tanggal_dari")?.addEventListener("change", updatePresetActiveState);
-        document.getElementById("tanggal_sampai")?.addEventListener("change", updatePresetActiveState);
-        document.addEventListener("DOMContentLoaded", updatePresetActiveState);
-
-        window.updatePerPage = function (val) {
-            const url = new URL(window.location.href);
-            url.searchParams.set("per_page", val);
-            url.searchParams.delete("page");
-            window.location.href = url.toString();
-        };
-
-        document.addEventListener("DOMContentLoaded", function () {
-            let searchTimeout;
-            const searchInput = document.querySelector('input[name="search"]');
-            const searchForm = document.getElementById("mainFilterForm");
-
-            if (searchInput && searchForm) {
-                searchInput.addEventListener("input", function () {
-                    clearTimeout(searchTimeout);
-                    searchTimeout = setTimeout(() => {
-                        const url = new URL(searchForm.action);
-                        const formData = new FormData(searchForm);
-                        const searchParams = new URLSearchParams();
-                        for (const pair of formData) {
-                            if (pair[1]) searchParams.append(pair[0], pair[1]);
-                        }
-                        url.search = searchParams.toString();
-
-                        const tableContainer =
-                            document.querySelector(".table-responsive");
-                        if (tableContainer) tableContainer.style.opacity = "0.5";
-
-                        const searchSubmitBtn = searchForm.querySelector('button[type="submit"]');
-                        if (searchSubmitBtn) searchSubmitBtn.classList.add("is-loading");
-
-                        fetch(url, {
-                            headers: { "X-Requested-With": "XMLHttpRequest" },
-                        })
-                            .then((response) => response.text())
-                            .then((html) => {
-                                const parser = new DOMParser();
-                                const doc = parser.parseFromString(html, "text/html");
-
-                                const newTable = doc.querySelector("#aktivitas-table");
-                                if (newTable) {
-                                    document.querySelector(
-                                        "#aktivitas-table",
-                                    ).innerHTML = newTable.innerHTML;
-                                }
-
-                                const newPagination = doc.querySelector(".card-footer");
-                                const currentPagination =
-                                    document.querySelector(".card-footer");
-                                if (newPagination && currentPagination) {
-                                    currentPagination.innerHTML =
-                                        newPagination.innerHTML;
-                                }
-
-                                window.history.pushState({}, "", url);
-                                if (tableContainer) tableContainer.style.opacity = "1";
-                                if (searchSubmitBtn) searchSubmitBtn.classList.remove("is-loading");
-                            })
-                            .catch(() => {
-                                searchForm.submit(); // Fallback
-                            });
-                    }, 400); // Delay 400ms is smooth
-                });
-
-                // Auto-focus search on initial load
-                if (searchInput.value) {
-                    searchInput.focus();
-                    const length = searchInput.value.length;
-                    searchInput.setSelectionRange(length, length);
-                }
-            }
-
-            // Filter form loading state
-            const filterForms = document.querySelectorAll(
-                "form[action='{{ route('aktivitas.index') }}']",
-            );
-            filterForms.forEach(form => {
-                form.addEventListener("submit", function () {
-                    const submitBtn = this.querySelector('button[type="submit"]');
-                    if (submitBtn) {
-                        submitBtn.classList.add("is-loading");
-                        setTimeout(() => {
-                            submitBtn.disabled = true;
-                        }, 50);
-                    }
-                });
-            });
-
-            // Date range validation
-            const dateFrom = document.getElementById("tanggal_dari");
-            const dateTo = document.getElementById("tanggal_sampai");
-
-            if (dateFrom && dateTo) {
-                const validateDateRange = () => {
-                    if (
-                        dateFrom.value &&
-                        dateTo.value &&
-                        dateFrom.value > dateTo.value
-                    ) {
-                        dateTo.setCustomValidity(
-                            "Tanggal akhir tidak boleh sebelum tanggal awal",
-                        );
-                        dateTo.classList.add("is-invalid");
-                    } else {
-                        dateTo.setCustomValidity("");
-                        dateTo.classList.remove("is-invalid");
-                    }
-                };
-                dateFrom.addEventListener("change", validateDateRange);
-                dateTo.addEventListener("change", validateDateRange);
-            }
-        });
-    </script>
 @endpush

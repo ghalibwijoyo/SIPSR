@@ -1,5 +1,6 @@
 // Bootstrap JS
 import * as bootstrap from "bootstrap";
+import { initSipsrFilters } from "./sipsr-filters";
 
 // Make bootstrap available globally
 window.bootstrap = bootstrap;
@@ -60,4 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     });
+
+    // Initialize global SIPSR filters logic
+    initSipsrFilters();
 });

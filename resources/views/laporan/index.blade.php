@@ -67,24 +67,21 @@
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <div class="d-flex flex-wrap gap-2 ms-2">
                             @if(request('search'))
-                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><strong>{{ request('search') }}</strong></span>
-                                    <a href="{{ route('laporan.index', array_merge(request()->except(['search', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                        <i class="bi bi-x-circle-fill"></i>
-                                    </a>
-                                </span>
+                                <x-filter-tag route="laporan.index" param="search" :value="request('search')" :label="request('search')" color="secondary" />
                             @endif
                             @if(request('tanggal_dari') || request('tanggal_sampai'))
+                                @php
+                                    $labelDate = '';
+                                    if(request('tanggal_dari') && request('tanggal_sampai')) {
+                                        $labelDate = request('tanggal_dari') . ' s/d ' . request('tanggal_sampai');
+                                    } elseif(request('tanggal_dari')) {
+                                        $labelDate = 'Sejak ' . request('tanggal_dari');
+                                    } else {
+                                        $labelDate = 'Hingga ' . request('tanggal_sampai');
+                                    }
+                                @endphp
                                 <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><strong>
-                                        @if(request('tanggal_dari') && request('tanggal_sampai'))
-                                            {{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}
-                                        @elseif(request('tanggal_dari'))
-                                            Sejak {{ request('tanggal_dari') }}
-                                        @else
-                                            Hingga {{ request('tanggal_sampai') }}
-                                        @endif
-                                    </strong></span>
+                                    <span class="fw-normal"><strong>{{ $labelDate }}</strong></span>
                                     <a href="{{ route('laporan.index', array_merge(request()->except(['tanggal_dari', 'tanggal_sampai', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
@@ -93,44 +90,24 @@
                             @if(request('category_id'))
                                 @foreach((array)request('category_id') as $cId)
                                     @php $cName = collect($categories)->firstWhere('id', $cId)->nama ?? 'Unknown'; @endphp
-                                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal"><strong>{{ $cName }}</strong></span>
-                                        <a href="{{ route('laporan.index', array_merge(request()->except(['category_id', 'page']), ['category_id' => array_diff((array)request('category_id'), [$cId]), '_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                            <i class="bi bi-x-circle-fill"></i>
-                                        </a>
-                                    </span>
+                                    <x-filter-tag route="laporan.index" param="category_id" :value="$cId" :label="$cName" color="success" />
                                 @endforeach
                             @endif
                             @if(request('uploader_id'))
                                 @foreach((array)request('uploader_id') as $uId)
                                     @php $uName = collect($users)->firstWhere('id', $uId)->nama_lengkap ?? 'Unknown'; @endphp
-                                    <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal"><strong>{{ $uName }}</strong></span>
-                                        <a href="{{ route('laporan.index', array_merge(request()->except(['uploader_id', 'page']), ['uploader_id' => array_diff((array)request('uploader_id'), [$uId]), '_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                            <i class="bi bi-x-circle-fill"></i>
-                                        </a>
-                                    </span>
+                                    <x-filter-tag route="laporan.index" param="uploader_id" :value="$uId" :label="$uName" color="warning" />
                                 @endforeach
                             @endif
                             @if(request('bank_id'))
                                 @foreach((array)request('bank_id') as $bId)
                                     @php $bName = collect($banks)->firstWhere('id', $bId)->nama ?? 'Unknown'; @endphp
-                                    <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal"><strong>{{ $bName }}</strong></span>
-                                        <a href="{{ route('laporan.index', array_merge(request()->except(['bank_id', 'page']), ['bank_id' => array_diff((array)request('bank_id'), [$bId]), '_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                            <i class="bi bi-x-circle-fill"></i>
-                                        </a>
-                                    </span>
+                                    <x-filter-tag route="laporan.index" param="bank_id" :value="$bId" :label="$bName" color="info" />
                                 @endforeach
                             @endif
                             @if(request('format'))
                                 @foreach((array)request('format') as $fmt)
-                                    <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis border border-danger-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                        <span class="fw-normal"><strong>{{ strtoupper($fmt) }}</strong></span>
-                                        <a href="{{ route('laporan.index', array_merge(request()->except(['format', 'page']), ['format' => array_diff((array)request('format'), [$fmt]), '_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
-                                            <i class="bi bi-x-circle-fill"></i>
-                                        </a>
-                                    </span>
+                                    <x-filter-tag route="laporan.index" param="format" :value="$fmt" :label="strtoupper($fmt)" color="danger" />
                                 @endforeach
                             @endif
                             
@@ -672,149 +649,4 @@
     </div>
 @endsection
 
-@push ('scripts')
-    <script>
-        window.updatePerPage = function (val) {
-            const url = new URL(window.location.href);
-            url.searchParams.set("per_page", val);
-            url.searchParams.delete("page");
-            window.location.href = url.toString();
-        };
-
-        function setLaporanDateRange(daysBack, daysForward) {
-            const today = new Date();
-            const fromDate = new Date(today);
-            fromDate.setDate(today.getDate() - daysBack);
-
-            const toDate = new Date(today);
-            toDate.setDate(today.getDate() + daysForward);
-
-            document.getElementById("laporan_tanggal_dari").value = fromDate
-                .toISOString()
-                .split("T")[0];
-            document.getElementById("laporan_tanggal_sampai").value = toDate
-                .toISOString()
-                .split("T")[0];
-                
-            updateLaporanPresetActiveState();
-        }
-
-        function updateLaporanPresetActiveState() {
-            const dateFrom = document.getElementById("laporan_tanggal_dari")?.value;
-            const dateTo = document.getElementById("laporan_tanggal_sampai")?.value;
-            const buttons = document.querySelectorAll(".quick-preset-btn");
-            
-            const today = new Date();
-            const todayStr = today.toISOString().split("T")[0];
-            
-            buttons.forEach(btn => {
-                btn.classList.remove("btn-secondary", "text-white");
-                btn.classList.add("btn-outline-secondary");
-                
-                const daysBack = parseInt(btn.getAttribute("data-days"));
-                const checkDate = new Date(today);
-                checkDate.setDate(checkDate.getDate() - daysBack);
-                const checkDateStr = checkDate.toISOString().split("T")[0];
-                
-                if (dateFrom === checkDateStr && dateTo === todayStr) {
-                    btn.classList.remove("btn-outline-secondary");
-                    btn.classList.add("btn-secondary", "text-white");
-                }
-            });
-        }
-        
-        document.getElementById("laporan_tanggal_dari")?.addEventListener("change", updateLaporanPresetActiveState);
-        document.getElementById("laporan_tanggal_sampai")?.addEventListener("change", updateLaporanPresetActiveState);
-        document.addEventListener("DOMContentLoaded", updateLaporanPresetActiveState);
-
-        document.addEventListener("DOMContentLoaded", function () {
-            let searchTimeout;
-            const searchInput = document.getElementById("laporan_search_input");
-            const searchForm = document.getElementById("mainFilterForm");
-
-            if (searchInput && searchForm) {
-                searchInput.addEventListener("input", function () {
-                    clearTimeout(searchTimeout);
-                    searchTimeout = setTimeout(() => {
-                        const url = new URL(searchForm.action);
-                        const formData = new FormData(searchForm);
-                        const searchParams = new URLSearchParams();
-                        for (const pair of formData) {
-                            if (pair[1]) searchParams.append(pair[0], pair[1]);
-                        }
-                        url.search = searchParams.toString();
-
-                        const tableContainer =
-                            document.querySelector(".card-body.p-0");
-                        if (tableContainer)
-                            tableContainer.style.opacity = "0.5";
-
-                        const searchSubmitBtn = searchForm.querySelector('button[type="submit"]');
-                        if (searchSubmitBtn) searchSubmitBtn.classList.add("is-loading");
-
-                        fetch(url, {
-                            headers: { "X-Requested-With": "XMLHttpRequest" },
-                        })
-                            .then((response) => response.text())
-                            .then((html) => {
-                                const parser = new DOMParser();
-                                const doc = parser.parseFromString(
-                                    html,
-                                    "text/html",
-                                );
-
-                                const newTable =
-                                    doc.querySelector(".card-body.p-0");
-                                if (newTable && tableContainer) {
-                                    tableContainer.innerHTML =
-                                        newTable.innerHTML;
-                                }
-
-                                window.history.pushState({}, "", url);
-                                if (tableContainer)
-                                    tableContainer.style.opacity = "1";
-                                if (searchSubmitBtn) searchSubmitBtn.classList.remove("is-loading");
-                            })
-                            .catch(() => {
-                                searchForm.submit(); // Fallback
-                            });
-                    }, 400); // Delay 400ms is smooth
-                });
-
-                // Filter form loading state
-                const advancedFilterForm = document.getElementById("advancedFilterForm");
-                if (advancedFilterForm) {
-                    advancedFilterForm.addEventListener("submit", function () {
-                        const submitBtn = this.querySelector('button[type="submit"]');
-                        if (submitBtn) {
-                            submitBtn.classList.add("is-loading");
-                            setTimeout(() => {
-                                submitBtn.disabled = true;
-                            }, 50);
-                        }
-                    });
-                }
-                
-                const mainFilterForm = document.getElementById("mainFilterForm");
-                if (mainFilterForm) {
-                    mainFilterForm.addEventListener("submit", function () {
-                        const submitBtn = this.querySelector('button[type="submit"]');
-                        if (submitBtn) {
-                            submitBtn.classList.add("is-loading");
-                            setTimeout(() => {
-                                submitBtn.disabled = true;
-                            }, 50);
-                        }
-                    });
-                }
-
-                // Auto-focus search on initial load
-                if (searchInput.value) {
-                    searchInput.focus();
-                    const length = searchInput.value.length;
-                    searchInput.setSelectionRange(length, length);
-                }
-            }
-        });
-    </script>
 @endpush
