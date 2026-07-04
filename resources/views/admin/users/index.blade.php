@@ -104,24 +104,24 @@
                                         </button>
                                         <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 150px;">
                                             <li>
-                                                <button type="button" class="dropdown-item py-2" data-bs-toggle="modal" data-bs-target="#editUserModal{{ $user->id }}">
+                                                <button type="button" class="dropdown-item py-2 edit-user-btn" data-bs-toggle="modal" data-bs-target="#editUserGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}" data-nama="{{ $user->nama_lengkap }}" data-role="{{ $user->role }}" data-active="{{ $user->is_active ? 1 : 0 }}">
                                                     <i class="bi bi-pencil text-primary me-2"></i>Edit Pengguna
                                                 </button>
                                             </li>
                                             <li>
-                                                <button type="button" class="dropdown-item py-2" data-bs-toggle="modal" data-bs-target="#resetPasswordModal{{ $user->id }}">
+                                                <button type="button" class="dropdown-item py-2 reset-password-btn" data-bs-toggle="modal" data-bs-target="#resetPasswordGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}">
                                                     <i class="bi bi-key text-warning me-2"></i>Reset Password
                                                 </button>
                                             </li>
                                             @if (auth()->user()->id !== $user->id)
                                                 <li><hr class="dropdown-divider"></li>
                                                 <li>
-                                                    <button type="button" class="dropdown-item py-2 {{ $user->is_active ? 'text-danger' : 'text-success' }}" data-bs-toggle="modal" data-bs-target="#toggleStatusModal{{ $user->id }}">
+                                                    <button type="button" class="dropdown-item py-2 {{ $user->is_active ? 'text-danger' : 'text-success' }} toggle-status-btn" data-bs-toggle="modal" data-bs-target="#toggleStatusGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}" data-active="{{ $user->is_active ? 1 : 0 }}">
                                                         <i class="bi {{ $user->is_active ? 'bi-x-circle' : 'bi-check-circle' }} me-2"></i>{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
                                                     </button>
                                                 </li>
                                                 <li>
-                                                    <button type="button" class="dropdown-item py-2 text-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal{{ $user->id }}">
+                                                    <button type="button" class="dropdown-item py-2 text-danger delete-user-btn" data-bs-toggle="modal" data-bs-target="#deleteUserGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}">
                                                         <i class="bi bi-trash me-2"></i>Hapus
                                                     </button>
                                                 </li>
@@ -154,274 +154,128 @@
         </div>
     </div>
 
-    @foreach ($users as $user)
-        {{-- Edit User Modal --}}
-        <div
-            class="modal fade text-start"
-            id="editUserModal{{ $user->id }}"
-            tabindex="-1"
-            aria-hidden="true"
-        >
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Edit Pengguna</h5>
-                        <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close"
-                        ></button>
-                    </div>
-                    <form
-                        action="{{ route('users.update', $user->id) }}"
-                        method="POST"
-                    >
-                        @csrf
-                        @method ('PUT')
-                        <div class="modal-body">
-                            <div class="mb-3">
-                                <label class="form-label">NIK</label>
-                                <input
-                                    type="text"
-                                    name="nik"
-                                    class="form-control"
-                                    value="{{ $user->nik }}"
-                                    required
-                                />
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Nama Lengkap</label>
-                                <input
-                                    type="text"
-                                    name="nama_lengkap"
-                                    class="form-control"
-                                    value="{{ $user->nama_lengkap }}"
-                                    required
-                                />
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Role</label>
-                                <select
-                                    name="role"
-                                    class="form-select"
-                                    required
-                                >
-                                    <option
-                                        value="STAFF"
-                                        {{ $user->role == 'STAFF' ? 'selected' : '' }}
-                                    >
-                                        STAFF
-                                    </option>
-                                    <option
-                                        value="ADMIN"
-                                        {{ $user->role == 'ADMIN' ? 'selected' : '' }}
-                                    >
-                                        ADMIN
-                                    </option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Status</label>
-                                <select
-                                    name="is_active"
-                                    class="form-select"
-                                    required
-                                >
-                                    <option
-                                        value="1"
-                                        {{ $user->is_active ? 'selected' : '' }}
-                                    >
-                                        Aktif
-                                    </option>
-                                    <option
-                                        value="0"
-                                        {{ !$user->is_active ? 'selected' : '' }}
-                                    >
-                                        Nonaktif
-                                    </option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button
-                                type="button"
-                                class="btn btn-light"
-                                data-bs-dismiss="modal"
-                            >
-                                Batal
-                            </button>
-                            <button type="submit" class="btn btn-primary">
-                                Simpan Perubahan
-                            </button>
-                        </div>
-                    </form>
+    {{-- Global Edit User Modal --}}
+    <div class="modal fade text-start" id="editUserGlobalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Pengguna</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+                <form id="editUserForm" action="" method="POST">
+                    @csrf
+                    @method ('PUT')
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">NIK</label>
+                            <input type="text" name="nik" id="editUserNik" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" name="nama_lengkap" id="editUserNama" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select name="role" id="editUserRole" class="form-select" required>
+                                <option value="STAFF">STAFF</option>
+                                <option value="ADMIN">ADMIN</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select name="is_active" id="editUserActive" class="form-select" required>
+                                <option value="1">Aktif</option>
+                                <option value="0">Nonaktif</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    </div>
+                </form>
             </div>
         </div>
+    </div>
 
-        {{-- Reset Password Modal --}}
-        <div
-            class="modal fade text-start"
-            id="resetPasswordModal{{ $user->id }}"
-            tabindex="-1"
-            aria-hidden="true"
-        >
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Reset Password</h5>
-                        <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close"
-                        ></button>
+    {{-- Global Reset Password Modal --}}
+    <div class="modal fade text-start" id="resetPasswordGlobalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reset Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="resetPasswordForm" action="" method="POST">
+                    @csrf
+                    @method ('PATCH')
+                    <div class="modal-body">
+                        <p class="text-muted small">Mereset password untuk <strong id="resetPasswordNik"></strong>.</p>
+                        <div class="mb-3">
+                            <label class="form-label">Password Baru</label>
+                            <div class="input-group">
+                                <input type="password" name="new_password" class="form-control toggle-password" required minlength="8" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility(this)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-text">Minimal 8 karakter, kombinasi huruf dan angka.</div>
+                        </div>
                     </div>
-                    <form
-                        action="{{ route('users.reset-password', $user->id) }}"
-                        method="POST"
-                    >
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-warning">Reset Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- Global Toggle Status Modal --}}
+    <div class="modal fade text-start" id="toggleStatusGlobalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pb-4">
+                    <div class="mb-3" id="toggleStatusIcon"></div>
+                    <h5 class="mb-2">Konfirmasi</h5>
+                    <p class="text-muted mb-4">Anda yakin ingin <span id="toggleStatusActionText"></span> pengguna <strong id="toggleStatusNik"></strong>?</p>
+                    <form id="toggleStatusForm" action="" method="POST">
                         @csrf
                         @method ('PATCH')
-                        <div class="modal-body">
-                            <p class="text-muted small">Mereset password untuk <strong>{{ $user->nik }}</strong>.</p>
-                            <div class="mb-3">
-                                <label class="form-label">Password Baru</label>
-                                <div class="input-group">
-                                    <input
-                                        type="password"
-                                        name="new_password"
-                                        class="form-control toggle-password"
-                                        required
-                                        minlength="8"
-                                    />
-                                    <button
-                                        class="btn btn-outline-secondary"
-                                        type="button"
-                                        onclick="togglePasswordVisibility(this)"
-                                    >
-                                        <i class="bi bi-eye"></i>
-                                    </button>
-                                </div>
-                                <div class="form-text">
-                                    Minimal 8 karakter, kombinasi huruf dan
-                                    angka.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button
-                                type="button"
-                                class="btn btn-light"
-                                data-bs-dismiss="modal"
-                            >
-                                Batal
-                            </button>
-                            <button type="submit" class="btn btn-warning">
-                                Reset Password
-                            </button>
-                        </div>
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" id="toggleStatusBtn" class="btn">Ya, Ubah</button>
                     </form>
                 </div>
             </div>
         </div>
+    </div>
 
-        {{-- Toggle Status Modal --}}
-        <div
-            class="modal fade text-start"
-            id="toggleStatusModal{{ $user->id }}"
-            tabindex="-1"
-            aria-hidden="true"
-        >
-            <div class="modal-dialog modal-sm">
-                <div class="modal-content">
-                    <div class="modal-header border-0 pb-0">
-                        <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close"
-                        ></button>
+    {{-- Global Delete User Modal --}}
+    <div class="modal fade text-start" id="deleteUserGlobalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pb-4">
+                    <div class="mb-3">
+                        <i class="bi bi-trash text-danger fs-1"></i>
                     </div>
-                    <div class="modal-body text-center pb-4">
-                        <div class="mb-3">
-                            <i
-                                class="bi {{ $user->is_active ? 'bi-exclamation-triangle text-danger' : 'bi-check-circle text-success' }} fs-1"
-                            ></i>
-                        </div>
-                        <h5 class="mb-2">Konfirmasi</h5>
-                        <p class="text-muted mb-4">Anda yakin ingin {{ $user->is_active ? 'menonaktifkan' : 'mengaktifkan' }} pengguna <strong>{{ $user->nik }}</strong>?</p>
-                        <form
-                            action="{{ route('users.toggle-active', $user->id) }}"
-                            method="POST"
-                        >
-                            @csrf
-                            @method ('PATCH')
-                            <button
-                                type="button"
-                                class="btn btn-light me-2"
-                                data-bs-dismiss="modal"
-                            >
-                                Batal
-                            </button>
-                            <button
-                                type="submit"
-                                class="btn {{ $user->is_active ? 'btn-danger' : 'btn-success' }}"
-                            >
-                                Ya, {{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
-                            </button>
-                        </form>
-                    </div>
+                    <h5 class="mb-2">Hapus Akun</h5>
+                    <p class="text-muted mb-4">Anda yakin ingin menghapus pengguna <strong id="deleteUserNik"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
+                    <form id="deleteUserForm" action="" method="POST">
+                        @csrf
+                        @method ('DELETE')
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+                    </form>
                 </div>
             </div>
         </div>
-
-        {{-- Delete User Modal --}}
-        <div
-            class="modal fade text-start"
-            id="deleteUserModal{{ $user->id }}"
-            tabindex="-1"
-            aria-hidden="true"
-        >
-            <div class="modal-dialog modal-sm">
-                <div class="modal-content">
-                    <div class="modal-header border-0 pb-0">
-                        <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close"
-                        ></button>
-                    </div>
-                    <div class="modal-body text-center pb-4">
-                        <div class="mb-3">
-                            <i class="bi bi-trash text-danger fs-1"></i>
-                        </div>
-                        <h5 class="mb-2">Hapus Akun</h5>
-                        <p class="text-muted mb-4">Anda yakin ingin menghapus pengguna <strong>{{ $user->nik }}</strong>? Tindakan ini tidak dapat dibatalkan.</p>
-                        <form
-                            action="{{ route('users.destroy', $user->id) }}"
-                            method="POST"
-                        >
-                            @csrf
-                            @method ('DELETE')
-                            <button
-                                type="button"
-                                class="btn btn-light me-2"
-                                data-bs-dismiss="modal"
-                            >
-                                Batal
-                            </button>
-                            <button type="submit" class="btn btn-danger">
-                                Ya, Hapus
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endforeach
+    </div>
 
     {{-- Add User Modal --}}
     <div
@@ -531,5 +385,83 @@
                 icon.classList.replace("bi-eye-slash", "bi-eye");
             }
         }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Edit User
+            const editButtons = document.querySelectorAll('.edit-user-btn');
+            const editForm = document.getElementById('editUserForm');
+            const editNik = document.getElementById('editUserNik');
+            const editNama = document.getElementById('editUserNama');
+            const editRole = document.getElementById('editUserRole');
+            const editActive = document.getElementById('editUserActive');
+
+            editButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    editForm.action = `/admin/users/${id}`;
+                    editNik.value = this.getAttribute('data-nik');
+                    editNama.value = this.getAttribute('data-nama');
+                    editRole.value = this.getAttribute('data-role');
+                    editActive.value = this.getAttribute('data-active');
+                });
+            });
+
+            // Reset Password
+            const resetBtns = document.querySelectorAll('.reset-password-btn');
+            const resetForm = document.getElementById('resetPasswordForm');
+            const resetNik = document.getElementById('resetPasswordNik');
+            
+            resetBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    resetForm.action = `/admin/users/${id}/reset-password`;
+                    resetNik.textContent = this.getAttribute('data-nik');
+                });
+            });
+
+            // Toggle Status
+            const toggleBtns = document.querySelectorAll('.toggle-status-btn');
+            const toggleForm = document.getElementById('toggleStatusForm');
+            const toggleIcon = document.getElementById('toggleStatusIcon');
+            const toggleActionText = document.getElementById('toggleStatusActionText');
+            const toggleNik = document.getElementById('toggleStatusNik');
+            const toggleBtn = document.getElementById('toggleStatusBtn');
+
+            toggleBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const nik = this.getAttribute('data-nik');
+                    const isActive = parseInt(this.getAttribute('data-active'));
+                    
+                    toggleForm.action = `/admin/users/${id}/toggle-active`;
+                    toggleNik.textContent = nik;
+                    
+                    if (isActive) {
+                        toggleIcon.innerHTML = '<i class="bi bi-exclamation-triangle text-danger fs-1"></i>';
+                        toggleActionText.textContent = 'menonaktifkan';
+                        toggleBtn.className = 'btn btn-danger';
+                        toggleBtn.textContent = 'Ya, Nonaktifkan';
+                    } else {
+                        toggleIcon.innerHTML = '<i class="bi bi-check-circle text-success fs-1"></i>';
+                        toggleActionText.textContent = 'mengaktifkan';
+                        toggleBtn.className = 'btn btn-success';
+                        toggleBtn.textContent = 'Ya, Aktifkan';
+                    }
+                });
+            });
+
+            // Delete User
+            const deleteBtns = document.querySelectorAll('.delete-user-btn');
+            const deleteForm = document.getElementById('deleteUserForm');
+            const deleteNik = document.getElementById('deleteUserNik');
+            
+            deleteBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    deleteForm.action = `/admin/users/${id}`;
+                    deleteNik.textContent = this.getAttribute('data-nik');
+                });
+            });
+        });
     </script>
 @endpush
