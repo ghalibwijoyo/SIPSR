@@ -86,7 +86,15 @@
                             @endif
                             @if(request('tanggal_dari') || request('tanggal_sampai'))
                                 <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><strong>{{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}</strong></span>
+                                    <span class="fw-normal"><strong>
+                                        @if(request('tanggal_dari') && request('tanggal_sampai'))
+                                            {{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}
+                                        @elseif(request('tanggal_dari'))
+                                            Sejak {{ request('tanggal_dari') }}
+                                        @else
+                                            Hingga {{ request('tanggal_sampai') }}
+                                        @endif
+                                    </strong></span>
                                     <a href="{{ route('recycle-bin.index', array_merge(request()->except(['tanggal_dari', 'tanggal_sampai', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
@@ -113,6 +121,20 @@
                                         </a>
                                     </span>
                                 @endforeach
+                            @endif
+                            @if(request('trash_age'))
+                                @php
+                                    $taLabel = '';
+                                    if(request('trash_age') == 'new') $taLabel = '< 7 Hari';
+                                    elseif(request('trash_age') == 'medium') $taLabel = '7 - 20 Hari';
+                                    elseif(request('trash_age') == 'old') $taLabel = '> 20 Hari (Kritis)';
+                                @endphp
+                                <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis border border-danger-subtle px-3 py-2 d-flex align-items-center gap-2">
+                                    <span class="fw-normal"><strong>Usia: {{ $taLabel }}</strong></span>
+                                    <a href="{{ route('recycle-bin.index', array_merge(request()->except(['trash_age', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
+                                        <i class="bi bi-x-circle-fill"></i>
+                                    </a>
+                                </span>
                             @endif
                             
                             @if(!empty(array_filter([request('search'), request('category_id'), request('deleted_by'), request('tanggal_dari'), request('tanggal_sampai'), request('trash_age')])))

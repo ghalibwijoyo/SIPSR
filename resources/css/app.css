@@ -125,6 +125,18 @@ tr {
     min-height: 100vh;
 }
 
+.text-sipsr-light {
+    color: #e6f0db !important;
+}
+
+.hover-danger:hover {
+    color: #dc3545 !important;
+}
+
+.dropdown-toggle-no-caret::after {
+    display: none !important;
+}
+
 /* ─── Sidebar ───────────────────────────────────────────── */
 .sidebar {
     width: var(--sipsr-sidebar-width);

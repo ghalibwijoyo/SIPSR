@@ -31,6 +31,11 @@ class ActivityLogController extends Controller
 
         $query = ActivityLog::withEagerLoading();
 
+        // ── Smart Search ───────────────────────────────────
+        if ($request->filled('search')) {
+            $query->search($request->search);
+        }
+
         // ── Filter: jenis_aktivitas ────────────────────────
         if ($request->filled('jenis_aktivitas')) {
             if (is_array($request->jenis_aktivitas)) {

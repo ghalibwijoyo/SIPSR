@@ -76,7 +76,15 @@
                             @endif
                             @if(request('tanggal_dari') || request('tanggal_sampai'))
                                 <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle px-3 py-2 d-flex align-items-center gap-2">
-                                    <span class="fw-normal"><strong>{{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}</strong></span>
+                                    <span class="fw-normal"><strong>
+                                        @if(request('tanggal_dari') && request('tanggal_sampai'))
+                                            {{ request('tanggal_dari') }} s/d {{ request('tanggal_sampai') }}
+                                        @elseif(request('tanggal_dari'))
+                                            Sejak {{ request('tanggal_dari') }}
+                                        @else
+                                            Hingga {{ request('tanggal_sampai') }}
+                                        @endif
+                                    </strong></span>
                                     <a href="{{ route('laporan.index', array_merge(request()->except(['tanggal_dari', 'tanggal_sampai', 'page']), ['_filter' => 1])) }}" class="text-muted hover-danger text-decoration-none">
                                         <i class="bi bi-x-circle-fill"></i>
                                     </a>
@@ -451,46 +459,23 @@
                             method="GET"
                             class="d-inline no-global-loading"
                         >
-                            <input
-                                type="hidden"
-                                name="search"
-                                value="{{ request('search') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="category_id"
-                                value="{{ request('category_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="bank_id"
-                                value="{{ request('bank_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="uploader_id"
-                                value="{{ request('uploader_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="tanggal_dari"
-                                value="{{ request('tanggal_dari') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="tanggal_sampai"
-                                value="{{ request('tanggal_sampai') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="sort"
-                                value="{{ request('sort') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="dir"
-                                value="{{ request('dir') }}"
-                            />
+                            <input type="hidden" name="search" value="{{ request('search') }}" />
+                            @foreach((array)request('category_id', []) as $cId)
+                                <input type="hidden" name="category_id[]" value="{{ $cId }}" />
+                            @endforeach
+                            @foreach((array)request('bank_id', []) as $bId)
+                                <input type="hidden" name="bank_id[]" value="{{ $bId }}" />
+                            @endforeach
+                            @foreach((array)request('uploader_id', []) as $uId)
+                                <input type="hidden" name="uploader_id[]" value="{{ $uId }}" />
+                            @endforeach
+                            @foreach((array)request('format', []) as $fmt)
+                                <input type="hidden" name="format[]" value="{{ $fmt }}" />
+                            @endforeach
+                            <input type="hidden" name="tanggal_dari" value="{{ request('tanggal_dari') }}" />
+                            <input type="hidden" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}" />
+                            <input type="hidden" name="sort" value="{{ request('sort') }}" />
+                            <input type="hidden" name="dir" value="{{ request('dir') }}" />
                             <button
                                 type="submit"
                                 class="btn btn-sm btn-success"
@@ -505,46 +490,23 @@
                             method="GET"
                             class="d-inline no-global-loading"
                         >
-                            <input
-                                type="hidden"
-                                name="search"
-                                value="{{ request('search') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="category_id"
-                                value="{{ request('category_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="bank_id"
-                                value="{{ request('bank_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="uploader_id"
-                                value="{{ request('uploader_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="tanggal_dari"
-                                value="{{ request('tanggal_dari') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="tanggal_sampai"
-                                value="{{ request('tanggal_sampai') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="sort"
-                                value="{{ request('sort') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="dir"
-                                value="{{ request('dir') }}"
-                            />
+                            <input type="hidden" name="search" value="{{ request('search') }}" />
+                            @foreach((array)request('category_id', []) as $cId)
+                                <input type="hidden" name="category_id[]" value="{{ $cId }}" />
+                            @endforeach
+                            @foreach((array)request('bank_id', []) as $bId)
+                                <input type="hidden" name="bank_id[]" value="{{ $bId }}" />
+                            @endforeach
+                            @foreach((array)request('uploader_id', []) as $uId)
+                                <input type="hidden" name="uploader_id[]" value="{{ $uId }}" />
+                            @endforeach
+                            @foreach((array)request('format', []) as $fmt)
+                                <input type="hidden" name="format[]" value="{{ $fmt }}" />
+                            @endforeach
+                            <input type="hidden" name="tanggal_dari" value="{{ request('tanggal_dari') }}" />
+                            <input type="hidden" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}" />
+                            <input type="hidden" name="sort" value="{{ request('sort') }}" />
+                            <input type="hidden" name="dir" value="{{ request('dir') }}" />
                             <button type="submit" class="btn btn-sm btn-danger">
                                 <i class="bi bi-file-earmark-pdf me-1"></i>
                                 Download PDF
@@ -557,46 +519,23 @@
                             class="d-inline"
                             target="_blank"
                         >
-                            <input
-                                type="hidden"
-                                name="search"
-                                value="{{ request('search') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="category_id"
-                                value="{{ request('category_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="bank_id"
-                                value="{{ request('bank_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="uploader_id"
-                                value="{{ request('uploader_id') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="tanggal_dari"
-                                value="{{ request('tanggal_dari') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="tanggal_sampai"
-                                value="{{ request('tanggal_sampai') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="sort"
-                                value="{{ request('sort') }}"
-                            />
-                            <input
-                                type="hidden"
-                                name="dir"
-                                value="{{ request('dir') }}"
-                            />
+                            <input type="hidden" name="search" value="{{ request('search') }}" />
+                            @foreach((array)request('category_id', []) as $cId)
+                                <input type="hidden" name="category_id[]" value="{{ $cId }}" />
+                            @endforeach
+                            @foreach((array)request('bank_id', []) as $bId)
+                                <input type="hidden" name="bank_id[]" value="{{ $bId }}" />
+                            @endforeach
+                            @foreach((array)request('uploader_id', []) as $uId)
+                                <input type="hidden" name="uploader_id[]" value="{{ $uId }}" />
+                            @endforeach
+                            @foreach((array)request('format', []) as $fmt)
+                                <input type="hidden" name="format[]" value="{{ $fmt }}" />
+                            @endforeach
+                            <input type="hidden" name="tanggal_dari" value="{{ request('tanggal_dari') }}" />
+                            <input type="hidden" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}" />
+                            <input type="hidden" name="sort" value="{{ request('sort') }}" />
+                            <input type="hidden" name="dir" value="{{ request('dir') }}" />
                             <button
                                 type="submit"
                                 class="btn btn-sm btn-primary"

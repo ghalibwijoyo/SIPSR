@@ -54,6 +54,24 @@ class ActivityLog extends Model
         return $query->with('user');
     }
 
+    public function scopeSearch($query, $search)
+    {
+        if (empty($search)) {
+            return $query;
+        }
+
+        return $query->where(function ($q) use ($search) {
+            $q->where('jenis_aktivitas', 'like', "%{$search}%")
+                ->orWhere('detail', 'like', "%{$search}%")
+                ->orWhere('ip_address', 'like', "%{$search}%")
+                ->orWhere('user_agent', 'like', "%{$search}%")
+                ->orWhereHas('user', function ($qUser) use ($search) {
+                    $qUser->where('nama_lengkap', 'like', "%{$search}%")
+                        ->orWhere('nik', 'like', "%{$search}%");
+                });
+        });
+    }
+
     // ─── Relationships ─────────────────────────────────────
 
     public function user(): BelongsTo
