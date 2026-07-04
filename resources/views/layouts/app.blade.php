@@ -95,7 +95,7 @@
                 document.querySelectorAll('.dropdown').forEach(function (dropdownWrapper) {
                     let toggleBtn = dropdownWrapper.querySelector('[data-bs-toggle="dropdown"]');
                     if (toggleBtn) {
-                        let bsDropdown = new bootstrap.Dropdown(toggleBtn);
+                        let bsDropdown = bootstrap.Dropdown.getOrCreateInstance(toggleBtn);
                         let bsTimeout;
                         dropdownWrapper.addEventListener('mouseenter', function () {
                             clearTimeout(bsTimeout);
@@ -150,6 +150,8 @@
                         });
                     }
                 });
+            }
+
             // Global Form Submit Loading State
             document.addEventListener("submit", function (e) {
                 const form = e.target;

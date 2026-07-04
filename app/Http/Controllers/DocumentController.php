@@ -36,7 +36,7 @@ class DocumentController extends Controller
             }
         }
 
-        $query = Document::with(['category', 'uploader']);
+        $query = Document::with(['category', 'uploader', 'bank']);
 
         // ── Validasi Date Range ─────────────────────────────
         if ($request->filled('tanggal_dari') && $request->filled('tanggal_sampai')) {
