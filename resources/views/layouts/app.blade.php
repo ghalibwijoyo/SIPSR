@@ -159,11 +159,11 @@
                     const submitBtn = form.querySelector('button[type="submit"]');
                     // Prevent applying to forms that handle their own loading or should not be disabled
                     if (submitBtn && !submitBtn.classList.contains('no-loading')) {
-                        // Small delay to allow any other sync submit handlers to run
+                        // Disable after a slight delay to ensure form submits successfully
+                        submitBtn.classList.add("is-loading");
                         setTimeout(() => {
                             submitBtn.disabled = true;
-                            submitBtn.classList.add("is-loading");
-                        }, 10);
+                        }, 50);
                     }
                 }
             });

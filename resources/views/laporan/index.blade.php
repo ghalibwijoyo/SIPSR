@@ -787,8 +787,10 @@
                     advancedFilterForm.addEventListener("submit", function () {
                         const submitBtn = this.querySelector('button[type="submit"]');
                         if (submitBtn) {
-                            submitBtn.disabled = true;
                             submitBtn.classList.add("is-loading");
+                            setTimeout(() => {
+                                submitBtn.disabled = true;
+                            }, 50);
                         }
                     });
                 }
@@ -798,8 +800,10 @@
                     mainFilterForm.addEventListener("submit", function () {
                         const submitBtn = this.querySelector('button[type="submit"]');
                         if (submitBtn) {
-                            submitBtn.disabled = true;
                             submitBtn.classList.add("is-loading");
+                            setTimeout(() => {
+                                submitBtn.disabled = true;
+                            }, 50);
                         }
                     });
                 }

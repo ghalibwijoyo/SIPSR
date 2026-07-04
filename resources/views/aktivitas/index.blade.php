@@ -623,8 +623,10 @@
                 form.addEventListener("submit", function () {
                     const submitBtn = this.querySelector('button[type="submit"]');
                     if (submitBtn) {
-                        submitBtn.disabled = true;
                         submitBtn.classList.add("is-loading");
+                        setTimeout(() => {
+                            submitBtn.disabled = true;
+                        }, 50);
                     }
                 });
             });
