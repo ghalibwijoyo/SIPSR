@@ -1,27 +1,31 @@
 @props(['itemName', 'routePrefix'])
 
 {{-- Global Edit Modal --}}
-<div class="modal fade text-start" id="editItemGlobalModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="editItemGlobalModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Edit {{ $itemName }}</h5>
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-0 pb-0">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="editItemForm" action="" method="POST">
-                @csrf
-                @method ('PUT')
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">Nama {{ $itemName }}</label>
+            <div class="modal-body text-center pb-4 px-4">
+                <div class="mb-3">
+                    <i class="bi bi-pencil-square text-primary fs-1"></i>
+                </div>
+                <h5 class="mb-2 fw-bold">Edit {{ $itemName }}</h5>
+                <p class="text-muted mb-4">Perbarui nama {{ $itemName }} di bawah ini.</p>
+                <form id="editItemForm" action="" method="POST" class="text-start">
+                    @csrf
+                    @method ('PUT')
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Nama {{ $itemName }}</label>
                         <input type="text" name="nama" id="editItemNama" class="form-control" required />
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-                </div>
-            </form>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary px-4">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
@@ -35,11 +39,13 @@
             </div>
             <div class="modal-body text-center pb-4">
                 <div class="mb-3" id="deleteItemIcon"></div>
-                <h5 class="mb-2">Hapus {{ $itemName }}?</h5>
+                <h5 class="mb-2 fw-bold">Hapus {{ $itemName }}?</h5>
                 
                 <div id="deleteItemCantMsg" class="d-none">
                     <p class="text-muted mb-4">{{ $itemName }} <strong id="deleteItemCantNama"></strong> sedang digunakan oleh <span id="deleteItemCount"></span> dokumen. Anda tidak dapat menghapus {{ $itemName }} ini.</p>
-                    <button type="button" class="btn btn-light w-100" data-bs-dismiss="modal">Mengerti</button>
+                    <div class="d-flex justify-content-center">
+                        <button type="button" class="btn btn-light px-4 w-100" data-bs-dismiss="modal">Mengerti</button>
+                    </div>
                 </div>
 
                 <div id="deleteItemCanMsg" class="d-none">
@@ -47,8 +53,10 @@
                     <form id="deleteItemForm" action="" method="POST">
                         @csrf
                         @method ('DELETE')
-                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-danger px-4">Ya, Hapus</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -57,26 +65,30 @@
 </div>
 
 {{-- Add Modal --}}
-<div class="modal fade text-start" id="addItemModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="addItemModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Tambah {{ $itemName }} Baru</h5>
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-0 pb-0">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="{{ route($routePrefix . '.store') }}" method="POST">
-                @csrf
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">Nama {{ $itemName }}</label>
+            <div class="modal-body text-center pb-4 px-4">
+                <div class="mb-3">
+                    <i class="bi bi-plus-circle text-primary fs-1"></i>
+                </div>
+                <h5 class="mb-2 fw-bold">Tambah {{ $itemName }} Baru</h5>
+                <p class="text-muted mb-4">Silakan masukkan nama {{ $itemName }} yang baru di bawah ini.</p>
+                <form action="{{ route($routePrefix . '.store') }}" method="POST" class="text-start">
+                    @csrf
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Nama {{ $itemName }}</label>
                         <input type="text" name="nama" class="form-control" required placeholder="Masukkan Nama {{ $itemName }}" />
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan {{ $itemName }}</button>
-                </div>
-            </form>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary px-4">Simpan</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>

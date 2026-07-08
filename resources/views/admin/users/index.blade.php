@@ -155,64 +155,71 @@
     </div>
 
     {{-- Global Edit User Modal --}}
-    <div class="modal fade text-start" id="editUserGlobalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="editUserGlobalModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Pengguna</h5>
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form id="editUserForm" action="" method="POST">
-                    @csrf
-                    @method ('PUT')
-                    <div class="modal-body">
+                <div class="modal-body text-center pb-4 px-4">
+                    <div class="mb-3">
+                        <i class="bi bi-pencil-square text-primary fs-1"></i>
+                    </div>
+                    <h5 class="mb-2 fw-bold">Edit Pengguna</h5>
+                    <p class="text-muted mb-4">Perbarui data pengguna di bawah ini.</p>
+                    <form id="editUserForm" action="" method="POST" class="text-start">
+                        @csrf
+                        @method ('PUT')
                         <div class="mb-3">
-                            <label class="form-label">NIK</label>
+                            <label class="form-label fw-semibold">NIK</label>
                             <input type="text" name="nik" id="editUserNik" class="form-control" required />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Nama Lengkap</label>
+                            <label class="form-label fw-semibold">Nama Lengkap</label>
                             <input type="text" name="nama_lengkap" id="editUserNama" class="form-control" required />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Role</label>
+                            <label class="form-label fw-semibold">Role</label>
                             <select name="role" id="editUserRole" class="form-select" required>
                                 <option value="STAFF">STAFF</option>
                                 <option value="ADMIN">ADMIN</option>
                             </select>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">Status</label>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Status</label>
                             <select name="is_active" id="editUserActive" class="form-select" required>
                                 <option value="1">Aktif</option>
                                 <option value="0">Nonaktif</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-                    </div>
-                </form>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-primary px-4">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
     {{-- Global Reset Password Modal --}}
-    <div class="modal fade text-start" id="resetPasswordGlobalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="resetPasswordGlobalModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Reset Password</h5>
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form id="resetPasswordForm" action="" method="POST">
-                    @csrf
-                    @method ('PATCH')
-                    <div class="modal-body">
-                        <p class="text-muted small">Mereset password untuk <strong id="resetPasswordNama"></strong>.</p>
-                        <div class="mb-3">
-                            <label class="form-label">Password Baru</label>
+                <div class="modal-body text-center pb-4 px-4">
+                    <div class="mb-3">
+                        <i class="bi bi-key text-warning fs-1"></i>
+                    </div>
+                    <h5 class="mb-2 fw-bold">Reset Password</h5>
+                    <p class="text-muted mb-4">Mereset password untuk <strong id="resetPasswordNama"></strong>.</p>
+                    <form id="resetPasswordForm" action="" method="POST" class="text-start">
+                        @csrf
+                        @method ('PATCH')
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Password Baru</label>
                             <div class="input-group">
                                 <input type="password" name="new_password" class="form-control toggle-password" required minlength="8" />
                                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility(this)">
@@ -221,32 +228,34 @@
                             </div>
                             <div class="form-text">Minimal 8 karakter, kombinasi huruf dan angka.</div>
                         </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-warning">Reset Password</button>
-                    </div>
-                </form>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-warning px-4">Reset Password</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
     {{-- Global Toggle Status Modal --}}
-    <div class="modal fade text-start" id="toggleStatusGlobalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="toggleStatusGlobalModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-sm">
-            <div class="modal-content">
+            <div class="modal-content border-0 shadow">
                 <div class="modal-header border-0 pb-0">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body text-center pb-4">
+                <div class="modal-body text-center pb-4 px-3">
                     <div class="mb-3" id="toggleStatusIcon"></div>
-                    <h5 class="mb-2">Konfirmasi</h5>
+                    <h5 class="mb-2 fw-bold">Konfirmasi</h5>
                     <p class="text-muted mb-4">Anda yakin ingin <span id="toggleStatusActionText"></span> pengguna <strong id="toggleStatusNama"></strong>?</p>
                     <form id="toggleStatusForm" action="" method="POST">
                         @csrf
                         @method ('PATCH')
-                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" id="toggleStatusBtn" class="btn">Ya, Ubah</button>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" id="toggleStatusBtn" class="btn px-4">Ya, Lanjutkan</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -254,23 +263,25 @@
     </div>
 
     {{-- Global Delete User Modal --}}
-    <div class="modal fade text-start" id="deleteUserGlobalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="deleteUserGlobalModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-sm">
-            <div class="modal-content">
+            <div class="modal-content border-0 shadow">
                 <div class="modal-header border-0 pb-0">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body text-center pb-4">
+                <div class="modal-body text-center pb-4 px-3">
                     <div class="mb-3">
                         <i class="bi bi-trash text-danger fs-1"></i>
                     </div>
-                    <h5 class="mb-2">Hapus Akun</h5>
+                    <h5 class="mb-2 fw-bold">Hapus Akun</h5>
                     <p class="text-muted mb-4">Anda yakin ingin menghapus pengguna <strong id="deleteUserNama"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
                     <form id="deleteUserForm" action="" method="POST">
                         @csrf
                         @method ('DELETE')
-                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-danger px-4">Ya, Hapus</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -278,87 +289,51 @@
     </div>
 
     {{-- Add User Modal --}}
-    <div
-        class="modal fade text-start"
-        id="addUserModal"
-        tabindex="-1"
-        aria-hidden="true"
-    >
+    <div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Pengguna Baru</h5>
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Close"
-                    ></button>
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form action="{{ route('users.store') }}" method="POST">
-                    @csrf
-                    <div class="modal-body">
+                <div class="modal-body text-center pb-4 px-4">
+                    <div class="mb-3">
+                        <i class="bi bi-person-plus text-success fs-1"></i>
+                    </div>
+                    <h5 class="mb-2 fw-bold">Tambah Pengguna Baru</h5>
+                    <p class="text-muted mb-4">Silakan masukkan data pengguna yang baru di bawah ini.</p>
+                    <form action="{{ route('users.store') }}" method="POST" class="text-start">
+                        @csrf
                         <div class="mb-3">
-                            <label class="form-label">NIK</label>
-                            <input
-                                type="text"
-                                name="nik"
-                                class="form-control"
-                                required
-                            />
+                            <label class="form-label fw-semibold">NIK</label>
+                            <input type="text" name="nik" class="form-control" required />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Nama Lengkap</label>
-                            <input
-                                type="text"
-                                name="nama_lengkap"
-                                class="form-control"
-                                required
-                            />
+                            <label class="form-label fw-semibold">Nama Lengkap</label>
+                            <input type="text" name="nama_lengkap" class="form-control" required />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Password</label>
+                            <label class="form-label fw-semibold">Password</label>
                             <div class="input-group">
-                                <input
-                                    type="password"
-                                    name="password"
-                                    class="form-control toggle-password"
-                                    required
-                                    minlength="8"
-                                />
-                                <button
-                                    class="btn btn-outline-secondary"
-                                    type="button"
-                                    onclick="togglePasswordVisibility(this)"
-                                >
+                                <input type="password" name="password" class="form-control toggle-password" required minlength="8" />
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility(this)">
                                     <i class="bi bi-eye"></i>
                                 </button>
                             </div>
-                            <div class="form-text">
-                                Minimal 8 karakter, kombinasi huruf dan angka.
-                            </div>
+                            <div class="form-text">Minimal 8 karakter, kombinasi huruf dan angka.</div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">Role</label>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Role</label>
                             <select name="role" class="form-select" required>
                                 <option value="STAFF">STAFF</option>
                                 <option value="ADMIN">ADMIN</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button
-                            type="button"
-                            class="btn btn-light"
-                            data-bs-dismiss="modal"
-                        >
-                            Batal
-                        </button>
-                        <button type="submit" class="btn btn-primary">
-                            Simpan Pengguna
-                        </button>
-                    </div>
-                </form>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-primary px-4">Simpan Pengguna</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>

@@ -752,70 +752,69 @@
             const ids = getSelectedIds();
             if (ids.length === 0) return;
 
-            if (
-                confirm(
-                    `Apakah Anda yakin ingin memulihkan ${ids.length} dokumen yang dipilih?`,
-                )
-            ) {
-                const form = document.createElement("form");
-                form.method = "POST";
-                form.action = "{{ route("recycle-bin.bulk-restore") }}";
+            showGlobalConfirm(
+                `Apakah Anda yakin ingin memulihkan ${ids.length} dokumen yang dipilih?`,
+                () => {
+                    const form = document.createElement("form");
+                    form.method = "POST";
+                    form.action = "{{ route("recycle-bin.bulk-restore") }}";
 
-                const csrfToken = document.createElement("input");
-                csrfToken.type = "hidden";
-                csrfToken.name = "_token";
-                csrfToken.value = "{{ csrf_token() }}";
-                form.appendChild(csrfToken);
+                    const csrfToken = document.createElement("input");
+                    csrfToken.type = "hidden";
+                    csrfToken.name = "_token";
+                    csrfToken.value = "{{ csrf_token() }}";
+                    form.appendChild(csrfToken);
 
-                ids.forEach((id) => {
-                    const input = document.createElement("input");
-                    input.type = "hidden";
-                    input.name = "document_ids[]";
-                    input.value = id;
-                    form.appendChild(input);
-                });
+                    ids.forEach((id) => {
+                        const input = document.createElement("input");
+                        input.type = "hidden";
+                        input.name = "document_ids[]";
+                        input.value = id;
+                        form.appendChild(input);
+                    });
 
-                document.body.appendChild(form);
-                form.submit();
-            }
+                    document.body.appendChild(form);
+                    form.submit();
+                },
+                'primary'
+            );
         }
 
         function submitBulkDelete() {
             const ids = getSelectedIds();
             if (ids.length === 0) return;
 
-            if (
-                confirm(
-                    `Peringatan!\n\nApakah Anda yakin ingin MENGHAPUS SECARA PERMANEN ${ids.length} dokumen yang dipilih?\nFile fisik juga akan dihapus dan tidak dapat dipulihkan!`,
-                )
-            ) {
-                const form = document.createElement("form");
-                form.method = "POST";
-                form.action = "{{ route("recycle-bin.bulk-delete") }}";
+            showGlobalConfirm(
+                `Peringatan!<br><br>Apakah Anda yakin ingin MENGHAPUS SECARA PERMANEN ${ids.length} dokumen yang dipilih?<br>File fisik juga akan dihapus dan tidak dapat dipulihkan!`,
+                () => {
+                    const form = document.createElement("form");
+                    form.method = "POST";
+                    form.action = "{{ route("recycle-bin.bulk-delete") }}";
 
-                const csrfToken = document.createElement("input");
-                csrfToken.type = "hidden";
-                csrfToken.name = "_token";
-                csrfToken.value = "{{ csrf_token() }}";
-                form.appendChild(csrfToken);
+                    const csrfToken = document.createElement("input");
+                    csrfToken.type = "hidden";
+                    csrfToken.name = "_token";
+                    csrfToken.value = "{{ csrf_token() }}";
+                    form.appendChild(csrfToken);
 
-                const methodField = document.createElement("input");
-                methodField.type = "hidden";
-                methodField.name = "_method";
-                methodField.value = "DELETE";
-                form.appendChild(methodField);
+                    const methodField = document.createElement("input");
+                    methodField.type = "hidden";
+                    methodField.name = "_method";
+                    methodField.value = "DELETE";
+                    form.appendChild(methodField);
 
-                ids.forEach((id) => {
-                    const input = document.createElement("input");
-                    input.type = "hidden";
-                    input.name = "document_ids[]";
-                    input.value = id;
-                    form.appendChild(input);
-                });
+                    ids.forEach((id) => {
+                        const input = document.createElement("input");
+                        input.type = "hidden";
+                        input.name = "document_ids[]";
+                        input.value = id;
+                        form.appendChild(input);
+                    });
 
-                document.body.appendChild(form);
-                form.submit();
-            }
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            );
         }
 
     </script>

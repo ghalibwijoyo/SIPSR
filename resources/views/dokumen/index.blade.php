@@ -297,7 +297,7 @@
                                                 <form id="form-delete-{{ $doc->id }}" method="POST" action="{{ route('dokumen.destroy', $doc) }}">
                                                     @csrf
                                                     @method ('DELETE')
-                                                    <button type="button" class="dropdown-item py-2 text-danger" onclick="if(confirm('Hapus dokumen ini ke Recycle Bin?')) document.getElementById('form-delete-{{ $doc->id }}').submit();">
+                                                    <button type="button" class="dropdown-item py-2 text-danger" onclick="showGlobalConfirm('Hapus dokumen ini ke Recycle Bin?', () => document.getElementById('form-delete-{{ $doc->id }}').submit());">
                                                         <i class="bi bi-trash3 me-2"></i>Hapus
                                                     </button>
                                                 </form>
@@ -411,38 +411,37 @@
             const ids = getSelectedIds();
             if (ids.length === 0) return;
 
-            if (
-                confirm(
-                    `Apakah Anda yakin ingin menghapus ${ids.length} dokumen yang dipilih ke Recycle Bin?`,
-                )
-            ) {
-                const form = document.createElement("form");
-                form.method = "POST";
-                form.action = "{{ route("dokumen.bulk-delete") }}";
+            showGlobalConfirm(
+                `Apakah Anda yakin ingin menghapus ${ids.length} dokumen yang dipilih ke Recycle Bin?`,
+                () => {
+                    const form = document.createElement("form");
+                    form.method = "POST";
+                    form.action = "{{ route("dokumen.bulk-delete") }}";
 
-                const csrfToken = document.createElement("input");
-                csrfToken.type = "hidden";
-                csrfToken.name = "_token";
-                csrfToken.value = "{{ csrf_token() }}";
-                form.appendChild(csrfToken);
+                    const csrfToken = document.createElement("input");
+                    csrfToken.type = "hidden";
+                    csrfToken.name = "_token";
+                    csrfToken.value = "{{ csrf_token() }}";
+                    form.appendChild(csrfToken);
 
-                const methodField = document.createElement("input");
-                methodField.type = "hidden";
-                methodField.name = "_method";
-                methodField.value = "DELETE";
-                form.appendChild(methodField);
+                    const methodField = document.createElement("input");
+                    methodField.type = "hidden";
+                    methodField.name = "_method";
+                    methodField.value = "DELETE";
+                    form.appendChild(methodField);
 
-                ids.forEach((id) => {
-                    const input = document.createElement("input");
-                    input.type = "hidden";
-                    input.name = "ids[]";
-                    input.value = id;
-                    form.appendChild(input);
-                });
+                    ids.forEach((id) => {
+                        const input = document.createElement("input");
+                        input.type = "hidden";
+                        input.name = "ids[]";
+                        input.value = id;
+                        form.appendChild(input);
+                    });
 
-                document.body.appendChild(form);
-                form.submit();
-            }
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            );
         }
 
         function submitBulkDownload() {

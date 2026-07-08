@@ -254,7 +254,7 @@
                                 type="button"
                                 class="btn btn-danger"
                                 id="btn-delete"
-                                onclick="if(confirm('Hapus dokumen ini ke Recycle Bin?')) document.getElementById('form-delete-dokumen').submit();"
+                                onclick="showGlobalConfirm('Hapus dokumen ini ke Recycle Bin?', () => document.getElementById('form-delete-dokumen').submit());"
                             >
                                 <i class="bi bi-trash3 me-1"></i>Hapus
                             </button>
@@ -348,7 +348,7 @@
                                                         type="button"
                                                         class="btn btn-sm btn-outline-danger py-0 px-1"
                                                         title="Cabut Tautan"
-                                                        onclick="if(confirm('Cabut tautan ini?')) document.getElementById('form-revoke-{{ $link->id }}').submit();"
+                                                        onclick="showGlobalConfirm('Cabut tautan ini?', () => document.getElementById('form-revoke-{{ $link->id }}').submit());"
                                                     >
                                                         <i
                                                             class="bi bi-x-circle"
