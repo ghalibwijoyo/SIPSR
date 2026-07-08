@@ -22,6 +22,16 @@
                 id="mainFilterForm"
             >
                 <input type="hidden" name="_filter" value="1">
+                {{-- Preserve advanced filters when searching from main search bar --}}
+                @foreach(request()->except(['search', 'page', '_filter']) as $key => $value)
+                    @if(is_array($value))
+                        @foreach($value as $v)
+                            <input type="hidden" name="{{ $key }}[]" value="{{ $v }}">
+                        @endforeach
+                    @else
+                        <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                    @endif
+                @endforeach
                 {{-- Smart Search Bar --}}
                 <div class="col-12">
                     <label
