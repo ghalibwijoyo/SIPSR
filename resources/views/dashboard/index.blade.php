@@ -165,7 +165,7 @@
         <div class="col-md-8">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-header bg-white py-3 border-bottom-0">
-                    <h6 class="mb-0 fw-bold">Tren Upload ({{ date('Y') }})</h6>
+                    <h6 class="mb-0 fw-bold">Tren Upload (12 Bulan Terakhir)</h6>
                 </div>
                 <div class="card-body" style="min-height: 350px">
                     <canvas id="uploadChart"></canvas>
