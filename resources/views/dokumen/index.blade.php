@@ -181,7 +181,7 @@
                             <th class="d-mobile-none" style="width: 50px">
                                 No
                             </th>
-                            <th class="d-mobile-none">
+                            <th class="d-mobile-none" style="width: 15%; min-width: 130px;">
                                 <a
                                     href="{{ route('dokumen.index', array_merge(request()->all(), ['sort' => 'nomor_dokumen', 'dir' => request('sort') == 'nomor_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                     class="text-decoration-none text-muted"
@@ -194,7 +194,7 @@
                                     @endif
                                 </a>
                             </th>
-                            <th>
+                            <th style="width: 35%; min-width: 250px;">
                                 <a
                                     href="{{ route('dokumen.index', array_merge(request()->all(), ['sort' => 'nama_dokumen', 'dir' => request('sort') == 'nama_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                     class="text-decoration-none text-muted"
@@ -258,7 +258,7 @@
                                         href="{{ route('dokumen.show', $doc) }}"
                                         class="text-dark text-decoration-none fw-medium"
                                     >
-                                        {{ Str::limit($doc->nama_dokumen, 45) }}
+                                        {{ Str::limit($doc->nama_dokumen, 80) }}
                                     </a>
                                 </td>
                                 <td>
