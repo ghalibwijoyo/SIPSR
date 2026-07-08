@@ -8,6 +8,7 @@
         <button
             type="button"
             class="btn btn-primary"
+            data-bs-toggle="modal"
             data-bs-target="#addItemModal"
         >
             <i class="bi bi-plus-circle me-1"></i> Tambah Bank
