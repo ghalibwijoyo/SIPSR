@@ -183,13 +183,16 @@ class LaporanController extends Controller
             $filters[] = "search={$request->search}";
         }
         if ($request->filled('category_id')) {
-            $filters[] = "category_id={$request->category_id}";
+            $val = is_array($request->category_id) ? implode('|', $request->category_id) : $request->category_id;
+            $filters[] = "category_id={$val}";
         }
         if ($request->filled('bank_id')) {
-            $filters[] = "bank_id={$request->bank_id}";
+            $val = is_array($request->bank_id) ? implode('|', $request->bank_id) : $request->bank_id;
+            $filters[] = "bank_id={$val}";
         }
         if ($request->filled('uploader_id')) {
-            $filters[] = "uploader_id={$request->uploader_id}";
+            $val = is_array($request->uploader_id) ? implode('|', $request->uploader_id) : $request->uploader_id;
+            $filters[] = "uploader_id={$val}";
         }
         if ($request->filled('tanggal_dari')) {
             $filters[] = "dari={$request->tanggal_dari}";

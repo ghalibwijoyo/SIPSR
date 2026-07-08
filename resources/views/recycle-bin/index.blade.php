@@ -447,55 +447,104 @@
                 >
                     <thead class="table-light">
                         <tr>
-                            <th style="width: 40px">
-                                <input
-                                    class="form-check-input"
-                                    type="checkbox"
-                                    id="selectAllCheckbox"
-                                />
+                            <th class="ps-3" style="width: 40px">
+                                <div class="form-check m-0">
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        id="selectAllCheckbox"
+                                    />
+                                </div>
                             </th>
-                            <th style="width: 50px">No</th>
-                            <th>Nama Dokumen</th>
+                            <th class="d-mobile-none" style="width: 50px">No</th>
+                            <th class="d-mobile-none">
+                                <a
+                                    href="{{ route('recycle-bin.index', array_merge(request()->all(), ['sort' => 'nomor_dokumen', 'dir' => request('sort') == 'nomor_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
+                                    class="text-decoration-none text-muted"
+                                >
+                                    Nomor
+                                    @if (request('sort') == 'nomor_dokumen')
+                                        <i class="bi bi-caret-{{ request('dir') == 'asc' ? 'up' : 'down' }}-fill ms-1"></i>
+                                    @endif
+                                </a>
+                            </th>
+                            <th>
+                                <a
+                                    href="{{ route('recycle-bin.index', array_merge(request()->all(), ['sort' => 'nama_dokumen', 'dir' => request('sort') == 'nama_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
+                                    class="text-decoration-none text-muted"
+                                >
+                                    Nama Dokumen
+                                    @if (request('sort') == 'nama_dokumen')
+                                        <i class="bi bi-caret-{{ request('dir') == 'asc' ? 'up' : 'down' }}-fill ms-1"></i>
+                                    @endif
+                                </a>
+                            </th>
+                            <th>Jenis</th>
                             <th>Kategori</th>
-                            <th>Dihapus Oleh</th>
-                            <th>Tanggal Dihapus</th>
-                            <th class="text-end text-nowrap">Aksi</th>
+                            <th class="d-mobile-none">Dihapus Oleh</th>
+                            <th>
+                                <a
+                                    href="{{ route('recycle-bin.index', array_merge(request()->all(), ['sort' => 'deleted_at', 'dir' => request('sort', 'deleted_at') == 'deleted_at' && request('dir', 'desc') == 'asc' ? 'desc' : 'asc'])) }}"
+                                    class="text-decoration-none text-muted"
+                                >
+                                    Tanggal Dihapus
+                                    @if (request('sort', 'deleted_at') == 'deleted_at')
+                                        <i class="bi bi-caret-{{ request('dir', 'desc') == 'asc' ? 'up' : 'down' }}-fill ms-1"></i>
+                                    @endif
+                                </a>
+                            </th>
+                            <th class="text-end text-nowrap pe-4">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($documents as $i => $doc)
                             <tr>
-                                <td>
-                                    <input
-                                        class="form-check-input row-checkbox"
-                                        type="checkbox"
-                                        value="{{ $doc->id }}"
-                                    />
+                                <td class="ps-3">
+                                    <div class="form-check m-0">
+                                        <input
+                                            class="form-check-input row-checkbox"
+                                            type="checkbox"
+                                            value="{{ $doc->id }}"
+                                        />
+                                    </div>
                                 </td>
-                                <td class="text-muted">
+                                <td class="text-muted d-mobile-none">
                                     {{ $documents->firstItem() + $i }}
                                 </td>
+                                <td class="d-mobile-none">
+                                    <code class="text-sipsr-primary fw-semibold">{{ $doc->nomor_dokumen }}</code>
+                                </td>
                                 <td>
-                                    <div class="fw-bold">
-                                        {{ $doc->nama_dokumen }}
-                                    </div>
-                                    <div class="small text-muted">
-                                        {{ $doc->nomor_dokumen }}
+                                    <div class="fw-medium text-dark">
+                                        {{ Str::limit($doc->nama_dokumen, 45) }}
                                     </div>
                                 </td>
                                 <td>
-                                    <span
-                                        class="badge bg-secondary"
-                                        >{{ $doc->category->nama ?? '-' }}</span
-                                    >
+                                    @php
+                                        $format = strtolower($doc->format ?? pathinfo($doc->file_path ?? '', PATHINFO_EXTENSION));
+                                        $icon = match($format) {
+                                            'pdf' => 'bi-file-earmark-pdf-fill text-danger',
+                                            'doc', 'docx' => 'bi-file-earmark-word-fill text-primary',
+                                            'xls', 'xlsx' => 'bi-file-earmark-excel-fill text-success',
+                                            'ppt', 'pptx' => 'bi-file-earmark-ppt-fill text-warning',
+                                            'jpg', 'jpeg', 'png', 'gif', 'webp' => 'bi-file-earmark-image-fill text-info',
+                                            default => 'bi-file-earmark-text-fill text-secondary',
+                                        };
+                                    @endphp
+                                    <i class="bi {{ $icon }} fs-5"></i>
                                 </td>
                                 <td>
+                                    <span class="badge bg-sipsr-primary bg-opacity-10 text-sipsr-light">
+                                        {{ $doc->category->nama ?? '-' }}
+                                    </span>
+                                </td>
+                                <td class="small d-mobile-none">
                                     {{ $doc->deletedBy->nama_lengkap ?? 'Sistem' }}
                                 </td>
-                                <td>
-                                    {{ $doc->deleted_at->format('d M Y H:i') }}
+                                <td class="text-muted small">
+                                    {{ $doc->deleted_at->format('d/m/Y H:i') }}
                                 </td>
-                                <td class="text-end text-nowrap">
+                                <td class="text-end text-nowrap pe-4">
                                     <div class="dropdown">
                                         <button class="btn btn-light btn-sm rounded-circle border-0 dropdown-toggle-no-caret px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i class="bi bi-three-dots-vertical"></i>
@@ -600,7 +649,7 @@
                             </tr>
                         @empty
                             <tr id="empty-state">
-                                <td colspan="7" class="p-4">
+                                <td colspan="9" class="p-4">
                                     <div
                                         class="alert alert-warning text-start mb-0"
                                     >

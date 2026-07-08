@@ -76,10 +76,14 @@ class RecycleBinController extends Controller
         }
 
 
+        // ── Sorting ─────────────────────────────────────────
+        $allowedSorts = ['nomor_dokumen', 'nama_dokumen', 'deleted_at'];
+        [$sortCol, $sortDir] = $this->applySorting($request, 'deleted_at', 'desc', $allowedSorts);
+
         // ── Pagination ──────────────────────────────────────
         $perPage = in_array($request->input('per_page'), [50, 100, 250, 500]) ? (int) $request->per_page : 50;
 
-        $documents = $query->orderBy('deleted_at', 'desc')->paginate($perPage)->withQueryString();
+        $documents = $query->orderBy($sortCol, $sortDir)->paginate($perPage)->withQueryString();
 
         $categories = Category::orderBy('nama')->get();
         $users = User::where('is_active', true)->orderBy('nama_lengkap')->get();
