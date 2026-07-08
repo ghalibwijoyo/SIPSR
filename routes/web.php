@@ -40,7 +40,7 @@ Route::middleware('guest')->controller(AuthController::class)->group(function ()
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 // Authenticated routes
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'prevent-back-history'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // ── Dokumen ─────────────────────────────────────────
@@ -85,7 +85,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // Admin-only routes
-Route::middleware(['auth', 'role:ADMIN'])->group(function () {
+Route::middleware(['auth', 'role:ADMIN', 'prevent-back-history'])->group(function () {
     // Recycle Bin (Admin only actions)
     Route::controller(RecycleBinController::class)->prefix('recycle-bin')->name('recycle-bin.')->group(function () {
         Route::delete('/bulk-delete', 'bulkDestroy')->name('bulk-delete');
