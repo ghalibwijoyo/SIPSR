@@ -25,7 +25,7 @@
                 <i class="bi bi-info-circle-fill me-3 fs-3 text-success"></i>
                 <div>
                     <strong
-                        >Berhasil mereset password untuk {{ session('new_password_info')['nik'] }}!</strong
+                        >Berhasil mereset password untuk {{ session('new_password_info')['nama_lengkap'] }}!</strong
                     ><br />
                     Password baru:
                     <code
@@ -109,19 +109,19 @@
                                                 </button>
                                             </li>
                                             <li>
-                                                <button type="button" class="dropdown-item py-2 reset-password-btn" data-bs-toggle="modal" data-bs-target="#resetPasswordGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}">
+                                                <button type="button" class="dropdown-item py-2 reset-password-btn" data-bs-toggle="modal" data-bs-target="#resetPasswordGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}" data-nama="{{ $user->nama_lengkap }}">
                                                     <i class="bi bi-key text-warning me-2"></i>Reset Password
                                                 </button>
                                             </li>
                                             @if (auth()->user()->id !== $user->id)
                                                 <li><hr class="dropdown-divider"></li>
                                                 <li>
-                                                    <button type="button" class="dropdown-item py-2 {{ $user->is_active ? 'text-danger' : 'text-success' }} toggle-status-btn" data-bs-toggle="modal" data-bs-target="#toggleStatusGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}" data-active="{{ $user->is_active ? 1 : 0 }}">
+                                                    <button type="button" class="dropdown-item py-2 {{ $user->is_active ? 'text-danger' : 'text-success' }} toggle-status-btn" data-bs-toggle="modal" data-bs-target="#toggleStatusGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}" data-nama="{{ $user->nama_lengkap }}" data-active="{{ $user->is_active ? 1 : 0 }}">
                                                         <i class="bi {{ $user->is_active ? 'bi-x-circle' : 'bi-check-circle' }} me-2"></i>{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
                                                     </button>
                                                 </li>
                                                 <li>
-                                                    <button type="button" class="dropdown-item py-2 text-danger delete-user-btn" data-bs-toggle="modal" data-bs-target="#deleteUserGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}">
+                                                    <button type="button" class="dropdown-item py-2 text-danger delete-user-btn" data-bs-toggle="modal" data-bs-target="#deleteUserGlobalModal" data-id="{{ $user->id }}" data-nik="{{ $user->nik }}" data-nama="{{ $user->nama_lengkap }}">
                                                         <i class="bi bi-trash me-2"></i>Hapus
                                                     </button>
                                                 </li>
@@ -210,7 +210,7 @@
                     @csrf
                     @method ('PATCH')
                     <div class="modal-body">
-                        <p class="text-muted small">Mereset password untuk <strong id="resetPasswordNik"></strong>.</p>
+                        <p class="text-muted small">Mereset password untuk <strong id="resetPasswordNama"></strong>.</p>
                         <div class="mb-3">
                             <label class="form-label">Password Baru</label>
                             <div class="input-group">
@@ -241,7 +241,7 @@
                 <div class="modal-body text-center pb-4">
                     <div class="mb-3" id="toggleStatusIcon"></div>
                     <h5 class="mb-2">Konfirmasi</h5>
-                    <p class="text-muted mb-4">Anda yakin ingin <span id="toggleStatusActionText"></span> pengguna <strong id="toggleStatusNik"></strong>?</p>
+                    <p class="text-muted mb-4">Anda yakin ingin <span id="toggleStatusActionText"></span> pengguna <strong id="toggleStatusNama"></strong>?</p>
                     <form id="toggleStatusForm" action="" method="POST">
                         @csrf
                         @method ('PATCH')
@@ -265,7 +265,7 @@
                         <i class="bi bi-trash text-danger fs-1"></i>
                     </div>
                     <h5 class="mb-2">Hapus Akun</h5>
-                    <p class="text-muted mb-4">Anda yakin ingin menghapus pengguna <strong id="deleteUserNik"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
+                    <p class="text-muted mb-4">Anda yakin ingin menghapus pengguna <strong id="deleteUserNama"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
                     <form id="deleteUserForm" action="" method="POST">
                         @csrf
                         @method ('DELETE')
@@ -410,12 +410,14 @@
             const resetBtns = document.querySelectorAll('.reset-password-btn');
             const resetForm = document.getElementById('resetPasswordForm');
             const resetNik = document.getElementById('resetPasswordNik');
+            const resetNama = document.getElementById('resetPasswordNama');
             
             resetBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     const id = this.getAttribute('data-id');
                     resetForm.action = `/admin/users/${id}/reset-password`;
-                    resetNik.textContent = this.getAttribute('data-nik');
+                    if (resetNik) resetNik.textContent = this.getAttribute('data-nik');
+                    if (resetNama) resetNama.textContent = this.getAttribute('data-nama');
                 });
             });
 
@@ -425,16 +427,19 @@
             const toggleIcon = document.getElementById('toggleStatusIcon');
             const toggleActionText = document.getElementById('toggleStatusActionText');
             const toggleNik = document.getElementById('toggleStatusNik');
+            const toggleNama = document.getElementById('toggleStatusNama');
             const toggleBtn = document.getElementById('toggleStatusBtn');
 
             toggleBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     const id = this.getAttribute('data-id');
                     const nik = this.getAttribute('data-nik');
+                    const nama = this.getAttribute('data-nama');
                     const isActive = parseInt(this.getAttribute('data-active'));
                     
                     toggleForm.action = `/admin/users/${id}/toggle-active`;
-                    toggleNik.textContent = nik;
+                    if (toggleNik) toggleNik.textContent = nik;
+                    if (toggleNama) toggleNama.textContent = nama;
                     
                     if (isActive) {
                         toggleIcon.innerHTML = '<i class="bi bi-exclamation-triangle text-danger fs-1"></i>';
@@ -454,12 +459,14 @@
             const deleteBtns = document.querySelectorAll('.delete-user-btn');
             const deleteForm = document.getElementById('deleteUserForm');
             const deleteNik = document.getElementById('deleteUserNik');
+            const deleteNama = document.getElementById('deleteUserNama');
             
             deleteBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     const id = this.getAttribute('data-id');
                     deleteForm.action = `/admin/users/${id}`;
-                    deleteNik.textContent = this.getAttribute('data-nik');
+                    if (deleteNik) deleteNik.textContent = this.getAttribute('data-nik');
+                    if (deleteNama) deleteNama.textContent = this.getAttribute('data-nama');
                 });
             });
         });

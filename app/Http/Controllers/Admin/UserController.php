@@ -38,7 +38,7 @@ class UserController extends Controller
             'is_active' => true,
         ]);
 
-        ActivityLog::log('TAMBAH_USER', 'Menambahkan pengguna baru: '.$user->nik);
+        ActivityLog::log('TAMBAH_USER', 'Menambahkan pengguna baru: '.$user->nama_lengkap);
 
         return redirect()->route('users.index')->with('success', 'Pengguna berhasil ditambahkan.');
     }
@@ -61,7 +61,7 @@ class UserController extends Controller
             'is_active' => $validated['is_active'],
         ]);
 
-        ActivityLog::log('EDIT_USER', 'Memperbarui data pengguna: '.$user->nik);
+        ActivityLog::log('EDIT_USER', 'Memperbarui data pengguna: '.$user->nama_lengkap);
 
         return redirect()->route('users.index')->with('success', 'Data pengguna berhasil diperbarui.');
     }
@@ -84,9 +84,9 @@ class UserController extends Controller
         $action = $user->is_active ? 'AKTIFKAN_USER' : 'NONAKTIFKAN_USER';
         $statusText = $user->is_active ? 'diaktifkan' : 'dinonaktifkan';
 
-        ActivityLog::log($action, ucfirst($statusText).' pengguna: '.$user->nik);
+        ActivityLog::log($action, ucfirst($statusText).' pengguna: '.$user->nama_lengkap);
 
-        return redirect()->route('users.index')->with('success', "Pengguna {$user->nik} berhasil $statusText.");
+        return redirect()->route('users.index')->with('success', "Pengguna {$user->nama_lengkap} berhasil $statusText.");
     }
 
     public function resetPassword(Request $request, User $user)
@@ -101,12 +101,12 @@ class UserController extends Controller
             'password' => Hash::make($validated['new_password']),
         ]);
 
-        ActivityLog::log('RESET_PASSWORD', 'Mereset password pengguna: '.$user->nik);
+        ActivityLog::log('RESET_PASSWORD', 'Mereset password pengguna: '.$user->nama_lengkap);
 
         return redirect()->route('users.index')
             ->with('success', 'Password berhasil direset.')
             ->with('new_password_info', [
-                'nik' => $user->nik,
+                'nama_lengkap' => $user->nama_lengkap,
                 'password' => $validated['new_password'],
             ]);
     }
@@ -129,11 +129,11 @@ class UserController extends Controller
             return redirect()->route('users.index')->with('error', 'Akun tidak dapat dihapus karena pengguna ini telah mengunggah dokumen.');
         }
 
-        $nik = $user->nik;
+        $nama_lengkap = $user->nama_lengkap;
         $user->delete();
 
-        ActivityLog::log('HAPUS_USER', 'Menghapus pengguna: '.$nik);
+        ActivityLog::log('HAPUS_USER', 'Menghapus pengguna: '.$nama_lengkap);
 
-        return redirect()->route('users.index')->with('success', "Pengguna {$nik} berhasil dihapus.");
+        return redirect()->route('users.index')->with('success', "Pengguna {$nama_lengkap} berhasil dihapus.");
     }
 }
