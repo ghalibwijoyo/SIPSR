@@ -224,10 +224,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // We need to wait for first resize to know width/height
     initForest();
 
-    // Re-init on significant resize
+    // Update tree position smoothly on resize
     window.addEventListener('resize', () => {
-        if (Math.abs(width - window.innerWidth) > 100 || Math.abs(height - window.innerHeight) > 100) {
-            initForest();
+        if (forest.length > 0) {
+            forest[0].x = width / 2;
+            forest[0].y = height / 2;
         }
     });
 
