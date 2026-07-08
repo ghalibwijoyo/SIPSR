@@ -196,6 +196,7 @@
                             <thead class="table-light">
                                 <tr>
                                     <th class="ps-4">Nama Dokumen</th>
+                                    <th>Jenis</th>
                                     <th>Kategori</th>
                                     <th class="pe-4 text-end">Waktu</th>
                                 </tr>
@@ -207,15 +208,26 @@
                                             <div
                                                 class="d-flex align-items-center"
                                             >
-                                                <i
-                                                    class="bi bi-file-earmark-text text-primary me-2"
-                                                ></i>
                                                 <a
                                                     href="{{ route('dokumen.show', $doc->id) }}"
                                                     class="text-decoration-none text-dark fw-medium"
                                                     >{{ Str::limit($doc->nama_dokumen, 30) }}</a
                                                 >
                                             </div>
+                                        </td>
+                                        <td>
+                                            @php
+                                                $format = strtolower($doc->format ?? pathinfo($doc->file_path ?? '', PATHINFO_EXTENSION));
+                                                $icon = match($format) {
+                                                    'pdf' => 'bi-file-earmark-pdf-fill text-danger',
+                                                    'doc', 'docx' => 'bi-file-earmark-word-fill text-primary',
+                                                    'xls', 'xlsx' => 'bi-file-earmark-excel-fill text-success',
+                                                    'ppt', 'pptx' => 'bi-file-earmark-ppt-fill text-warning',
+                                                    'jpg', 'jpeg', 'png', 'gif', 'webp' => 'bi-file-earmark-image-fill text-info',
+                                                    default => 'bi-file-earmark-text-fill text-secondary',
+                                                };
+                                            @endphp
+                                            <i class="bi {{ $icon }} fs-5"></i>
                                         </td>
                                         <td>
                                             <span
@@ -232,7 +244,7 @@
                                 @empty
                                     <tr>
                                         <td
-                                            colspan="3"
+                                            colspan="4"
                                             class="text-center py-4 text-muted"
                                         >
                                             Belum ada dokumen.
