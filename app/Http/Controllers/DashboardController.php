@@ -22,13 +22,23 @@ class DashboardController extends Controller
             ->count();
         $totalUserAktif = User::where('is_active', true)->count();
 
-        // Menggunakan 1 kali query untuk data Kategori
-        $kategoriData = Category::withCount('documents')->get();
+        // Hanya ambil kategori yang memiliki dokumen (> 0)
+        $kategoriData = Category::has('documents')->withCount('documents')->get();
         $kategoriTerbanyak = $kategoriData->sortByDesc('documents_count')->first()->nama ?? '-';
 
-        // Chart 1: Dokumen per Kategori (Doughnut)
-        $chartKategoriLabels = $kategoriData->pluck('nama')->toArray();
-        $chartKategoriData = $kategoriData->pluck('documents_count')->toArray();
+        // Chart 1: Dokumen per Kategori (Doughnut) - Dibatasi top 5 agar grafik tetap rapi
+        $topKategori = $kategoriData->sortByDesc('documents_count')->take(5);
+        $chartKategoriLabels = $topKategori->pluck('nama')->toArray();
+        $chartKategoriData = $topKategori->pluck('documents_count')->toArray();
+
+        // Gabungkan sisanya menjadi \"Lainnya\" jika ada lebih dari 5 kategori
+        if ($kategoriData->count() > 5) {
+            $lainnyaCount = $kategoriData->sortByDesc('documents_count')->skip(5)->sum('documents_count');
+            if ($lainnyaCount > 0) {
+                $chartKategoriLabels[] = 'Lainnya';
+                $chartKategoriData[] = $lainnyaCount;
+            }
+        }
 
         // Chart 2: Tren Upload Bulanan (Line)
         $chartUploadLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];

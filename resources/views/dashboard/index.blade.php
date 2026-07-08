@@ -334,8 +334,8 @@
             const categoryCtx = document
                 .getElementById("categoryChart")
                 .getContext("2d");
-            const categoryLabels = {!! json_encode($chartKategoriLabels) !!};
-            const categoryData = {!! json_encode($chartKategoriData) !!};
+            const categoryLabels = @json($chartKategoriLabels);
+            const categoryData = @json($chartKategoriData);
 
             // Warna tema dasar
             const baseColors = [
@@ -357,7 +357,10 @@
             ];
 
             // Fungsi otomatis generate warna sesuai dengan jumlah data kategori
-            const backgroundColors = categoryLabels.map((_, index) => {
+            const backgroundColors = categoryLabels.map((label, index) => {
+                if (label === 'Lainnya') {
+                    return '#6c757d'; // Gray
+                }
                 if (index < baseColors.length) {
                     return baseColors[index];
                 }
@@ -404,11 +407,11 @@
             new Chart(uploadCtx, {
                 type: "line",
                 data: {
-                    labels: {!! json_encode($chartUploadLabels) !!},
+                    labels: @json($chartUploadLabels),
                     datasets: [
                         {
                             label: "Jumlah Upload",
-                            data: {!! json_encode($chartUploadData) !!},
+                            data: @json($chartUploadData),
                             borderColor: "#198754",
                             backgroundColor: "rgba(25, 135, 84, 0.1)",
                             borderWidth: 2,
