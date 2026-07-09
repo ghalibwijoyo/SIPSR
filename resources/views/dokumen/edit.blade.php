@@ -19,7 +19,7 @@
                 <a
                     href="{{ route('dokumen.show', $dokumen) }}"
                     class="text-decoration-none"
-                    >{{ Str::limit($dokumen->nama_dokumen, 30) }}</a
+                    ><span class="js-dynamic-truncate" data-fulltext="{{ $dokumen->nama_dokumen }}" data-max-limit="30">{{ Str::limit($dokumen->nama_dokumen, 30) }}</span></a
                 >
                 <i class="bi bi-chevron-right mx-1 small"></i>
                 Edit

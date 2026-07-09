@@ -16,7 +16,7 @@
                     >Dokumen</a
                 >
                 <i class="bi bi-chevron-right mx-1 small"></i>
-                {{ Str::limit($dokumen->nama_dokumen, 40) }}
+                <span class="js-dynamic-truncate" data-fulltext="{{ $dokumen->nama_dokumen }}" data-max-limit="40">{{ Str::limit($dokumen->nama_dokumen, 40) }}</span>
             </p>
         </div>
     </div>

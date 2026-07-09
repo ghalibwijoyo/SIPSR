@@ -394,18 +394,18 @@
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table
-                    class="table table-hover table-striped align-middle mb-0"
+                    class="table table-fixed table-hover table-striped align-middle mb-0"
                     id="aktivitas-table"
                 >
                     <thead class="table-light">
                         <tr>
-                            <th class="ps-4">Waktu</th>
-                            <th>User</th>
-                            <th>Role</th>
-                            <th>Aktivitas</th>
-                            <th>Detail</th>
-                            <th>IP Address</th>
-                            <th class="pe-4">Browser/Device</th>
+                            <th class="ps-4" style="width: 15%">Waktu</th>
+                            <th style="width: 15%">User</th>
+                            <th style="width: 10%">Role</th>
+                            <th style="width: 15%">Aktivitas</th>
+                            <th style="width: 20%">Detail</th>
+                            <th style="width: 10%">IP Address</th>
+                            <th class="pe-4" style="width: 15%">Browser/Device</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -452,7 +452,11 @@
                                     class="pe-4 small text-muted"
                                     title="{{ $log->user_agent }}"
                                 >
-                                    {{ Str::limit($log->user_agent, 30) ?: '-' }}
+                                    @if ($log->user_agent)
+                                        <span class="js-dynamic-truncate" data-fulltext="{{ $log->user_agent }}" data-max-limit="30">{{ Str::limit($log->user_agent, 30) }}</span>
+                                    @else
+                                        -
+                                    @endif
                                 </td>
                             </tr>
                         @empty

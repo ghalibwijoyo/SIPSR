@@ -351,6 +351,18 @@ tr {
     border-radius: 4px;
 }
 
+/* ─── Table Utilities ───────────────────────────────────── */
+.table-fixed {
+    table-layout: fixed;
+    width: 100%;
+}
+.table-fixed th,
+.table-fixed td {
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+}
+
 /* ─── Responsive ────────────────────────────────────────── */
 
 /* --- Tablet & below (≤991px) --- */

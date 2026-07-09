@@ -191,14 +191,14 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table
-                            class="table table-hover table-striped align-middle mb-0"
+                            class="table table-fixed table-hover table-striped align-middle mb-0"
                         >
                             <thead class="table-light">
                                 <tr>
-                                    <th class="ps-4">Nama Dokumen</th>
-                                    <th>Jenis</th>
-                                    <th>Kategori</th>
-                                    <th class="pe-4 text-end">Waktu</th>
+                                    <th class="ps-4" style="width: 40%">Nama Dokumen</th>
+                                    <th style="width: 15%">Jenis</th>
+                                    <th style="width: 25%">Kategori</th>
+                                    <th class="pe-4 text-end" style="width: 20%">Waktu</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -211,7 +211,7 @@
                                                 <a
                                                     href="{{ route('dokumen.show', $doc->id) }}"
                                                     class="text-decoration-none text-dark fw-medium"
-                                                    >{{ Str::limit($doc->nama_dokumen, 30) }}</a
+                                                    ><span class="js-dynamic-truncate" data-fulltext="{{ $doc->nama_dokumen }}" data-max-limit="30">{{ Str::limit($doc->nama_dokumen, 30) }}</span></a
                                                 >
                                             </div>
                                         </td>
@@ -273,13 +273,13 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table
-                            class="table table-hover table-striped align-middle mb-0"
+                            class="table table-fixed table-hover table-striped align-middle mb-0"
                         >
                             <thead class="table-light">
                                 <tr>
-                                    <th class="ps-4">User</th>
-                                    <th>Aktivitas</th>
-                                    <th class="pe-4 text-end">Waktu</th>
+                                    <th class="ps-4" style="width: 30%">User</th>
+                                    <th style="width: 50%">Aktivitas</th>
+                                    <th class="pe-4 text-end" style="width: 20%">Waktu</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -296,7 +296,7 @@
                                         <td>
                                             <span
                                                 class="text-muted small"
-                                                >{{ Str::limit($log->detail, 40) }}</span
+                                                ><span class="js-dynamic-truncate" data-fulltext="{{ $log->detail }}" data-max-limit="40">{{ Str::limit($log->detail, 40) }}</span></span
                                             >
                                         </td>
                                         <td

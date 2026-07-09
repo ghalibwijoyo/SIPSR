@@ -2,6 +2,7 @@
 import * as bootstrap from "bootstrap";
 import { initSipsrFilters } from "./sipsr-filters";
 import { initShortcuts } from "./shortcuts";
+import { initSipsrTruncate } from "./sipsr-truncate";
 // Make bootstrap available globally
 window.bootstrap = bootstrap;
 
@@ -73,4 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Initialize Keyboard Shortcuts
     initShortcuts();
+
+    // Initialize adaptive text truncation
+    initSipsrTruncate();
 });

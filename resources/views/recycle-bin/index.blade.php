@@ -442,7 +442,7 @@
         <div class="card-body border-bottom">
             <div class="table-responsive">
                 <table
-                    class="table table-hover table-striped align-middle mb-0"
+                    class="table table-fixed table-hover table-striped align-middle mb-0"
                     id="recycle-bin-table"
                 >
                     <thead class="table-light">
@@ -457,7 +457,7 @@
                                 </div>
                             </th>
                             <th class="d-mobile-none" style="width: 50px">No</th>
-                            <th class="d-mobile-none">
+                            <th class="d-mobile-none" style="width: 15%">
                                 <a
                                     href="{{ route('recycle-bin.index', array_merge(request()->all(), ['sort' => 'nomor_dokumen', 'dir' => request('sort') == 'nomor_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                     class="text-decoration-none text-muted"
@@ -468,7 +468,7 @@
                                     @endif
                                 </a>
                             </th>
-                            <th>
+                            <th style="width: 30%">
                                 <a
                                     href="{{ route('recycle-bin.index', array_merge(request()->all(), ['sort' => 'nama_dokumen', 'dir' => request('sort') == 'nama_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                     class="text-decoration-none text-muted"
@@ -479,10 +479,10 @@
                                     @endif
                                 </a>
                             </th>
-                            <th>Jenis</th>
-                            <th>Kategori</th>
-                            <th class="d-mobile-none">Dihapus Oleh</th>
-                            <th>
+                            <th style="width: 50px">Jenis</th>
+                            <th style="width: 15%">Kategori</th>
+                            <th class="d-mobile-none" style="width: 15%">Dihapus Oleh</th>
+                            <th style="width: 15%">
                                 <a
                                     href="{{ route('recycle-bin.index', array_merge(request()->all(), ['sort' => 'deleted_at', 'dir' => request('sort', 'deleted_at') == 'deleted_at' && request('dir', 'desc') == 'asc' ? 'desc' : 'asc'])) }}"
                                     class="text-decoration-none text-muted"
@@ -493,7 +493,7 @@
                                     @endif
                                 </a>
                             </th>
-                            <th class="text-end text-nowrap pe-4">Aksi</th>
+                            <th class="text-end text-nowrap pe-4" style="width: 130px">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -516,7 +516,9 @@
                                 </td>
                                 <td>
                                     <div class="fw-medium text-dark">
-                                        {{ Str::limit($doc->nama_dokumen, 45) }}
+                                        <span class="js-dynamic-truncate" data-fulltext="{{ $doc->nama_dokumen }}" data-max-limit="45">
+                                            {{ Str::limit($doc->nama_dokumen, 45) }}
+                                        </span>
                                     </div>
                                 </td>
                                 <td>

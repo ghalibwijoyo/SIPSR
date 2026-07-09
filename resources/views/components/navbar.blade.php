@@ -39,12 +39,6 @@
                 <i class="bi bi-shield-fill me-1"></i>{{ auth()->user()->role }}
             </span>
 
-            {{-- User Name --}}
-            <span
-                class="fw-semibold text-dark d-none d-sm-inline"
-                >{{ auth()->user()->nama_lengkap }}</span
-            >
-
             {{-- Logout Button --}}
             <form
                 method="POST"

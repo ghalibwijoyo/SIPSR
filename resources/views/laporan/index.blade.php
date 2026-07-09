@@ -461,7 +461,7 @@
             @if ($totalDokumen > 0)
                 <div class="table-responsive" style="min-height: 400px">
                     <table
-                        class="table table-hover table-striped align-middle mb-0"
+                        class="table table-fixed table-hover table-striped align-middle mb-0"
                         id="laporan-table"
                     >
                         <thead class="table-light">
@@ -472,7 +472,7 @@
                                 >
                                     No
                                 </th>
-                                <th class="d-mobile-none">
+                                <th class="d-mobile-none" style="width: 15%">
                                     <a
                                         href="{{ route('laporan.index', array_merge(request()->all(), ['sort' => 'nomor_dokumen', 'dir' => request('sort') == 'nomor_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                         class="text-decoration-none text-muted"
@@ -485,7 +485,7 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th>
+                                <th style="width: 30%">
                                     <a
                                         href="{{ route('laporan.index', array_merge(request()->all(), ['sort' => 'nama_dokumen', 'dir' => request('sort') == 'nama_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                         class="text-decoration-none text-muted"
@@ -498,10 +498,10 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th>Jenis</th>
-                                <th>Nama Bank</th>
-                                <th>Kategori</th>
-                                <th>
+                                <th style="width: 50px">Jenis</th>
+                                <th style="width: 15%">Nama Bank</th>
+                                <th style="width: 15%">Kategori</th>
+                                <th style="width: 10%">
                                     <a
                                         href="{{ route('laporan.index', array_merge(request()->all(), ['sort' => 'tanggal_dokumen', 'dir' => request('sort') == 'tanggal_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                         class="text-decoration-none text-muted"
@@ -514,7 +514,7 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th class="d-mobile-none pe-3">Uploader</th>
+                                <th class="d-mobile-none pe-3" style="width: 15%">Uploader</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -535,7 +535,9 @@
                                             class="text-dark text-decoration-none fw-medium"
                                             target="_blank"
                                         >
-                                            {{ Str::limit($doc->nama_dokumen, 45) }}
+                                            <span class="js-dynamic-truncate" data-fulltext="{{ $doc->nama_dokumen }}" data-max-limit="45">
+                                                {{ Str::limit($doc->nama_dokumen, 45) }}
+                                            </span>
                                         </a>
                                     </td>
                                     <td>

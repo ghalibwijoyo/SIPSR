@@ -3,12 +3,12 @@
 <div class="card border-0 shadow-sm">
     <div class="card-body p-0">
         <div class="table-responsive">
-            <table class="table table-hover table-striped align-middle mb-0">
+            <table class="table table-fixed table-hover table-striped align-middle mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th class="px-4 py-3">Nama {{ $itemName }}</th>
-                        <th class="px-4 py-3 text-center">Jumlah Dokumen</th>
-                        <th class="px-4 py-3 text-end text-nowrap">Aksi</th>
+                        <th class="px-4 py-3" style="width: 50%">Nama {{ $itemName }}</th>
+                        <th class="px-4 py-3 text-center" style="width: 25%">Jumlah Dokumen</th>
+                        <th class="px-4 py-3 text-end text-nowrap" style="width: 25%">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
