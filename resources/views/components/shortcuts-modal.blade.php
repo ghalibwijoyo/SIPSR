@@ -63,6 +63,10 @@
                                 <span class="text-muted">Buka/Tutup Sidebar</span>
                                 <div><kbd>Alt</kbd> + <kbd>M</kbd></div>
                             </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between align-items-center border-0 py-1">
+                                <span class="text-muted">Batal Mengetik / Tutup Menu</span>
+                                <div><kbd>Esc</kbd></div>
+                            </li>
                             <li class="list-group-item px-0 d-flex justify-content-between align-items-center border-0 py-1 mt-2">
                                 <span class="text-muted">Tampilkan Bantuan Ini</span>
                                 <div><kbd>?</kbd></div>

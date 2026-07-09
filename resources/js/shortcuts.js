@@ -30,8 +30,24 @@ export function initShortcuts() {
             return;
         }
 
-        // If user is typing in an input field, do not trigger single-key or Alt shortcuts
-        if (isInput) return;
+        // --- ESC : Batal Mengetik / Tutup Dropdown ---
+        if (e.key === 'Escape') {
+            // Cancel typing (blur input)
+            if (isInput) {
+                activeElement.blur();
+            }
+            
+            // Close any open Tom Select dropdowns manually just in case
+            document.querySelectorAll('.tomselected').forEach(el => {
+                if(el.tomselect) el.tomselect.blur();
+            });
+
+            return;
+        }
+
+        // If user is typing in an input field, block single-key shortcuts like '/' or '?'
+        // but ALLOW modifier-based shortcuts (like Alt+F)
+        if (isInput && !e.altKey && !e.ctrlKey && !e.metaKey) return;
 
         // --- ? or Shift + / : Cheat Sheet Modal ---
         if (e.key === '?') {
@@ -53,7 +69,7 @@ export function initShortcuts() {
 
         // --- ALT + 1-4 : Navigation ---
         if (e.altKey && !e.ctrlKey && !e.shiftKey) {
-            switch (e.key) {
+            switch (e.key.toLowerCase()) {
                 case '1':
                     e.preventDefault();
                     window.location.href = '/dashboard';
@@ -96,4 +112,23 @@ export function initShortcuts() {
             searchInput.select();
         }
     }
+
+    // Auto-focus the first input or tom-select when an offcanvas is opened (e.g. via Alt+F)
+    document.addEventListener('shown.bs.offcanvas', function (event) {
+        const offcanvas = event.target;
+        
+        // Try to find a Tom Select input first
+        const firstTomSelect = offcanvas.querySelector('.ts-wrapper .ts-control input');
+        if (firstTomSelect) {
+            firstTomSelect.focus();
+            return;
+        }
+
+        // Fallback to normal input
+        const firstInput = offcanvas.querySelector('input:not([type="hidden"]), select, textarea');
+        if (firstInput) {
+            firstInput.focus();
+        }
+    });
 }
+
