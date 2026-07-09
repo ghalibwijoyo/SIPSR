@@ -363,6 +363,17 @@ tr {
     white-space: normal;
 }
 
+/* Allow badges and code blocks inside fixed tables to wrap into multiple lines */
+.table-fixed .badge,
+.table-fixed code {
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-word;
+    line-height: 1.4;
+    display: inline-block;
+    text-align: left;
+}
+
 /* ─── Responsive ────────────────────────────────────────── */
 
 /* --- Tablet & below (≤991px) --- */
