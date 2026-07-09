@@ -651,29 +651,30 @@
                             </tr>
                         @empty
                             <tr id="empty-state">
-                                <td colspan="9" class="p-4">
-                                    <div
-                                        class="alert alert-warning text-start mb-0"
-                                    >
-                                        <h5 class="alert-heading">
-                                            <i class="bi bi-search me-2"></i>
-                                            Tidak ada hasil
-                                        </h5>
-                                        <p>Recycle Bin kosong atau dokumen dengan filter Anda tidak ditemukan.</p>
-                                        <ul class="mb-0">
-                                            <li>
-                                                Coba periksa kata kunci
-                                                pencarian
-                                            </li>
-                                            <li>
-                                                <a
-                                                    href="{{ route('recycle-bin.index') }}"
-                                                    class="alert-link"
-                                                    >Reset semua filter</a
-                                                >
-                                            </li>
-                                        </ul>
-                                    </div>
+                                <td colspan="9" class="p-5 text-center">
+                                    @if (\App\Models\Document::onlyTrashed()->count() === 0)
+                                        <div class="empty-state py-4">
+                                            <div class="empty-state-icon bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                                <i class="bi bi-trash display-5"></i>
+                                            </div>
+                                            <h5 class="fw-bold text-dark">Recycle Bin Kosong</h5>
+                                            <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">Tidak ada dokumen yang dihapus. Semua dokumen Anda aman di tempatnya.</p>
+                                            <a href="{{ route('dokumen.index') }}" class="btn btn-outline-success px-4 py-2 rounded-pill transition-all hover-lift">
+                                                <i class="bi bi-arrow-left me-2"></i>Kembali ke Daftar Dokumen
+                                            </a>
+                                        </div>
+                                    @else
+                                        <div class="empty-state py-4">
+                                            <div class="empty-state-icon bg-warning-subtle text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                                <i class="bi bi-search display-5"></i>
+                                            </div>
+                                            <h5 class="fw-bold text-dark">Dokumen Tidak Ditemukan</h5>
+                                            <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">Kami tidak dapat menemukan dokumen di Recycle Bin yang cocok dengan filter atau kata kunci pencarian Anda.</p>
+                                            <a href="{{ route('recycle-bin.index') }}" class="btn btn-outline-secondary px-4 py-2 rounded-pill transition-all hover-lift">
+                                                <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Semua Filter
+                                            </a>
+                                        </div>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

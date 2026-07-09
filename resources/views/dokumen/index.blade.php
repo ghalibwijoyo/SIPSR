@@ -325,33 +325,30 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" class="p-4">
-                                    <div
-                                        class="alert alert-warning text-start mb-0"
-                                    >
-                                        <h5 class="alert-heading">
-                                            <i class="bi bi-search me-2"></i>
-                                            Tidak ada hasil pencarian
-                                        </h5>
-                                        <p>Dokumen dengan filter atau pencarian Anda tidak ditemukan. Coba:</p>
-                                        <ul class="mb-0">
-                                            <li>
-                                                Periksa kembali ejaan kata kunci
-                                                pencarian
-                                            </li>
-                                            <li>
-                                                Coba filter kategori atau
-                                                rentang waktu yang lebih umum
-                                            </li>
-                                            <li>
-                                                <a
-                                                    href="{{ route('dokumen.index') }}"
-                                                    class="alert-link"
-                                                    >Reset semua filter</a
-                                                >
-                                            </li>
-                                        </ul>
-                                    </div>
+                                <td colspan="10" class="p-5 text-center">
+                                    @if (\App\Models\Document::count() === 0)
+                                        <div class="empty-state py-4">
+                                            <div class="empty-state-icon bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                                <i class="bi bi-folder-plus display-5"></i>
+                                            </div>
+                                            <h5 class="fw-bold text-dark">Belum Ada Dokumen</h5>
+                                            <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">Sistem belum memiliki dokumen apa pun. Silakan mulai dengan mengunggah dokumen pertama Anda.</p>
+                                            <a href="{{ route('dokumen.create') }}" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm transition-all hover-lift">
+                                                <i class="bi bi-cloud-arrow-up me-2"></i>Unggah Dokumen
+                                            </a>
+                                        </div>
+                                    @else
+                                        <div class="empty-state py-4">
+                                            <div class="empty-state-icon bg-warning-subtle text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                                <i class="bi bi-search display-5"></i>
+                                            </div>
+                                            <h5 class="fw-bold text-dark">Dokumen Tidak Ditemukan</h5>
+                                            <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">Kami tidak dapat menemukan dokumen yang cocok dengan filter atau kata kunci pencarian Anda. Silakan ubah kriteria pencarian.</p>
+                                            <a href="{{ route('dokumen.index') }}" class="btn btn-outline-secondary px-4 py-2 rounded-pill transition-all hover-lift">
+                                                <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Semua Filter
+                                            </a>
+                                        </div>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

@@ -586,12 +586,30 @@
                     @endif
                 </div>
             @else
-                <div class="text-center py-5 text-muted">
-                    <i
-                        class="bi bi-search fs-1 text-secondary d-block mb-3"
-                    ></i>
-                    <h6 class="fw-semibold">Tidak Ada Data</h6>
-                    <p class="small mb-0">Tidak ada dokumen yang ditemukan untuk filter yang dipilih.</p>
+                <div class="p-5 text-center">
+                    @if (\App\Models\Document::count() === 0)
+                        <div class="empty-state py-4">
+                            <div class="empty-state-icon bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-folder-plus display-5"></i>
+                            </div>
+                            <h5 class="fw-bold text-dark">Belum Ada Dokumen</h5>
+                            <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">Sistem belum memiliki dokumen apa pun, sehingga tidak ada laporan yang bisa ditampilkan. Silakan unggah dokumen terlebih dahulu.</p>
+                            <a href="{{ route('dokumen.create') }}" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm transition-all hover-lift">
+                                <i class="bi bi-cloud-arrow-up me-2"></i>Unggah Dokumen
+                            </a>
+                        </div>
+                    @else
+                        <div class="empty-state py-4">
+                            <div class="empty-state-icon bg-warning-subtle text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-search display-5"></i>
+                            </div>
+                            <h5 class="fw-bold text-dark">Data Laporan Kosong</h5>
+                            <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">Tidak ada dokumen yang sesuai dengan filter pencarian laporan Anda. Silakan ubah rentang waktu atau parameter lainnya.</p>
+                            <a href="{{ route('laporan.index', ['reset' => 1]) }}" class="btn btn-outline-secondary px-4 py-2 rounded-pill transition-all hover-lift">
+                                <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Semua Filter
+                            </a>
+                        </div>
+                    @endif
                 </div>
             @endif
         </div>
