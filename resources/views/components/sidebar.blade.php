@@ -144,6 +144,16 @@
                 <p class="text-white fw-semibold mb-0 small text-truncate">{{ auth()->user()->nama_lengkap }}</p>
                 <small class="text-white-50">{{ auth()->user()->role }}</small>
             </div>
+            <button
+                type="button"
+                class="btn btn-sm text-white-50 rounded-circle d-flex align-items-center justify-content-center p-0"
+                style="width: 22px; height: 22px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); flex-shrink: 0;"
+                data-bs-toggle="modal"
+                data-bs-target="#shortcutsModal"
+                title="Keyboard Shortcuts (?)"
+            >
+                <i class="bi bi-question-lg" style="font-size: 0.85rem;"></i>
+            </button>
         </div>
     </div>
 </aside>
