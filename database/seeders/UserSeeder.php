@@ -17,27 +17,6 @@ class UserSeeder extends Seeder
                 'role' => 'ADMIN',
                 'is_active' => true,
             ],
-            [
-                'nik' => 'budi_psr',
-                'password' => 'Staff1234',
-                'nama_lengkap' => 'Budi Santoso',
-                'role' => 'STAFF',
-                'is_active' => true,
-            ],
-            [
-                'nik' => 'sari_psr',
-                'password' => 'Staff1234',
-                'nama_lengkap' => 'Sari Dewi',
-                'role' => 'STAFF',
-                'is_active' => true,
-            ],
-            [
-                'nik' => 'eko_psr',
-                'password' => 'Staff1234',
-                'nama_lengkap' => 'Eko Prasetyo',
-                'role' => 'STAFF',
-                'is_active' => true,
-            ],
         ];
 
         foreach ($users as $user) {
