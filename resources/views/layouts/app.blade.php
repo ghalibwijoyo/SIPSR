@@ -58,6 +58,7 @@
 
     {{-- Modals and Offcanvas --}}
     @yield ('modals')
+    @include ('components.shortcuts-modal')
 
     {{-- Global Confirmation Modal --}}
     <div class="modal fade" id="globalConfirmModal" tabindex="-1" aria-hidden="true">
