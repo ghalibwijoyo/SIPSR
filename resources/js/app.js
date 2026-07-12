@@ -34,6 +34,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     overlay?.addEventListener("click", closeSidebar);
 
+    // ─── Sidebar Toggle (Desktop) ──────────────────────────────
+    const desktopSidebarBtn = document.getElementById("sidebar-toggle-btn");
+    const desktopSidebarIcon = document.getElementById("sidebar-toggle-icon");
+
+    desktopSidebarBtn?.addEventListener("click", function () {
+        sidebar?.classList.toggle("collapsed");
+        if (sidebar?.classList.contains("collapsed")) {
+            desktopSidebarIcon?.classList.replace("bi-x-lg", "bi-list");
+        } else {
+            desktopSidebarIcon?.classList.replace("bi-list", "bi-x-lg");
+        }
+    });
+
     // ─── Global Form Submit Loading State ──────────────────
     /*
     document.querySelectorAll("form").forEach((form) => {

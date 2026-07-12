@@ -7,6 +7,19 @@ export function initShortcuts() {
                         activeElement.tagName === 'TEXTAREA' || 
                         activeElement.isContentEditable;
 
+        // --- CTRL + B : Toggle Sidebar ---
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+            e.preventDefault();
+            const desktopSidebarBtn = document.getElementById("sidebar-toggle-btn");
+            if (desktopSidebarBtn && window.getComputedStyle(desktopSidebarBtn).display !== 'none') {
+                desktopSidebarBtn.click();
+            } else {
+                const mobileToggler = document.getElementById("sidebar-toggler");
+                if (mobileToggler) mobileToggler.click();
+            }
+            return;
+        }
+
         // --- CTRL + S : Save Form ---
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
             e.preventDefault(); // Prevent browser save dialog

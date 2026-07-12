@@ -17,6 +17,10 @@
                         <h6 class="fw-bold mb-3 text-dark border-bottom pb-2">Navigasi Halaman</h6>
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item px-0 d-flex justify-content-between align-items-center border-0 py-1">
+                                <span class="text-muted">Buka/Tutup Sidebar</span>
+                                <div><kbd>Ctrl</kbd> + <kbd>B</kbd></div>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between align-items-center border-0 py-1">
                                 <span class="text-muted">Dashboard</span>
                                 <div><kbd>Alt</kbd> + <kbd>1</kbd></div>
                             </li>

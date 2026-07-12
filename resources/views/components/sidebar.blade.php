@@ -2,7 +2,12 @@
 <div class="sidebar-overlay d-lg-none" id="sidebar-overlay"></div>
 
 {{-- Sidebar --}}
-<aside class="sidebar d-flex flex-column" id="sidebar">
+<aside class="sidebar d-flex flex-column position-relative" id="sidebar">
+    {{-- Toggle Button for Desktop --}}
+    <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn d-none d-lg-flex" title="Toggle Sidebar (Ctrl+B)">
+        <i class="bi bi-x-lg" id="sidebar-toggle-icon"></i>
+    </button>
+
     {{-- Sidebar Header --}}
     <div class="sidebar-header px-3 py-3">
         <div class="d-flex align-items-center">

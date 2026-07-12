@@ -143,9 +143,43 @@ tr {
     min-width: var(--sipsr-sidebar-width);
     background: var(--sipsr-sidebar-bg);
     color: #fff;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, margin-left 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     z-index: 1050;
     border-right: none;
+    margin-left: 0;
+}
+
+.sidebar.collapsed {
+    margin-left: calc(-1 * var(--sipsr-sidebar-width));
+}
+
+.sidebar-toggle-btn {
+    position: absolute;
+    right: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 48px;
+    background: var(--sipsr-sidebar-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: none;
+    border-radius: 0 48px 48px 0;
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1060;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-size: 0.9rem;
+}
+
+.sidebar-toggle-btn:hover {
+    color: #fff;
+    background: var(--sipsr-sidebar-active);
+    width: 28px;
+    right: -28px;
 }
 
 .sidebar-header {
