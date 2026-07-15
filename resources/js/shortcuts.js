@@ -23,6 +23,20 @@ export function initShortcuts() {
             return;
         }
 
+        // --- CTRL + B : Toggle Sidebar ---
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+            e.preventDefault();
+            const sidebar = document.getElementById('sidebar');
+            const toggler = document.getElementById('sidebar-toggler');
+            
+            if (window.innerWidth <= 991.98 && toggler) {
+                toggler.click();
+            } else if (sidebar) {
+                sidebar.classList.toggle('sidebar-collapsed');
+            }
+            return;
+        }
+
         // --- CTRL + SHIFT + A : Add Document ---
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
             e.preventDefault();

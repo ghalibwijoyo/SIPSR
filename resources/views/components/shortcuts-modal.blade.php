@@ -60,6 +60,10 @@
                                 <div><kbd>Ctrl</kbd> + <kbd>S</kbd></div>
                             </li>
                             <li class="list-group-item px-0 d-flex justify-content-between align-items-center border-0 py-1">
+                                <span class="text-muted">Buka/Tutup Sidebar</span>
+                                <div><kbd>Ctrl</kbd> + <kbd>B</kbd></div>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between align-items-center border-0 py-1">
                                 <span class="text-muted">Keluar dari Input/Pencarian</span>
                                 <div><kbd>Esc</kbd></div>
                             </li>
