@@ -56,8 +56,8 @@
             <div class="table-responsive">
                 <table
                     class="table table-hover table-striped align-middle mb-0"
-                >
-                    <thead class="table-light">
+                 style="min-width: 1000px;">
+                    <thead class="table-light text-nowrap">
                         <tr>
                             <th class="px-4 py-3">Nama Lengkap</th>
                             <th class="px-4 py-3">NIK</th>

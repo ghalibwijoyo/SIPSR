@@ -463,16 +463,16 @@
                     <table
                         class="table table-fixed table-hover table-striped align-middle mb-0"
                         id="laporan-table"
-                    >
-                        <thead class="table-light">
+                     style="min-width: 1000px;">
+                        <thead class="table-light text-nowrap">
                             <tr>
                                 <th
-                                    class="d-mobile-none ps-3"
+                                    class="ps-3"
                                     style="width: 50px"
                                 >
                                     No
                                 </th>
-                                <th class="d-mobile-none" style="width: 15%">
+                                <th class="" style="width: 15%">
                                     <a
                                         href="{{ route('laporan.index', array_merge(request()->all(), ['sort' => 'nomor_dokumen', 'dir' => request('sort') == 'nomor_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                         class="text-decoration-none text-muted"
@@ -514,16 +514,16 @@
                                         @endif
                                     </a>
                                 </th>
-                                <th class="d-mobile-none pe-3" style="width: 15%">Uploader</th>
+                                <th class="pe-3" style="width: 15%">Uploader</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($dokumenPreview as $i => $doc)
                                 <tr>
-                                    <td class="text-muted d-mobile-none ps-3">
+                                    <td class="text-muted ps-3">
                                         {{ $dokumenPreview->firstItem() + $i }}
                                     </td>
-                                    <td class="d-mobile-none">
+                                    <td class="">
                                         <code
                                             class="text-sipsr-primary fw-semibold"
                                             >{{ $doc->nomor_dokumen }}</code
@@ -567,7 +567,7 @@
                                     <td class="text-muted small">
                                         {{ $doc->tanggal_dokumen?->format('d/m/Y') }}
                                     </td>
-                                    <td class="small d-mobile-none pe-3">
+                                    <td class="small pe-3">
                                         {{ $doc->uploader->nama_lengkap ?? '-' }}
                                     </td>
                                 </tr>

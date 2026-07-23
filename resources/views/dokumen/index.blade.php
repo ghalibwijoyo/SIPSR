@@ -166,8 +166,8 @@
                 <table
                     class="table table-fixed table-hover table-striped align-middle mb-0"
                     id="dokumen-table"
-                >
-                    <thead class="table-light">
+                 style="min-width: 1000px;">
+                    <thead class="table-light text-nowrap">
                         <tr>
                             <th class="ps-3" style="width: 40px">
                                 <div class="form-check m-0">
@@ -178,10 +178,10 @@
                                     />
                                 </div>
                             </th>
-                            <th class="d-mobile-none" style="width: 50px">
+                            <th class="" style="width: 50px">
                                 No
                             </th>
-                            <th class="d-mobile-none" style="width: 15%;">
+                            <th class="" style="width: 15%;">
                                 <a
                                     href="{{ route('dokumen.index', array_merge(request()->all(), ['sort' => 'nomor_dokumen', 'dir' => request('sort') == 'nomor_dokumen' && request('dir') == 'asc' ? 'desc' : 'asc'])) }}"
                                     class="text-decoration-none text-muted"
@@ -223,7 +223,7 @@
                                     @endif
                                 </a>
                             </th>
-                            <th class="d-mobile-none" style="width: 12%">Uploader</th>
+                            <th class="" style="width: 12%">Uploader</th>
                             <th
                                 class="text-end text-nowrap pe-4"
                                 style="width: 130px"
@@ -244,10 +244,10 @@
                                         />
                                     </div>
                                 </td>
-                                <td class="text-muted d-mobile-none">
+                                <td class="text-muted">
                                     {{ $documents->firstItem() + $i }}
                                 </td>
-                                <td class="d-mobile-none">
+                                <td class="">
                                     <code
                                         class="text-sipsr-primary fw-semibold"
                                         >{{ $doc->nomor_dokumen }}</code
@@ -290,7 +290,7 @@
                                 <td class="text-muted small">
                                     {{ $doc->tanggal_dokumen?->format('d/m/Y') }}
                                 </td>
-                                <td class="small d-mobile-none">
+                                <td class="small">
                                     {{ $doc->uploader->nama_lengkap ?? '-' }}
                                 </td>
                                 <td class="text-end text-nowrap pe-4">

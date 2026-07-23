@@ -396,8 +396,8 @@
                 <table
                     class="table table-fixed table-hover table-striped align-middle mb-0"
                     id="aktivitas-table"
-                >
-                    <thead class="table-light">
+                 style="min-width: 1000px;">
+                    <thead class="table-light text-nowrap">
                         <tr>
                             <th class="ps-4" style="width: 15%">Waktu</th>
                             <th style="width: 15%">User</th>

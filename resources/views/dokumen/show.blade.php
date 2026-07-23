@@ -121,7 +121,7 @@
                     >
                 </div>
                 <div class="card-body p-0">
-                    <table class="table table-borderless mb-0">
+                    <table class="table table-borderless mb-0" style="min-width: 1000px;">
                         <tbody>
                             <tr>
                                 <td
@@ -275,8 +275,8 @@
                     <div class="table-responsive">
                         <table
                             class="table table-sm table-hover mb-0 align-middle"
-                        >
-                            <thead class="table-light">
+                         style="min-width: 1000px;">
+                            <thead class="table-light text-nowrap">
                                 <tr>
                                     <th class="ps-3">URL</th>
                                     <th>Kedaluwarsa</th>
