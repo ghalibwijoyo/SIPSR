@@ -53,7 +53,7 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">
-            <div class="table-responsive">
+            <div class="table-responsive" style="min-height: 400px;">
                 <table
                     class="table table-hover table-striped align-middle mb-0"
                  style="min-width: 1000px;">

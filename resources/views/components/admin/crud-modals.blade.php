@@ -31,13 +31,13 @@
 </div>
 
 {{-- Global Delete Modal --}}
-<div class="modal fade text-start" id="deleteItemGlobalModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="deleteItemGlobalModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-sm">
-        <div class="modal-content">
+        <div class="modal-content border-0 shadow">
             <div class="modal-header border-0 pb-0">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body text-center pb-4">
+            <div class="modal-body text-center pb-4 px-3">
                 <div class="mb-3" id="deleteItemIcon"></div>
                 <h5 class="mb-2 fw-bold">Hapus {{ $itemName }}?</h5>
                 

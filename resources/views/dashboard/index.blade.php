@@ -191,8 +191,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table
-                            class="table table-fixed table-hover table-striped align-middle mb-0"
-                         style="min-width: 1000px;">
+                            class="table table-fixed table-hover table-striped align-middle mb-0">
                             <thead class="table-light text-nowrap">
                                 <tr>
                                     <th class="ps-4" style="width: 40%">Nama Dokumen</th>
@@ -273,8 +272,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table
-                            class="table table-fixed table-hover table-striped align-middle mb-0"
-                         style="min-width: 1000px;">
+                            class="table table-fixed table-hover table-striped align-middle mb-0">
                             <thead class="table-light text-nowrap">
                                 <tr>
                                     <th class="ps-4" style="width: 30%">User</th>

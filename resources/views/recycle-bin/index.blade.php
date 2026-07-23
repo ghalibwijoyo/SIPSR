@@ -428,19 +428,22 @@
                 </div>
 
                 @if (auth()->user()->role === 'ADMIN' && $documents->count() > 0)
-                    <button
-                        type="button"
-                        class="btn btn-sm btn-danger"
-                        data-bs-toggle="modal"
-                        data-bs-target="#emptyModal"
-                    >
-                        <i class="bi bi-trash3 me-1"></i> Kosongkan Recycle Bin
-                    </button>
+                    <form id="form-empty-recycle-bin" action="{{ route('recycle-bin.empty') }}" method="POST" class="m-0">
+                        @csrf
+                        @method ('DELETE')
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-danger"
+                            onclick="showGlobalConfirm('Kosongkan Recycle Bin? Semua file fisik dan data dokumen akan dihapus secara permanen dan tidak dapat dipulihkan.', () => document.getElementById('form-empty-recycle-bin').submit());"
+                        >
+                            <i class="bi bi-trash3 me-1"></i> Kosongkan Recycle Bin
+                        </button>
+                    </form>
                 @endif
             </div>
         </div>
-        <div class="card-body border-bottom">
-            <div class="table-responsive">
+        <div class="card-body border-bottom p-0">
+            <div class="table-responsive" style="min-height: 400px">
                 <table
                     class="table table-fixed table-hover table-striped align-middle mb-0"
                     id="recycle-bin-table"
@@ -480,7 +483,8 @@
                                 </a>
                             </th>
                             <th style="width: 50px">Jenis</th>
-                            <th style="width: 15%">Kategori</th>
+                            <th style="width: 12%">Nama Bank</th>
+                            <th style="width: 12%">Kategori</th>
                             <th class="" style="width: 15%">Dihapus Oleh</th>
                             <th style="width: 15%">
                                 <a
@@ -535,6 +539,9 @@
                                     @endphp
                                     <i class="bi {{ $icon }} fs-5"></i>
                                 </td>
+                                <td class="small">
+                                    {{ $doc->bank->nama ?? '-' }}
+                                </td>
                                 <td>
                                     <span class="badge bg-sipsr-primary bg-opacity-10 text-sipsr-light">
                                         {{ $doc->category->nama ?? '-' }}
@@ -553,9 +560,9 @@
                                         </button>
                                         <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 150px;">
                                             <li>
-                                                <form action="{{ route('recycle-bin.restore', $doc->id) }}" method="POST">
+                                                <form id="form-restore-{{ $doc->id }}" action="{{ route('recycle-bin.restore', $doc->id) }}" method="POST">
                                                     @csrf
-                                                    <button type="submit" class="dropdown-item py-2 text-success">
+                                                    <button type="button" class="dropdown-item py-2 text-success" onclick="showGlobalConfirm('Pulihkan dokumen ini?', () => document.getElementById('form-restore-{{ $doc->id }}').submit(), 'success');">
                                                         <i class="bi bi-arrow-counterclockwise me-2"></i>Restore
                                                     </button>
                                                 </form>
@@ -563,95 +570,22 @@
                                             @if (auth()->user()->role === 'ADMIN')
                                                 <li><hr class="dropdown-divider"></li>
                                                 <li>
-                                                    <button type="button" class="dropdown-item py-2 text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $doc->id }}">
-                                                        <i class="bi bi-trash me-2"></i>Hapus Permanen
-                                                    </button>
+                                                    <form id="form-delete-permanent-{{ $doc->id }}" action="{{ route('recycle-bin.destroy', $doc->id) }}" method="POST">
+                                                        @csrf
+                                                        @method ('DELETE')
+                                                        <button type="button" class="dropdown-item py-2 text-danger" onclick="showGlobalConfirm('Hapus dokumen ini secara permanen? File fisik akan dihapus dan tidak dapat dipulihkan.', () => document.getElementById('form-delete-permanent-{{ $doc->id }}').submit());">
+                                                            <i class="bi bi-trash me-2"></i>Hapus Permanen
+                                                        </button>
+                                                    </form>
                                                 </li>
                                             @endif
                                         </ul>
                                     </div>
-                                    @if (auth()->user()->role === 'ADMIN')
-
-                                        <!-- Delete Modal -->
-                                        <div
-                                            class="modal fade"
-                                            id="deleteModal{{ $doc->id }}"
-                                            tabindex="-1"
-                                            aria-labelledby="deleteModalLabel{{ $doc->id }}"
-                                            aria-hidden="true"
-                                        >
-                                            <div class="modal-dialog">
-                                                <div
-                                                    class="modal-content text-start"
-                                                >
-                                                    <div
-                                                        class="modal-header border-0 pb-0"
-                                                    >
-                                                        <h5
-                                                            class="modal-title"
-                                                            id="deleteModalLabel{{ $doc->id }}"
-                                                        >
-                                                            Hapus Permanen
-                                                            Dokumen
-                                                        </h5>
-                                                        <button
-                                                            type="button"
-                                                            class="btn-close"
-                                                            data-bs-dismiss="modal"
-                                                            aria-label="Close"
-                                                        ></button>
-                                                    </div>
-                                                    <div class="modal-body">
-                                                        Apakah Anda yakin ingin
-                                                        menghapus dokumen
-                                                        <strong
-                                                            >{{ $doc->nama_dokumen }}</strong
-                                                        >
-                                                        secara permanen?
-                                                        <div
-                                                            class="alert alert-danger mt-3 mb-0"
-                                                        >
-                                                            <i
-                                                                class="bi bi-exclamation-triangle-fill me-2"
-                                                            ></i>
-                                                            File fisik akan
-                                                            dihapus dan tidak
-                                                            dapat dipulihkan.
-                                                        </div>
-                                                    </div>
-                                                    <div
-                                                        class="modal-footer border-0 pt-0"
-                                                    >
-                                                        <button
-                                                            type="button"
-                                                            class="btn btn-light"
-                                                            data-bs-dismiss="modal"
-                                                        >
-                                                            Batal
-                                                        </button>
-                                                        <form
-                                                            action="{{ route('recycle-bin.destroy', $doc->id) }}"
-                                                            method="POST"
-                                                        >
-                                                            @csrf
-                                                            @method ('DELETE')
-                                                            <button
-                                                                type="submit"
-                                                                class="btn btn-danger"
-                                                            >
-                                                                Hapus Permanen
-                                                            </button>
-                                                        </form>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endif
                                 </td>
                             </tr>
                         @empty
                             <tr id="empty-state">
-                                <td colspan="9" class="p-5 text-center">
+                                <td colspan="10" class="p-5 text-center">
                                     @if (\App\Models\Document::onlyTrashed()->count() === 0)
                                         <div class="empty-state py-4">
                                             <div class="empty-state-icon bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
@@ -694,59 +628,7 @@
         <x-scroll-to-top />
     </div>
 
-    <!-- Empty Modal -->
-    @if (auth()->user()->role === 'ADMIN')
-        <div
-            class="modal fade"
-            id="emptyModal"
-            tabindex="-1"
-            aria-labelledby="emptyModalLabel"
-            aria-hidden="true"
-        >
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header border-0 pb-0">
-                        <h5 class="modal-title" id="emptyModalLabel">
-                            Kosongkan Recycle Bin
-                        </h5>
-                        <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close"
-                        ></button>
-                    </div>
-                    <div class="modal-body">
-                        Apakah Anda yakin ingin mengosongkan Recycle Bin?
-                        <div class="alert alert-danger mt-3 mb-0">
-                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                            Semua file fisik dan data dokumen akan dihapus
-                            secara permanen dan tidak dapat dipulihkan.
-                        </div>
-                    </div>
-                    <div class="modal-footer border-0 pt-0">
-                        <button
-                            type="button"
-                            class="btn btn-light"
-                            data-bs-dismiss="modal"
-                        >
-                            Batal
-                        </button>
-                        <form
-                            action="{{ route('recycle-bin.empty') }}"
-                            method="POST"
-                        >
-                            @csrf
-                            @method ('DELETE')
-                            <button type="submit" class="btn btn-danger">
-                                Kosongkan Semua
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endif
+
 
 @endsection
 
